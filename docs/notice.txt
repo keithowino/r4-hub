@@ -1,0 +1,6 @@
+New reason preventing your pages from being indexed
+Search Console has identified that some pages on your site are not being indexed due to the following new reason:
+
+Excluded by ‘noindex’ tag
+
+If this reason is not intentional, we recommend that you fix it in order to get affected pages indexed and appearing on Google

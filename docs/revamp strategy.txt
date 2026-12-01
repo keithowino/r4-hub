@@ -1,0 +1,20 @@
+✅ Auto-fetch title & favicon
+When you paste a URL, automatically fetch the page title and favicon (using a simple CORS proxy or browser API).
+
+✅ Tag cloud
+Show most-used tags as clickable filters.
+
+✅ Import from browser bookmarks
+Export bookmarks as HTML, then import into your app.
+
+✅ One-click copy to clipboard
+For API keys or commands you use often.
+✅ Dark/ light mode toggle (Tailwind makes this easy)
+
+🔁 Sync strategy between LocalStorage & Firebase
+Load: LocalStorage → if empty, load from Firebase → save to LocalStorage.
+
+Add/ edit/ delete: Update LocalStorage immediately → then queue Firebase update (background sync).
+
+Offline first: Your app still works without internet.
+

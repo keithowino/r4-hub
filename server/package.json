@@ -2,30 +2,39 @@
 	"name": "server",
 	"version": "1.0.0",
 	"description": "",
-	"main": "src/server.js",
+	"main": "src/app/server.js",
 	"scripts": {
-		"traceWarnings": "nodemon --exec \"node --trace-warnings\" src/server.js",
-		"start": "node src/server.js",
-		"dev": "nodemon src/server.js",
-		"build": "echo 'No build step needed for server'"
+		"traceWarnings": "nodemon --exec \"node --trace-warnings\" src/app/server.js",
+		"start": "node src/app/server.js",
+		"dev": "nodemon src/app/server.js",
+		"build": "echo 'No build step needed for server'",
+		"test": "node --test"
 	},
 	"keywords": [],
-	"author": "Keith Owino",
+	"author": "Pickaxe & Shovel",
 	"license": "PROPRIETARY",
 	"type": "module",
 	"devDependencies": {
 		"nodemon": "^3.1.14"
 	},
 	"dependencies": {
+		"bcrypt": "^6.0.0",
 		"bcryptjs": "^3.0.3",
 		"cloudinary": "^1.41.3",
 		"compression": "^1.8.1",
+		"cookie-parser": "^1.4.7",
 		"cors": "^2.8.6",
 		"dotenv": "^17.4.2",
 		"express": "^5.2.1",
+		"express-rate-limit": "^8.7.5",
+		"file-type": "^22.3.0",
 		"jsonwebtoken": "^9.0.3",
-		"mongoose": "^9.7.0",
+		"mongoose": "^9.13.1",
+		"ms": "^2.1.3",
 		"multer": "^2.2.0",
-		"multer-storage-cloudinary": "^4.0.0"
+		"multer-storage-cloudinary": "^4.0.0",
+		"sharp": "^0.35.6",
+		"ua-parser-js": "^2.0.10",
+		"zod": "^4.6.7"
 	}
 }

@@ -1,9 +1,9 @@
 import { authService } from "../services/index.js";
 import { userPresenter } from "../presenters/index.js";
 import {
-	// loginRequestSchema,
-	// logoutRequestSchema,
-	// refreshRequestSchema,
+	loginRequestSchema,
+	logoutRequestSchema,
+	refreshRequestSchema,
 	// forgotPasswordRequestSchema,
 	registerRequestSchema,
 } from "../validators/index.js";
@@ -31,51 +31,51 @@ const register = asyncHandler(async (req, res) => {
 	return success(res, result);
 });
 
-// const login = asyncHandler(async (req, res) => {
-// 	const { body } = validateRequest(
-// 		{
-// 			body: loginRequestSchema,
-// 		},
-// 		req,
-// 	);
+const login = asyncHandler(async (req, res) => {
+	const { body } = validateRequest(
+		{
+			body: loginRequestSchema,
+		},
+		req,
+	);
 
-// 	const result = await authService.login({
-// 		data: body,
-// 		requestMetadata: req.requestMetadata,
-// 	});
+	const result = await authService.login({
+		data: body,
+		requestMetadata: req.requestMetadata,
+	});
 
-// 	return success(res, result);
-// });
+	return success(res, result);
+});
 
-// const refresh = asyncHandler(async (req, res) => {
-// 	const { body } = validateRequest(
-// 		{
-// 			body: refreshRequestSchema,
-// 		},
-// 		req,
-// 	);
+const refresh = asyncHandler(async (req, res) => {
+	const { body } = validateRequest(
+		{
+			body: refreshRequestSchema,
+		},
+		req,
+	);
 
-// 	const { refreshToken } = body;
+	const { refreshToken } = body;
 
-// 	const result = await authService.refresh(refreshToken, req.requestMetadata);
+	const result = await authService.refresh(refreshToken, req.requestMetadata);
 
-// 	return success(res, result);
-// });
+	return success(res, result);
+});
 
-// const logout = asyncHandler(async (req, res) => {
-// 	const { body } = validateRequest(
-// 		{
-// 			body: logoutRequestSchema,
-// 		},
-// 		req,
-// 	);
+const logout = asyncHandler(async (req, res) => {
+	const { body } = validateRequest(
+		{
+			body: logoutRequestSchema,
+		},
+		req,
+	);
 
-// 	const { refreshToken } = body;
+	const { refreshToken } = body;
 
-// 	await authService.logout(refreshToken);
+	await authService.logout(refreshToken);
 
-// 	return success(res, null, "Logged out successfully.");
-// });
+	return success(res, null, "Logged out successfully.");
+});
 
 // const revokeSession = asyncHandler(async (req, res) => {
 // 	await authService.revokeSession(req.user._id, req.params.sessionId);
@@ -117,9 +117,9 @@ const register = asyncHandler(async (req, res) => {
 export default {
 	// sessions,
 	register,
-	// login,
-	// refresh,
-	// logout,
+	login,
+	refresh,
+	logout,
 	// revokeSession,
 	// revokeOtherSessions,
 	// me,

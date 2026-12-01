@@ -4,9 +4,9 @@ async function create(userData) {
 	return User.create(userData);
 }
 
-// async function findById(target) {
-// 	return User.findById(target);
-// }
+async function findById(target) {
+	return User.findById(target);
+}
 
 async function findByEmail(email) {
 	if (!email) {
@@ -108,7 +108,7 @@ async function findByEmail(email) {
 
 export default {
 	create,
-	// findById,
+	findById,
 	findByEmail,
 	// // save,
 	// updateProfile,

@@ -38,20 +38,20 @@ async function create(sessionData) {
 // 	});
 // }
 
-// async function findByRefreshTokenHash(hash) {
-// 	return Session.findOne({
-// 		refreshTokenHash: hash,
-// 		isRevoked: false,
-// 	});
-// }
+async function findByRefreshTokenHash(hash) {
+	return Session.findOne({
+		refreshTokenHash: hash,
+		isRevoked: false,
+	});
+}
 
-// async function revoke(session) {
-// 	session.isRevoked = true;
+async function revoke(session) {
+	session.isRevoked = true;
 
-// 	session.revokedAt = new Date();
+	session.revokedAt = new Date();
 
-// 	return session.save();
-// }
+	return session.save();
+}
 
 // // async function revokeAll(userId) {
 // // 	return Session.updateMany(
@@ -122,8 +122,8 @@ export default {
 	// // findByUser,
 	// findActiveByUser,
 	// findActiveByIdAndUser,
-	// findByRefreshTokenHash,
-	// revoke,
+	findByRefreshTokenHash,
+	revoke,
 	// // revokeAll,
 	// revokeAllExcept,
 

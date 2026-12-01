@@ -27,60 +27,62 @@ class SessionService {
 			refreshToken,
 		};
 	}
-	// async rotate(refreshToken, metadata = {}) {
-	// 	/**
-	// 	 * 1. Verify JWT signature.
-	// 	 */
-	// 	refreshTokenService.verify(refreshToken);
-	// 	/**
-	// 	 * 2. Hash the received token.
-	// 	 */
-	// 	const refreshTokenHash = hashToken(refreshToken);
-	// 	/**
-	// 	 * 3. Find the matching active session.
-	// 	 */
-	// 	const session =
-	// 		await sessionRepository.findByRefreshTokenHash(refreshTokenHash);
-	// 	if (!session) {
-	// 		throw new AppError(
-	// 			"Invalid refresh token.",
-	// 			HTTP_STATUS.UNAUTHORIZED,
-	// 			ErrorCodes.UNAUTHORIZED,
-	// 		);
-	// 	}
-	// 	/**
-	// 	 * 4. Load the user.
-	// 	 */
-	// 	const user = await userRepository.findById(session.user);
-	// 	if (!user || !user.active) {
-	// 		throw new AppError(
-	// 			"Invalid refresh token.",
-	// 			HTTP_STATUS.UNAUTHORIZED,
-	// 			ErrorCodes.UNAUTHORIZED,
-	// 		);
-	// 	}
-	// 	/**
-	// 	 * 5. Revoke the old session.
-	// 	 */
-	// 	await sessionRepository.revoke(session);
-	// 	/**
-	// 	 * 6. Issue a brand-new session.
-	// 	 */
-	// 	return this.create(user, metadata);
-	// }
-	// async logout(refreshToken) {
-	// 	/**
-	// 	 * Verify signature and expiration first.
-	// 	 */
-	// 	refreshTokenService.verify(refreshToken);
-	// 	const refreshTokenHash = hashToken(refreshToken);
-	// 	const session =
-	// 		await sessionRepository.findByRefreshTokenHash(refreshTokenHash);
-	// 	if (!session) {
-	// 		return;
-	// 	}
-	// 	await sessionRepository.revoke(session);
-	// }
+
+	async rotate(refreshToken, metadata = {}) {
+		/**
+		 * 1. Verify JWT signature.
+		 */
+		refreshTokenService.verify(refreshToken);
+		/**
+		 * 2. Hash the received token.
+		 */
+		const refreshTokenHash = hashToken(refreshToken);
+		/**
+		 * 3. Find the matching active session.
+		 */
+		const session =
+			await sessionRepository.findByRefreshTokenHash(refreshTokenHash);
+		if (!session) {
+			throw new AppError(
+				"Invalid refresh token.",
+				HTTP_STATUS.UNAUTHORIZED,
+				ErrorCodes.UNAUTHORIZED,
+			);
+		}
+		/**
+		 * 4. Load the user.
+		 */
+		const user = await userRepository.findById(session.user);
+		if (!user || !user.active) {
+			throw new AppError(
+				"Invalid refresh token.",
+				HTTP_STATUS.UNAUTHORIZED,
+				ErrorCodes.UNAUTHORIZED,
+			);
+		}
+		/**
+		 * 5. Revoke the old session.
+		 */
+		await sessionRepository.revoke(session);
+		/**
+		 * 6. Issue a brand-new session.
+		 */
+		return this.create(user, metadata);
+	}
+
+	async logout(refreshToken) {
+		/**
+		 * Verify signature and expiration first.
+		 */
+		refreshTokenService.verify(refreshToken);
+		const refreshTokenHash = hashToken(refreshToken);
+		const session =
+			await sessionRepository.findByRefreshTokenHash(refreshTokenHash);
+		if (!session) {
+			return;
+		}
+		await sessionRepository.revoke(session);
+	}
 	// async list(userId, currentSessionId) {
 	// 	const sessions = await sessionRepository.findActiveByUser(userId);
 	// 	return {

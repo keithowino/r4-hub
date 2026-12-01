@@ -24,10 +24,7 @@ router.get("/health", (req, res) => {
 	);
 });
 
-// router.use("/auth", authRoutes);
-// router.use("/ideations", ideationRoutes);
-
 router.use("/auth", authRoutes);
-// app.use("/resources", resourceRoutes);
+// router.use("/resources", resourceRoutes);
 
 export default router;

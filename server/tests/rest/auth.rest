@@ -2,8 +2,8 @@
 
 @emailA = designsolutions1629@gmail.com
 @passwordA = keith@1234
-@accessTokenA = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2YjBmMTdhMmFmMGY5ZTRiNTk1MDZkNmYiLCJlbWFpbCI6ImRlc2lnbnNvbHV0aW9uczE2MjlAZ21haWwuY29tIiwic2lkIjoiNmIwZjE3YTJhZjBmOWU0YjU5NTA2ZDcwIiwiaWF0IjoxNzk2MTUxMjAyLCJleHAiOjE3OTYyMzc2MDIsImF1ZCI6InI0X2h1Yl9jbGllbnQiLCJpc3MiOiJyNF9odWIifQ.soKa-jU37LdUiwvt0yi_DvaOxHDUeh4pXlscrbqnHPA
-@refreshTokenA = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2YjBmMTdhMmFmMGY5ZTRiNTk1MDZkNmYiLCJqdGkiOiIxMWJhNWYzNi04NmMwLTQxY2QtYjlmNi1lZTFiY2ZlZTZhMjciLCJpYXQiOjE3OTYxNTEyMDIsImV4cCI6MTc5NzM2MDgwMiwiYXVkIjoicjRfaHViX2NsaWVudCIsImlzcyI6InI0X2h1YiJ9.XVBJTvG8YAdbtZV8qqwHr09PWWKBFgWfTYzkSSpRQHg
+@accessTokenA = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2YjBmMTdhMmFmMGY5ZTRiNTk1MDZkNmYiLCJlbWFpbCI6ImRlc2lnbnNvbHV0aW9uczE2MjlAZ21haWwuY29tIiwic2lkIjoiNmIwZjMyM2VhOWVlZTdjM2I3MDM4YzBlIiwiaWF0IjoxNzk2MTU4MDE0LCJleHAiOjE3OTYyNDQ0MTQsImF1ZCI6InI0X2h1Yl9jbGllbnQiLCJpc3MiOiJyNF9odWIifQ.OXABe1Q7EfHGoRCRiwNQkxhRxeFZ3QEuqAvg2ytwyxI
+@refreshTokenA = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2YjBmMTdhMmFmMGY5ZTRiNTk1MDZkNmYiLCJqdGkiOiJlYjA4ZGMwMy1jN2Y5LTQ0YzItYWE4YS1hODZjYzM2MWUyNzUiLCJpYXQiOjE3OTYxNTgwMTQsImV4cCI6MTc5NzM2NzYxNCwiYXVkIjoicjRfaHViX2NsaWVudCIsImlzcyI6InI0X2h1YiJ9._cgXVhJ1SW4RswQTOcjr3LmZi4Xj6-kDJ0UqLIwlAh4
 
 @emailB = rembo1234@gmail.com
 @passwordB = rembo@1234
@@ -21,4 +21,42 @@ Content-Type: application/json
     "lastName": "Owino",
     "email": "{{emailA}}",
     "password": "{{passwordA}}"
+}
+
+### Login User A
+
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+    "email": "{{emailA}}",
+    "password": "{{passwordA}}"
+}
+
+### Login User B
+
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+    "email": "{{emailB}}",
+    "password": "{{passwordB}}"
+}
+
+### Logout ("refreshToken": "{{refreshTokenA}}")
+
+POST {{baseUrl}}/auth/logout
+Content-Type: application/json
+
+{
+	"refreshToken": "{{refreshTokenA}}"
+}
+
+### Successful Refresh ("refreshToken": "<refresh_token_from_login_response>"), then Reuse the Old Refresh Token
+
+POST {{baseUrl}}/auth/refresh
+Content-Type: application/json
+
+{
+    "refreshToken": "{{refreshTokenA}}"
 }

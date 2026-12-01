@@ -1,0 +1,33 @@
+import { Router } from "express";
+import { database } from "../bootstrap/index.js";
+import { success } from "../lib/index.js";
+import { authRoutes } from "../../modules/index.js";
+
+const router = Router();
+
+/**
+ * Health check
+ */
+router.get("/health", (req, res) => {
+	const databaseConnected = database.isDatabaseConnected();
+
+	return success(
+		res,
+		{
+			status: databaseConnected ? "healthy" : "degraded",
+			api: "up",
+			database: databaseConnected ? "connected" : "disconnected",
+		},
+		databaseConnected
+			? "API is healthy."
+			: "API is running but database is unavailable.",
+	);
+});
+
+// router.use("/auth", authRoutes);
+// router.use("/ideations", ideationRoutes);
+
+router.use("/auth", authRoutes);
+// app.use("/resources", resourceRoutes);
+
+export default router;

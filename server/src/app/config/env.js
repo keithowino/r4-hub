@@ -25,32 +25,32 @@ const envSchema = z.object({
 
 	CLIENT_URL: z.url().default("http://localhost:3000"),
 
-	// CLOUDINARY_CLOUD_NAME: z
-	// 	.string()
-	// 	.min(1, "CLOUDINARY_CLOUD_NAME is required."),
+	CLOUDINARY_CLOUD_NAME: z
+		.string()
+		.min(1, "CLOUDINARY_CLOUD_NAME is required."),
 
-	// CLOUDINARY_API_KEY: z.string().min(1, "CLOUDINARY_API_KEY is required."),
+	CLOUDINARY_API_KEY: z.string().min(1, "CLOUDINARY_API_KEY is required."),
 
-	// CLOUDINARY_API_SECRET: z
-	// 	.string()
-	// 	.min(1, "CLOUDINARY_API_SECRET is required."),
+	CLOUDINARY_API_SECRET: z
+		.string()
+		.min(1, "CLOUDINARY_API_SECRET is required."),
 
-	// JWT_ACCESS_SECRET: z
-	// 	.string()
-	// 	.min(32, "JWT_ACCESS_SECRET must be at least 32 characters."),
+	JWT_ACCESS_SECRET: z
+		.string()
+		.min(32, "JWT_ACCESS_SECRET must be at least 32 characters."),
 
-	// JWT_REFRESH_SECRET: z
-	// 	.string()
-	// 	.min(32, "JWT_REFRESH_SECRET must be at least 32 characters."),
+	JWT_REFRESH_SECRET: z
+		.string()
+		.min(32, "JWT_REFRESH_SECRET must be at least 32 characters."),
 
-	// // // JWT_ACCESS_EXPIRES: z.string().default("15m"),
-	// JWT_ACCESS_EXPIRES: z.string().default("1d"),
+	// // JWT_ACCESS_EXPIRES: z.string().default("15m"),
+	JWT_ACCESS_EXPIRES: z.string().default("1d"),
 
-	// JWT_REFRESH_EXPIRES: z.string().default("7d"),
+	JWT_REFRESH_EXPIRES: z.string().default("7d"),
 
-	// JWT_ISSUER: z.string().default("preemie-three"),
+	JWT_ISSUER: z.string().default("preemie-three"),
 
-	// JWT_AUDIENCE: z.string().default("preemie-three-client"),
+	JWT_AUDIENCE: z.string().default("preemie-three-client"),
 
 	// RESEND_API_KEY: z.string().min(1, "RESEND_API_KEY is required."),
 
@@ -74,24 +74,24 @@ if (!parsedEnv.success) {
 export const env = {
 	nodeEnv: parsedEnv.data.NODE_ENV,
 	port: parsedEnv.data.PORT,
-	// requestBodyLimit: parsedEnv.data.REQUEST_BODY_LIMIT,
+	requestBodyLimit: parsedEnv.data.REQUEST_BODY_LIMIT,
 	mongoUri: parsedEnv.data.MONGODB_URI,
 	clientUrl: parsedEnv.data.CLIENT_URL,
 
-	// cloudinary: {
-	// 	cloudName: parsedEnv.data.CLOUDINARY_CLOUD_NAME,
-	// 	apiKey: parsedEnv.data.CLOUDINARY_API_KEY,
-	// 	apiSecret: parsedEnv.data.CLOUDINARY_API_SECRET,
-	// },
+	cloudinary: {
+		cloudName: parsedEnv.data.CLOUDINARY_CLOUD_NAME,
+		apiKey: parsedEnv.data.CLOUDINARY_API_KEY,
+		apiSecret: parsedEnv.data.CLOUDINARY_API_SECRET,
+	},
 
-	// jwt: {
-	// 	accessSecret: parsedEnv.data.JWT_ACCESS_SECRET,
-	// 	refreshSecret: parsedEnv.data.JWT_REFRESH_SECRET,
-	// 	accessExpires: parsedEnv.data.JWT_ACCESS_EXPIRES,
-	// 	refreshExpires: parsedEnv.data.JWT_REFRESH_EXPIRES,
-	// 	issuer: parsedEnv.data.JWT_ISSUER,
-	// 	audience: parsedEnv.data.JWT_AUDIENCE,
-	// },
+	jwt: {
+		accessSecret: parsedEnv.data.JWT_ACCESS_SECRET,
+		refreshSecret: parsedEnv.data.JWT_REFRESH_SECRET,
+		accessExpires: parsedEnv.data.JWT_ACCESS_EXPIRES,
+		refreshExpires: parsedEnv.data.JWT_REFRESH_EXPIRES,
+		issuer: parsedEnv.data.JWT_ISSUER,
+		audience: parsedEnv.data.JWT_AUDIENCE,
+	},
 
 	// email: {
 	// 	resendApiKey: parsedEnv.data.RESEND_API_KEY,

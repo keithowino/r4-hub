@@ -127,8 +127,9 @@
 
 	body {
 		/* original */
-		/* @apply bg-background text-foreground; */
-		@apply bg-[#030712] text-foreground;
+		@apply bg-background text-foreground;
+		/* former */
+		/* @apply bg-[#030712] text-foreground; */
 	}
 
 	button:not(:disabled),
@@ -136,9 +137,9 @@
 		cursor: pointer;
 	}
 
-	html {
+	/* html {
 		@apply font-sans;
-	}
+	} */
 
 	::-webkit-scrollbar {
 		@apply w-1.5;

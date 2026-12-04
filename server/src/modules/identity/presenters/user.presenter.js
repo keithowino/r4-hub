@@ -41,6 +41,8 @@ class UserPresenter {
 			lastName: user.lastName,
 			email: user.email,
 
+			role: user.role,
+
 			// avatar: this.presentAvatar(user.avatar),
 
 			// preferences: {

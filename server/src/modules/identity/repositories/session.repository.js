@@ -82,38 +82,38 @@ async function revoke(session) {
 // 	);
 // }
 
-// /**
-//  * ### Why this is preferable
-//  *
-//  * The database itself enforces all four conditions:
-//  * - _id       === sid
-//  * - user      === sub
-//  * - isRevoked === false
-//  * - expiresAt > now
-//  * Only when all four match does MongoDB update lastActivityAt.
-//  *
-//  * So we don't have a window where: validate session -> session gets revoked -> touch revoked session
-//  */
-// async function touchActiveByIdAndUser(sessionId, userId) {
-// 	const now = new Date();
+/**
+ * ### Why this is preferable
+ *
+ * The database itself enforces all four conditions:
+ * - _id       === sid
+ * - user      === sub
+ * - isRevoked === false
+ * - expiresAt > now
+ * Only when all four match does MongoDB update lastActivityAt.
+ *
+ * So we don't have a window where: validate session -> session gets revoked -> touch revoked session
+ */
+async function touchActiveByIdAndUser(sessionId, userId) {
+	const now = new Date();
 
-// 	return Session.findOneAndUpdate(
-// 		{
-// 			_id: sessionId,
-// 			user: userId,
-// 			isRevoked: false,
-// 			expiresAt: { $gt: now },
-// 		},
-// 		{
-// 			$set: {
-// 				lastActivityAt: now,
-// 			},
-// 		},
-// 		{
-// 			returnDocument: "after",
-// 		},
-// 	);
-// }
+	return Session.findOneAndUpdate(
+		{
+			_id: sessionId,
+			user: userId,
+			isRevoked: false,
+			expiresAt: { $gt: now },
+		},
+		{
+			$set: {
+				lastActivityAt: now,
+			},
+		},
+		{
+			returnDocument: "after",
+		},
+	);
+}
 
 export default {
 	create,
@@ -127,5 +127,5 @@ export default {
 	// // revokeAll,
 	// revokeAllExcept,
 
-	// touchActiveByIdAndUser,
+	touchActiveByIdAndUser,
 };

@@ -20,7 +20,17 @@ const social = {
 	instagram: "r4.hub",
 };
 
+const stack = [
+	"MongoDB",
+	"Express",
+	"React",
+	"Node.js",
+	"Vercel",
+	"Cloudinary",
+];
+
 export default {
 	metadata,
 	social,
+	stack,
 };

@@ -1,9 +1,8 @@
 import { Link } from "react-router-dom";
 // import { useAuth } from "../lib/context/AuthContext.jsx";
-// import HomeNav from "../components/home/Navbar.jsx";
-// import HomeFooter from "../components/home/Footer.jsx";
 // import { RedirectToDashboard } from "../components/common/Buttons.jsx";
 import { MetaDataInsert, platformData, useCommon } from "@/platform/index.js";
+import { Text } from "@/components/ui/typography/Text.jsx";
 
 const features = [
 	{
@@ -28,20 +27,11 @@ const features = [
 	},
 ];
 
-const stack = [
-	"MongoDB",
-	"Express",
-	"React",
-	"Node.js",
-	"Vercel",
-	"Cloudinary",
-];
-
 const LandingPage = () => {
 	// const { isAuthenticated } = useAuth();
 	let isAuthenticated = true; // Dummy
 	const { styles } = useCommon();
-	const { metadata } = platformData;
+	const { metadata, stack } = platformData;
 
 	return (
 		<>
@@ -55,12 +45,10 @@ const LandingPage = () => {
 
 			<section>
 				{/* Grid background */}
-				{/* <div style={styles.grid} aria-hidden="true" /> */}
+				<div style={styles.grid} aria-hidden="true" />
 
 				{/* Glow */}
-				{/* <div style={styles.glow} aria-hidden="true" /> */}
-
-				{/* <HomeNav /> */}
+				<div style={styles.glow} aria-hidden="true" />
 
 				<div className="container mx-auto">
 					<section className="relative z-1 flex flex-col items-center text-center pt-20 px-6 pb-15 max-w-3xl my-0 mx-auto">
@@ -68,18 +56,22 @@ const LandingPage = () => {
 							<span style={styles.badgeDot} />
 							Developer Resource Manager
 						</div>
-
-						<h1 style={styles.heroHeading}>
+						<h1
+							style={{ fontSize: "clamp(36px, 6vw, 64px)" }}
+							className="font-extrabold leading-tight text-muted-foreground mb-5 tracking-tight"
+						>
 							All your dev tools.
 							<br />
-							<span style={styles.heroAccent}>One place.</span>
+							<span className="bg-linear-to-r from-primary to-primary/15 bg-clip-text text-transparent">
+								One place.
+							</span>
 						</h1>
 
-						<p style={styles.heroSub}>
+						<Text className="max-w-xl mb-9" size="text-lg">
 							Stop hunting through browser tabs and bookmarks. R4
 							Hub keeps every API, LLM, platform, and tool
 							organized, searchable, and a single click away.
-						</p>
+						</Text>
 
 						<div style={styles.heroCta}>
 							{isAuthenticated ? (
@@ -99,7 +91,6 @@ const LandingPage = () => {
 								</>
 							)}
 						</div>
-
 						{/* Terminal block */}
 						<div style={styles.terminal}>
 							<div style={styles.terminalBar}>

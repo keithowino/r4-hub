@@ -89,13 +89,13 @@ const logout = asyncHandler(async (req, res) => {
 // 	return success(res, null, "Other sessions revoked successfully.");
 // });
 
-// const me = asyncHandler(async (req, res) => {
-// 	const result = {
-// 		user: userPresenter.present(req.user),
-// 	};
+const me = asyncHandler(async (req, res) => {
+	const result = {
+		user: userPresenter.present(req.user),
+	};
 
-// 	return success(res, result);
-// });
+	return success(res, result);
+});
 
 // const forgotPassword = asyncHandler(async (req, res) => {
 // 	const { body } = validateRequest(
@@ -122,6 +122,6 @@ export default {
 	logout,
 	// revokeSession,
 	// revokeOtherSessions,
-	// me,
+	me,
 	// forgotPassword,
 };

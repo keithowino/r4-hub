@@ -1,6 +1,6 @@
 import { Outlet } from "react-router-dom";
-import AppFooter from "./AppFooter.jsx";
-import AppHeader from "./AppHeader.jsx";
+import GatewayHeader from "./GatewayHeader.jsx";
+import GatewayFooter from "./GatewayFooter.jsx";
 
 /**
  * Public-facing shell: header + page content + footer.
@@ -10,11 +10,11 @@ import AppHeader from "./AppHeader.jsx";
 export default function MarketingLayout() {
 	return (
 		<div className="flex min-h-screen flex-col">
-			<AppHeader />
+			<GatewayHeader />
 			<main id="main-content" className="flex-1">
 				<Outlet />
 			</main>
-			<AppFooter />
+			<GatewayFooter />
 		</div>
 	);
 }

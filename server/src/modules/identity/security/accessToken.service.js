@@ -18,28 +18,28 @@ class AccessTokenService {
 		);
 	}
 
-	// verify(token) {
-	// 	try {
-	// 		return jwt.verify(token, env.jwt.accessSecret, {
-	// 			issuer: env.jwt.issuer,
-	// 			audience: env.jwt.audience,
-	// 		});
-	// 	} catch (error) {
-	// 		if (error.name === "TokenExpiredError") {
-	// 			throw new AppError(
-	// 				"Access token has expired.",
-	// 				HTTP_STATUS.UNAUTHORIZED,
-	// 				ErrorCodes.UNAUTHORIZED,
-	// 			);
-	// 		}
+	verify(token) {
+		try {
+			return jwt.verify(token, env.jwt.accessSecret, {
+				issuer: env.jwt.issuer,
+				audience: env.jwt.audience,
+			});
+		} catch (error) {
+			if (error.name === "TokenExpiredError") {
+				throw new AppError(
+					"Access token has expired.",
+					HTTP_STATUS.UNAUTHORIZED,
+					ErrorCodes.UNAUTHORIZED,
+				);
+			}
 
-	// 		throw new AppError(
-	// 			"Invalid access token.",
-	// 			HTTP_STATUS.UNAUTHORIZED,
-	// 			ErrorCodes.UNAUTHORIZED,
-	// 		);
-	// 	}
-	// }
+			throw new AppError(
+				"Invalid access token.",
+				HTTP_STATUS.UNAUTHORIZED,
+				ErrorCodes.UNAUTHORIZED,
+			);
+		}
+	}
 }
 
 export default new AccessTokenService();

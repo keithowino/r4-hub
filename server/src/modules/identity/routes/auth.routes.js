@@ -1,7 +1,6 @@
 import { Router } from "express";
-import { authController } from "../controllers/index.js";
-// import { accountController, authController } from "../controllers/index.js";
-// import authenticate from "../middleware/authenticate.js";
+import { authController } from "../controllers/index.js"; // accountController
+import authenticate from "../middleware/authenticate.js";
 // import {
 // 	validateImageContent,
 // 	uploadAvatar as parseAvatarUpload,
@@ -16,10 +15,10 @@ router.post("/refresh", authController.refresh);
 router.post("/logout", authController.logout);
 // // router.post("/forgot-password", authController.forgotPassword);
 
-// /** Auth */
-// router.use(authenticate);
-// // Existing account bootstrap endpoint
-// router.get("/me", authController.me);
+/** Auth */
+router.use(authenticate);
+/** Existing account bootstrap endpoint */
+router.get("/me", authController.me);
 
 // /** Account profile */
 // // New account endpoints

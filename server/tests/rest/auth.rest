@@ -2,8 +2,8 @@
 
 @emailA = designsolutions1629@gmail.com
 @passwordA = keith@1234
-@accessTokenA = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2YjBmMTdhMmFmMGY5ZTRiNTk1MDZkNmYiLCJlbWFpbCI6ImRlc2lnbnNvbHV0aW9uczE2MjlAZ21haWwuY29tIiwic2lkIjoiNmIwZjMyM2VhOWVlZTdjM2I3MDM4YzBlIiwiaWF0IjoxNzk2MTU4MDE0LCJleHAiOjE3OTYyNDQ0MTQsImF1ZCI6InI0X2h1Yl9jbGllbnQiLCJpc3MiOiJyNF9odWIifQ.OXABe1Q7EfHGoRCRiwNQkxhRxeFZ3QEuqAvg2ytwyxI
-@refreshTokenA = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2YjBmMTdhMmFmMGY5ZTRiNTk1MDZkNmYiLCJqdGkiOiJlYjA4ZGMwMy1jN2Y5LTQ0YzItYWE4YS1hODZjYzM2MWUyNzUiLCJpYXQiOjE3OTYxNTgwMTQsImV4cCI6MTc5NzM2NzYxNCwiYXVkIjoicjRfaHViX2NsaWVudCIsImlzcyI6InI0X2h1YiJ9._cgXVhJ1SW4RswQTOcjr3LmZi4Xj6-kDJ0UqLIwlAh4
+@accessTokenA = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2YjBmMTdhMmFmMGY5ZTRiNTk1MDZkNmYiLCJlbWFpbCI6ImRlc2lnbnNvbHV0aW9uczE2MjlAZ21haWwuY29tIiwic2lkIjoiNmIxMTAzNjIzOWI5NTMwMDlkMjk3MzAwIiwiaWF0IjoxNzk2Mjc3MDkwLCJleHAiOjE3OTYzNjM0OTAsImF1ZCI6InI0X2h1Yl9jbGllbnQiLCJpc3MiOiJyNF9odWIifQ.k1Zn13Kq_7Nb3iYjrKH0gjbOTDmE2lltSQjepBA8Hk0
+@refreshTokenA = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2YjBmMTdhMmFmMGY5ZTRiNTk1MDZkNmYiLCJqdGkiOiJiMzg1YWY5Ni0wNjdlLTQzZDgtYTdmZC1hNmQ5M2Q2ZGFmZWYiLCJpYXQiOjE3OTYyNzcwOTAsImV4cCI6MTc5NzQ4NjY5MCwiYXVkIjoicjRfaHViX2NsaWVudCIsImlzcyI6InI0X2h1YiJ9.jjc8HQjtRh1nu9iH46XfpCblTo31mQAEhGNaLH7lLU4
 
 @emailB = rembo1234@gmail.com
 @passwordB = rembo@1234
@@ -51,6 +51,11 @@ Content-Type: application/json
 {
 	"refreshToken": "{{refreshTokenA}}"
 }
+
+### Authentication — Valid Access Token (First, log in then copy the returned access token.)
+
+GET {{baseUrl}}/auth/me
+Authorization: Bearer {{accessTokenA}}
 
 ### Successful Refresh ("refreshToken": "<refresh_token_from_login_response>"), then Reuse the Old Refresh Token
 

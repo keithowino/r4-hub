@@ -14,7 +14,7 @@ const NEXT_LABEL = {
 	system: "Switch to light theme",
 };
 
-const AppHeader = () => {
+const GatewayHeader = () => {
 	const { theme, setTheme } = useTheme();
 	// const { isAuthenticated } = useAuth();
 	let isAuthenticated = true; // Dummy
@@ -35,42 +35,40 @@ const AppHeader = () => {
 
 	return (
 		<>
-			<nav className="relative z-10 flex items-center justify-between py-5 px-4 sm:px-6 md:px-10 border-b border-[#1e2330] w-full">
+			<nav className="relative z-10 flex items-center justify-between py-5 px-4 sm:px-6 md:px-10 border-b border-border w-full">
 				<Logo
-					gap="2"
-					fontsize="xl"
-					logoIcon={{
-						width: "32px",
-						height: "32px",
-						fontSize: "12px",
-					}}
+					logoClassName="w-8 h-8 text-xs"
+					wrapperClassName="gap-2"
+					brandTitleWrapperClassName="text-xl"
 				/>
 
-				{/* Desktop Navigation */}
 				<div className="hidden md:flex items-center gap-3">
-					{isAuthenticated ? (
-						// <RedirectToDashboard />
-						<p>Go to Dashboard →</p>
-					) : (
-						<>
-							<Link to="/login" style={styles.btnGhost}>
-								Sign in
-							</Link>
-							<Link to="/register" style={styles.btnPrimary}>
-								Get started
-							</Link>
-						</>
-					)}
-				</div>
+					{/* Desktop Navigation */}
+					<div className="hidden md:flex items-center gap-3">
+						{isAuthenticated ? (
+							// <RedirectToDashboard />
+							<p>Go to Dashboard →</p>
+						) : (
+							<>
+								<Link to="/login" style={styles.btnGhost}>
+									Sign in
+								</Link>
+								<Link to="/register" style={styles.btnPrimary}>
+									Get started
+								</Link>
+							</>
+						)}
+					</div>
 
-				<button
-					onClick={cycleTheme}
-					aria-label={NEXT_LABEL[theme]}
-					title={NEXT_LABEL[theme]}
-					className="ml-auto grid h-10 w-10 place-items-center rounded-full border border-border bg-muted/60 transition-colors hover:bg-muted md:ml-0"
-				>
-					<Icon className="h-4 w-4" />
-				</button>
+					<button
+						onClick={cycleTheme}
+						aria-label={NEXT_LABEL[theme]}
+						title={NEXT_LABEL[theme]}
+						className="ml-auto grid h-10 w-10 place-items-center rounded-full border border-border bg-muted/60 transition-colors hover:bg-muted md:ml-0"
+					>
+						<Icon className="h-4 w-4" />
+					</button>
+				</div>
 
 				{/* Mobile Hamburger Button */}
 				<button
@@ -172,4 +170,4 @@ const AppHeader = () => {
 	);
 };
 
-export default AppHeader;
+export default GatewayHeader;

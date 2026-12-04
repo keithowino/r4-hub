@@ -1,3 +1,3 @@
-export { default as AppFooter } from "./AppFooter.jsx";
-export { default as AppHeader } from "./AppHeader.jsx";
+export { default as GatewayFooter } from "./GatewayFooter.jsx";
+export { default as GatewayHeader } from "./GatewayHeader.jsx";
 export { default as MarketingLayout } from "./MarketingLayout.jsx";

@@ -109,23 +109,24 @@ class SessionService {
 	// async revokeOthers(userId, currentSessionId) {
 	// 	await sessionRepository.revokeAllExcept(userId, currentSessionId);
 	// }
-	// /**
-	//  * Translates a missing/invalid session into the platform's existing authentication error.
-	//  */
-	// async validateAccessSession(sessionId, userId) {
-	// 	const session = await sessionRepository.touchActiveByIdAndUser(
-	// 		sessionId,
-	// 		userId,
-	// 	);
-	// 	if (!session) {
-	// 		throw new AppError(
-	// 			"Authentication session is invalid or expired.",
-	// 			HTTP_STATUS.UNAUTHORIZED,
-	// 			ErrorCodes.UNAUTHORIZED,
-	// 		);
-	// 	}
-	// 	return session;
-	// }
+
+	/**
+	 * Translates a missing/invalid session into the platform's existing authentication error.
+	 */
+	async validateAccessSession(sessionId, userId) {
+		const session = await sessionRepository.touchActiveByIdAndUser(
+			sessionId,
+			userId,
+		);
+		if (!session) {
+			throw new AppError(
+				"Authentication session is invalid or expired.",
+				HTTP_STATUS.UNAUTHORIZED,
+				ErrorCodes.UNAUTHORIZED,
+			);
+		}
+		return session;
+	}
 }
 
 export default new SessionService();

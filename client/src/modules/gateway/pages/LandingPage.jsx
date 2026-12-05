@@ -1,226 +1,260 @@
 import { Link } from "react-router-dom";
-// import { useAuth } from "../lib/context/AuthContext.jsx";
-// import { RedirectToDashboard } from "../components/common/Buttons.jsx";
-import { MetaDataInsert, platformData, useCommon } from "@/platform/index.js";
+import { MetaDataInsert, platformData, useIdentity } from "@/platform/index.js";
 import { Text } from "@/components/ui/typography/Text.jsx";
+import Heading from "@/components/ui/typography/Heading";
+import { Badge } from "@/components/ui/badge";
+import { Dot } from "lucide-react";
+import { Card, CardContent, CardHeader } from "@/components/ui/card";
+import { cn } from "@/lib/utils";
+import { RedirectToDashboard } from "@/components/common/Buttons";
 
 const features = [
-	{
-		icon: "⚡",
-		title: "Quick Access",
-		desc: "Favorite your most-used tools and reach them in one click from the top of your dashboard.",
-	},
-	{
-		icon: "🗂️",
-		title: "Organized by Category",
-		desc: "LLMs, databases, hosting, dev tools — every resource lives where you'd expect it.",
-	},
-	{
-		icon: "🔍",
-		title: "Search Everything",
-		desc: "Filter by title, URL, tag, or category across your entire library instantly.",
-	},
-	{
-		icon: "📌",
-		title: "Tag & Annotate",
-		desc: "Add tags and notes to resources so you remember why you saved them.",
-	},
+    {
+        icon: "⚡",
+        title: "Quick Access",
+        desc: "Favorite your most-used tools and reach them in one click from the top of your dashboard.",
+    },
+    {
+        icon: "🗂️",
+        title: "Organized by Category",
+        desc: "LLMs, databases, hosting, dev tools — every resource lives where you'd expect it.",
+    },
+    {
+        icon: "🔍",
+        title: "Search Everything",
+        desc: "Filter by title, URL, tag, or category across your entire library instantly.",
+    },
+    {
+        icon: "📌",
+        title: "Tag & Annotate",
+        desc: "Add tags and notes to resources so you remember why you saved them.",
+    },
 ];
 
+// Shared CTA styles (replace styles.btnPrimaryLg / styles.btnGhostLg)
+const primaryLg =
+    "inline-block rounded-[10px] bg-primary px-7 py-3 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90";
+const ghostLg =
+    "inline-block rounded-[10px] border border-border px-7 py-3 text-sm font-medium text-muted-foreground transition-colors hover:bg-accent hover:text-accent-foreground";
+
 const LandingPage = () => {
-	// const { isAuthenticated } = useAuth();
-	let isAuthenticated = true; // Dummy
-	const { styles } = useCommon();
-	const { metadata, stack } = platformData;
+    const { isAuthenticated } = useIdentity();
+    const { metadata, stack } = platformData;
 
-	return (
-		<>
-			<MetaDataInsert
-				title={metadata.name}
-				description="The ultimate developer resource management platform. Organize, save, and quickly access all your developer tools, AI platforms, documentation, and learning resources in one centralized hub."
-				keywords="developer tools, resource management, AI tools, dev resources, bookmark manager, developer dashboard"
-				url="https://r4-hub.vercel.app"
-				type="website"
-			/>
+    return (
+        <>
+            <MetaDataInsert
+                title={metadata.name}
+                description="The ultimate developer resource management platform. Organize, save, and quickly access all your developer tools, AI platforms, documentation, and learning resources in one centralized hub."
+                keywords="developer tools, resource management, AI tools, dev resources, bookmark manager, developer dashboard"
+                url="https://r4-hub.vercel.app"
+                type="website"
+            />
 
-			<section>
-				{/* Grid background */}
-				<div style={styles.grid} aria-hidden="true" />
+            <div className="relative overflow-x-clip">
+                {/* Decorative background (theme-aware, see index.css utilities) */}
+                <div
+                    className="bg-grid pointer-events-none fixed inset-0 -z-10"
+                    aria-hidden="true"
+                />
+                <div
+                    className="bg-glow pointer-events-none fixed -top-50 left-1/2 -z-10 size-150 max-w-full -translate-x-1/2"
+                    aria-hidden="true"
+                />
 
-				{/* Glow */}
-				<div style={styles.glow} aria-hidden="true" />
+                <div className="container mx-auto">
+                    {/* Hero */}
+                    <section className="relative z-1 mx-auto flex max-w-3xl flex-col items-center px-4 pb-14 pt-12 text-center sm:px-6 sm:pt-20">
+                        <Badge
+                            variant="outline"
+                            className="mb-6 text-xs text-primary"
+                        >
+                            <Dot data-icon="inline-start" />
+                            Developer Resource Manager
+                        </Badge>
 
-				<div className="container mx-auto">
-					<section className="relative z-1 flex flex-col items-center text-center pt-20 px-6 pb-15 max-w-3xl my-0 mx-auto">
-						<div style={styles.badge}>
-							<span style={styles.badgeDot} />
-							Developer Resource Manager
-						</div>
-						<h1
-							style={{ fontSize: "clamp(36px, 6vw, 64px)" }}
-							className="font-extrabold leading-tight text-muted-foreground mb-5 tracking-tight"
-						>
-							All your dev tools.
-							<br />
-							<span className="bg-linear-to-r from-primary to-primary/15 bg-clip-text text-transparent">
-								One place.
-							</span>
-						</h1>
+                        <Heading
+                            level={1}
+                            className="mb-5 text-[clamp(2.25rem,6vw,4rem)] leading-[1.1] text-foreground"
+                        >
+                            All your dev tools.
+                            <br />
+                            <span className="bg-linear-to-r from-primary to-chart-1 bg-clip-text text-transparent">
+                                One place.
+                            </span>
+                        </Heading>
 
-						<Text className="max-w-xl mb-9" size="text-lg">
-							Stop hunting through browser tabs and bookmarks. R4
-							Hub keeps every API, LLM, platform, and tool
-							organized, searchable, and a single click away.
-						</Text>
+                        <Text className="mb-9 max-w-xl" size="text-lg">
+                            Stop hunting through browser tabs and bookmarks. R4
+                            Hub keeps every API, LLM, platform, and tool
+                            organized, searchable, and a single click away.
+                        </Text>
 
-						<div style={styles.heroCta}>
-							{isAuthenticated ? (
-								// <RedirectToDashboard />
-								<p>Go to Dashboard →</p>
-							) : (
-								<>
-									<Link
-										to="/register"
-										style={styles.btnPrimaryLg}
-									>
-										Start for free →
-									</Link>
-									<Link to="/login" style={styles.btnGhostLg}>
-										Sign in
-									</Link>
-								</>
-							)}
-						</div>
-						{/* Terminal block */}
-						<div style={styles.terminal}>
-							<div style={styles.terminalBar}>
-								<span
-									style={{
-										...styles.dot,
-										background: "#ef4444",
-									}}
-								/>
-								<span
-									style={{
-										...styles.dot,
-										background: "#f59e0b",
-									}}
-								/>
-								<span
-									style={{
-										...styles.dot,
-										background: "#22c55e",
-									}}
-								/>
-								<span style={styles.terminalTitle}>
-									r4-hub ~ dashboard
-								</span>
-							</div>
-							<div style={styles.terminalBody}>
-								<div style={styles.terminalLine}>
-									<span style={styles.prompt}>$</span>
-									<span style={styles.cmd}>
-										{" "}
-										r4 --list favorites
-									</span>
-								</div>
-								{[
-									"GitHub",
-									"ChatGPT",
-									"Supabase",
-									"Vercel",
-									"MongoDB Atlas",
-								].map((item, i) => (
-									<div
-										key={item}
-										style={{
-											...styles.terminalLine,
-											animationDelay: `${i * 0.1}s`,
-										}}
-									>
-										<span style={styles.arrow}>›</span>
-										<span style={styles.item}> {item}</span>
-									</div>
-								))}
-								<div style={styles.terminalLine}>
-									<span style={styles.prompt}>$</span>
-									<span style={styles.cmd}>
-										{" "}
-										r4 --search "llm"
-									</span>
-								</div>
-								<div style={styles.terminalLine}>
-									<span style={styles.dimText}>
-										Found 6 resources tagged{" "}
-									</span>
-									<span style={styles.tagText}>#llm</span>
-								</div>
-							</div>
-						</div>
-					</section>
+                        <div className="mb-12 flex flex-wrap justify-center gap-3">
+                            {isAuthenticated ? (
+                                <RedirectToDashboard />
+                            ) : (
+                                <>
+                                    <Link to="/register" className={primaryLg}>
+                                        Start for free →
+                                    </Link>
+                                    <Link to="/login" className={ghostLg}>
+                                        Sign in
+                                    </Link>
+                                </>
+                            )}
+                        </div>
 
-					<section style={styles.section}>
-						<p style={styles.sectionEyebrow}>
-							What {metadata.name} does
-						</p>
-						<h2 style={styles.sectionHeading}>
-							Built around how developers actually work
-						</h2>
-						<div style={styles.featureGrid}>
-							{features.map((f) => (
-								<div key={f.title} style={styles.featureCard}>
-									<div style={styles.featureIcon}>
-										{f.icon}
-									</div>
-									<h3 style={styles.featureTitle}>
-										{f.title}
-									</h3>
-									<p style={styles.featureDesc}>{f.desc}</p>
-								</div>
-							))}
-						</div>
-					</section>
+                        {/*
+                         * Terminal block. Intentionally dark in BOTH themes, so every
+                         * colour inside is explicit. Previously the Card used bg-card
+                         * (white in light mode) with near-white text, which is why it
+                         * appeared to disappear.
+                         */}
+                        <Card className="w-full gap-0 overflow-hidden border-zinc-800 bg-zinc-950 py-0 text-left text-zinc-100">
+                            <CardHeader className="border-b border-zinc-800 bg-zinc-900 px-4 py-3">
+                                <div className="flex items-center gap-1.5">
+                                    {[
+                                        "bg-red-500",
+                                        "bg-amber-500",
+                                        "bg-green-500",
+                                    ].map((color) => (
+                                        <span
+                                            key={color}
+                                            className={cn(
+                                                "inline-block size-2.5 rounded-full",
+                                                color,
+                                            )}
+                                        />
+                                    ))}
+                                    <span className="ml-2 font-mono text-[11px] text-zinc-500">
+                                        r4-hub ~ dashboard
+                                    </span>
+                                </div>
+                            </CardHeader>
+                            <CardContent className="overflow-x-auto px-4 py-4 font-mono text-xs leading-[1.8] sm:px-5 sm:text-[13px]">
+                                <div className="flex items-center whitespace-nowrap">
+                                    <span className="text-indigo-400">$</span>
+                                    <span className="text-zinc-100">
+                                        {" "}
+                                        r4 --list favorites
+                                    </span>
+                                </div>
+                                {[
+                                    "GitHub",
+                                    "ChatGPT",
+                                    "Supabase",
+                                    "Vercel",
+                                    "MongoDB Atlas",
+                                ].map((item) => (
+                                    <div
+                                        key={item}
+                                        className="flex items-center"
+                                    >
+                                        <span className="text-green-500">
+                                            ›
+                                        </span>
+                                        <span className="text-indigo-300">
+                                            {" "}
+                                            {item}
+                                        </span>
+                                    </div>
+                                ))}
+                                <div className="flex items-center whitespace-nowrap">
+                                    <span className="text-indigo-400">$</span>
+                                    <span className="text-zinc-100">
+                                        {" "}
+                                        r4 --search "llm"
+                                    </span>
+                                </div>
+                                <div className="flex items-center whitespace-nowrap">
+                                    <span className="text-zinc-500">
+                                        Found 6 resources tagged{" "}
+                                    </span>
+                                    <span className="text-indigo-400">
+                                        #llm
+                                    </span>
+                                </div>
+                            </CardContent>
+                        </Card>
+                    </section>
 
-					<section style={styles.stackSection}>
-						<p style={styles.stackLabel}>Built with</p>
-						<div style={styles.stackRow}>
-							{stack.map((s) => (
-								<div key={s} style={styles.stackPill}>
-									{s}
-								</div>
-							))}
-						</div>
-					</section>
+                    {/* Features */}
+                    <section className="relative z-1 mx-auto max-w-4xl px-4 py-14 text-center sm:px-6 sm:py-20">
+                        <Text className="mb-3 text-xs font-semibold uppercase tracking-wider text-primary">
+                            What {metadata.name} does
+                        </Text>
+                        <Heading level={2} className="mb-10 sm:mb-12">
+                            Built around how developers actually work
+                        </Heading>
+                        <div className="grid grid-cols-1 gap-4 text-left sm:grid-cols-2 lg:grid-cols-4">
+                            {features.map((f) => (
+                                <Card key={f.title}>
+                                    <CardContent>
+                                        <div className="mb-3 text-2xl">
+                                            {f.icon}
+                                        </div>
+                                        <Heading
+                                            level={3}
+                                            className="mb-2 text-sm font-bold"
+                                        >
+                                            {f.title}
+                                        </Heading>
+                                        <Text className="text-xs">
+                                            {f.desc}
+                                        </Text>
+                                    </CardContent>
+                                </Card>
+                            ))}
+                        </div>
+                    </section>
 
-					<section style={styles.ctaSection}>
-						<div style={styles.ctaCard}>
-							<div style={styles.ctaGlow} aria-hidden="true" />
-							<h2 style={styles.ctaHeading}>
-								Ready to organize your stack?
-							</h2>
-							<p style={styles.ctaSub}>
-								Create a free account and start adding resources
-								in under a minute.
-							</p>
-							{isAuthenticated ? (
-								// <RedirectToDashboard />
-								<p>Go to Dashboard →</p>
-							) : (
-								<Link
-									to="/register"
-									style={styles.btnPrimaryLg}
-								>
-									Create your hub →
-								</Link>
-							)}
-						</div>
-					</section>
-				</div>
+                    {/* Stack */}
+                    <section className="relative z-1 px-4 pb-14 text-center sm:px-6 sm:pb-20">
+                        <p className="mb-4 text-[11px] uppercase tracking-widest text-muted-foreground">
+                            Built with
+                        </p>
+                        <div className="flex flex-wrap justify-center gap-2.5">
+                            {stack.map((s) => (
+                                <div
+                                    key={s}
+                                    className="rounded-full border border-border bg-card px-4 py-1.5 text-xs font-medium text-muted-foreground"
+                                >
+                                    {s}
+                                </div>
+                            ))}
+                        </div>
+                    </section>
 
-				{/* <HomeFooter /> */}
-			</section>
-		</>
-	);
+                    {/* Final CTA */}
+                    <section className="relative z-1 mx-auto max-w-2xl px-4 pb-14 sm:px-6 sm:pb-20">
+                        <div className="relative overflow-hidden rounded-2xl border border-border bg-card px-6 py-10 text-center sm:px-10 sm:py-13">
+                            <div
+                                className="bg-glow pointer-events-none absolute -top-15 left-1/2 h-50 w-75 max-w-full -translate-x-1/2"
+                                aria-hidden="true"
+                            />
+                            <h2 className="relative mb-3 text-[clamp(1.375rem,4vw,2rem)] font-bold text-foreground">
+                                Ready to organize your stack?
+                            </h2>
+                            <p className="relative mb-7 text-sm text-muted-foreground">
+                                Create a free account and start adding resources
+                                in under a minute.
+                            </p>
+                            <div className="relative">
+                                {isAuthenticated ? (
+                                    <RedirectToDashboard />
+                                ) : (
+                                    <Link to="/register" className={primaryLg}>
+                                        Create your hub →
+                                    </Link>
+                                )}
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            </div>
+        </>
+    );
 };
 
 export default LandingPage;

@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import { useCommon } from "../../lib/context/CommonContext";
 
 export const RedirectToDashboard = () => {
-	const { styles } = useCommon();
+	// const { styles } = useCommon();
 
 	return (
 		<Link

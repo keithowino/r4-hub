@@ -1,173 +1,188 @@
 import { Link } from "react-router-dom";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Menu, X, Moon, Sun, Monitor } from "lucide-react";
 import Logo from "@/components/custom/Logo.jsx";
-// import { RedirectToDashboard } from "../common/Buttons";
-// import { useAuth } from "../../lib/context/AuthContext";
-import { platformData, useCommon, useTheme } from "@/platform/index.js";
+import { platformData, useIdentity, useTheme } from "@/platform/index.js";
+import { RedirectToDashboard } from "@/components/common/Buttons";
 
 const THEME_CYCLE = ["light", "dark", "system"];
 const ICONS = { light: Sun, dark: Moon, system: Monitor };
 const NEXT_LABEL = {
-	light: "Switch to dark theme",
-	dark: "Switch to system theme",
-	system: "Switch to light theme",
+    light: "Switch to dark theme",
+    dark: "Switch to system theme",
+    system: "Switch to light theme",
+};
+
+// Shared link styles (replace styles.btnGhost / styles.btnPrimary)
+const ghostLink =
+    "rounded-lg border border-border px-4 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-accent hover:text-accent-foreground";
+const primaryLink =
+    "rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90";
+
+const ThemeToggle = ({ className = "" }) => {
+    const { theme, setTheme } = useTheme();
+    const Icon = ICONS[theme] ?? Monitor;
+
+    const cycleTheme = () => {
+        const next =
+            THEME_CYCLE[(THEME_CYCLE.indexOf(theme) + 1) % THEME_CYCLE.length];
+        setTheme(next);
+    };
+
+    return (
+        <button
+            type="button"
+            onClick={cycleTheme}
+            aria-label={NEXT_LABEL[theme]}
+            title={NEXT_LABEL[theme]}
+            className={`grid size-10 place-items-center rounded-full border border-border bg-muted/60 text-foreground transition-colors hover:bg-muted ${className}`}
+        >
+            <Icon className="size-4" />
+        </button>
+    );
 };
 
 const GatewayHeader = () => {
-	const { theme, setTheme } = useTheme();
-	// const { isAuthenticated } = useAuth();
-	let isAuthenticated = true; // Dummy
-	const { styles } = useCommon();
-	const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+    const { isAuthenticated } = useIdentity();
+    const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+    const { metadata } = platformData;
 
-	const { metadata } = platformData;
-	const Icon = ICONS[theme] ?? Monitor;
+    const closeMobileMenu = () => setIsMobileMenuOpen(false);
 
-	const cycleTheme = () => {
-		const next =
-			THEME_CYCLE[(THEME_CYCLE.indexOf(theme) + 1) % THEME_CYCLE.length];
-		setTheme(next);
-	};
+    // Close on Escape + lock page scroll while the drawer is open
+    useEffect(() => {
+        if (!isMobileMenuOpen) return;
+        const onKey = (e) => e.key === "Escape" && setIsMobileMenuOpen(false);
+        document.addEventListener("keydown", onKey);
+        const prev = document.body.style.overflow;
+        document.body.style.overflow = "hidden";
+        return () => {
+            document.removeEventListener("keydown", onKey);
+            document.body.style.overflow = prev;
+        };
+    }, [isMobileMenuOpen]);
 
-	const toggleMobileMenu = () => setIsMobileMenuOpen(!isMobileMenuOpen);
-	const closeMobileMenu = () => setIsMobileMenuOpen(false);
+    return (
+        <>
+            <nav className="relative z-10 flex w-full items-center justify-between border-b border-border px-4 py-4 sm:px-6 md:px-10 md:py-5">
+                {/* <Logo
+                    logoClassName="w-8 h-8 text-xs"
+                    wrapperClassName="gap-2"
+                    brandTitleWrapperClassName="text-xl"
+                /> */}
+                <Logo />
 
-	return (
-		<>
-			<nav className="relative z-10 flex items-center justify-between py-5 px-4 sm:px-6 md:px-10 border-b border-border w-full">
-				<Logo
-					logoClassName="w-8 h-8 text-xs"
-					wrapperClassName="gap-2"
-					brandTitleWrapperClassName="text-xl"
-				/>
+                {/* Desktop navigation */}
+                <div className="hidden items-center gap-3 md:flex">
+                    {isAuthenticated ? (
+                        <RedirectToDashboard />
+                    ) : (
+                        <>
+                            <Link to="/login" className={ghostLink}>
+                                Sign in
+                            </Link>
+                            <Link to="/register" className={primaryLink}>
+                                Get started
+                            </Link>
+                        </>
+                    )}
+                    <ThemeToggle />
+                </div>
 
-				<div className="hidden md:flex items-center gap-3">
-					{/* Desktop Navigation */}
-					<div className="hidden md:flex items-center gap-3">
-						{isAuthenticated ? (
-							// <RedirectToDashboard />
-							<p>Go to Dashboard →</p>
-						) : (
-							<>
-								<Link to="/login" style={styles.btnGhost}>
-									Sign in
-								</Link>
-								<Link to="/register" style={styles.btnPrimary}>
-									Get started
-								</Link>
-							</>
-						)}
-					</div>
+                {/* Mobile: theme toggle + hamburger (toggle was unreachable on mobile before) */}
+                <div className="flex items-center gap-2 md:hidden">
+                    <ThemeToggle />
+                    <button
+                        type="button"
+                        onClick={() => setIsMobileMenuOpen((o) => !o)}
+                        className="rounded-lg p-2 text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
+                        aria-label="Toggle menu"
+                        aria-expanded={isMobileMenuOpen}
+                    >
+                        {isMobileMenuOpen ? (
+                            <X size={24} />
+                        ) : (
+                            <Menu size={24} />
+                        )}
+                    </button>
+                </div>
+            </nav>
 
-					<button
-						onClick={cycleTheme}
-						aria-label={NEXT_LABEL[theme]}
-						title={NEXT_LABEL[theme]}
-						className="ml-auto grid h-10 w-10 place-items-center rounded-full border border-border bg-muted/60 transition-colors hover:bg-muted md:ml-0"
-					>
-						<Icon className="h-4 w-4" />
-					</button>
-				</div>
+            {/* Mobile menu: slide in from right */}
+            {isMobileMenuOpen && (
+                <>
+                    <div
+                        className="fixed inset-0 z-40 bg-black/60 backdrop-blur-sm md:hidden"
+                        onClick={closeMobileMenu}
+                        aria-hidden="true"
+                    />
 
-				{/* Mobile Hamburger Button */}
-				<button
-					onClick={toggleMobileMenu}
-					className="md:hidden p-2 rounded-lg hover:bg-white/5 transition-colors text-gray-400 hover:text-white"
-					aria-label="Toggle menu"
-				>
-					{isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
-				</button>
-			</nav>
+                    <aside className="fixed right-0 top-0 z-50 h-full w-72 max-w-[85vw] animate-slide-in border-l border-border bg-background p-6 md:hidden">
+                        <div className="mb-8 flex items-center justify-between">
+                            <Logo
+                                logoClassName="w-8 h-8 text-xs"
+                                wrapperClassName="gap-2"
+                                brandTitleWrapperClassName="text-xl"
+                            />
+                            <button
+                                type="button"
+                                onClick={closeMobileMenu}
+                                className="rounded-lg p-2 text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
+                                aria-label="Close menu"
+                            >
+                                <X size={20} />
+                            </button>
+                        </div>
 
-			{/* Mobile Menu - Slide in from right */}
-			{isMobileMenuOpen && (
-				<>
-					{/* Backdrop */}
-					<div
-						className="fixed inset-0 bg-black/60 backdrop-blur-sm z-40 md:hidden"
-						onClick={closeMobileMenu}
-					/>
+                        <div className="flex flex-col gap-3">
+                            {isAuthenticated ? (
+                                <>
+                                    <Link
+                                        to="/overview"
+                                        onClick={closeMobileMenu}
+                                        className="w-full rounded-lg bg-primary px-4 py-3 text-center font-medium text-primary-foreground transition-colors hover:bg-primary/90"
+                                    >
+                                        Dashboard →
+                                    </Link>
+                                    {/* TODO: wire to your real logout (useIdentity) */}
+                                    <button
+                                        type="button"
+                                        onClick={closeMobileMenu}
+                                        className="w-full rounded-lg border border-border px-4 py-3 text-center text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
+                                    >
+                                        Sign Out
+                                    </button>
+                                </>
+                            ) : (
+                                <>
+                                    <Link
+                                        to="/login"
+                                        onClick={closeMobileMenu}
+                                        className="w-full rounded-lg border border-border px-4 py-3 text-center text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
+                                    >
+                                        Sign In
+                                    </Link>
+                                    <Link
+                                        to="/register"
+                                        onClick={closeMobileMenu}
+                                        className="w-full rounded-lg bg-primary px-4 py-3 text-center font-medium text-primary-foreground transition-colors hover:bg-primary/90"
+                                    >
+                                        Get Started
+                                    </Link>
+                                </>
+                            )}
+                        </div>
 
-					{/* Menu Panel */}
-					<div className="fixed top-0 right-0 h-full w-64 bg-[#161920] border-l border-[#2a3044] z-50 p-6 md:hidden animate-slide-in">
-						<div className="flex justify-between items-center mb-8">
-							<Logo gap="2" fontsize="xl" />
-							<button
-								onClick={closeMobileMenu}
-								className="p-2 rounded-lg hover:bg-white/5 transition-colors text-gray-400 hover:text-white"
-							>
-								<X size={20} />
-							</button>
-						</div>
-
-						<div className="flex flex-col gap-3">
-							{isAuthenticated ? (
-								<>
-									<Link
-										to="/overview"
-										onClick={closeMobileMenu}
-										className="w-full py-3 px-4 rounded-lg bg-gradient-to-r from-blue-600 to-purple-600 text-white font-medium text-center hover:shadow-lg hover:shadow-blue-500/25 transition-all"
-									>
-										Dashboard →
-									</Link>
-									<button
-										onClick={() => {
-											// Handle logout
-											closeMobileMenu();
-										}}
-										className="w-full py-3 px-4 rounded-lg border border-[#2a3044] text-gray-400 hover:text-white hover:bg-white/5 transition-colors text-center"
-									>
-										Sign Out
-									</button>
-								</>
-							) : (
-								<>
-									<Link
-										to="/login"
-										onClick={closeMobileMenu}
-										className="w-full py-3 px-4 rounded-lg border border-[#2a3044] text-gray-400 hover:text-white hover:bg-white/5 transition-colors text-center"
-									>
-										Sign In
-									</Link>
-									<Link
-										to="/register"
-										onClick={closeMobileMenu}
-										className="w-full py-3 px-4 rounded-lg bg-gradient-to-r from-blue-600 to-purple-600 text-white font-medium text-center hover:shadow-lg hover:shadow-blue-500/25 transition-all"
-									>
-										Get Started
-									</Link>
-								</>
-							)}
-						</div>
-
-						{/* Footer */}
-						<div className="absolute bottom-6 left-6 right-6 border-t border-[#1e2330] pt-4">
-							<p className="text-xs text-[#3a4260] text-center">
-								© {new Date().getFullYear()} {metadata.name}
-							</p>
-						</div>
-					</div>
-				</>
-			)}
-
-			<style>{`
-        @keyframes slide-in {
-          from {
-            transform: translateX(100%);
-            opacity: 0;
-          }
-          to {
-            transform: translateX(0);
-            opacity: 1;
-          }
-        }
-        .animate-slide-in {
-          animation: slide-in 0.3s ease-out;
-        }
-      `}</style>
-		</>
-	);
+                        <div className="absolute inset-x-6 bottom-6 border-t border-border pt-4">
+                            <p className="text-center text-xs text-muted-foreground">
+                                © {new Date().getFullYear()} {metadata.name}
+                            </p>
+                        </div>
+                    </aside>
+                </>
+            )}
+        </>
+    );
 };
 
 export default GatewayHeader;

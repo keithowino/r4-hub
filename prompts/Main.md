@@ -1,163 +1,136 @@
-The `package.json` file for the React + Vite application i am working used to look like this before i begun updating it:
-
-```json
-{
-	"name": "client",
-	"private": true,
-	"version": "0.0.0",
-	"type": "module",
-	"scripts": {
-		"dev": "vite",
-		"sitemap": "node generate-sitemap.js",
-		"build": "npm run sitemap && vite build",
-		"lint": "eslint .",
-		"preview": "vite preview",
-		"traceWarnings": "echo 'No trace warning setup yet.'"
-	},
-	"dependencies": {
-		"@tanstack/react-query": "^5.101.0",
-		"axios": "^1.18.0",
-		"framer-motion": "^12.40.0",
-		"lucide-react": "^1.14.0",
-		"react": "^19.2.6",
-		"react-dom": "^19.2.6",
-		"react-helmet-async": "^3.0.0",
-		"react-router-dom": "^7.15.0",
-		"react-toastify": "^11.1.0"
-	},
-	"devDependencies": {
-		"@eslint/js": "^10.0.1",
-		"@types/react": "^19.2.14",
-		"@types/react-dom": "^19.2.3",
-		"@vitejs/plugin-react": "^6.0.1",
-		"autoprefixer": "^10.5.0",
-		"eslint": "^10.3.0",
-		"eslint-plugin-react-hooks": "^7.1.1",
-		"eslint-plugin-react-refresh": "^0.5.2",
-		"globals": "^17.6.0",
-		"postcss": "^8.5.14",
-		"tailwindcss": "^3.4.19",
-		"vite": "^8.0.12",
-		"vite-plugin-sitemap": "^0.8.2"
-	}
-}
-```
-
-now it looks like so:
+Here as well:
 
 ```text
-\client\package.json
+~\client\src\modules\gateway\layouts\GatewayFooter.jsx
 ```
 
-```json
-{
-	"name": "client",
-	"private": true,
-	"version": "0.0.0",
-	"type": "module",
-	"scripts": {
-		"dev": "vite",
-		"sitemap": "node generate-sitemap.js",
-		"build": "npm run sitemap && vite build",
-		"lint": "eslint .",
-		"preview": "vite preview",
-		"traceWarnings": "echo 'No trace warning setup yet.'"
-	},
-	"dependencies": {
-		"@tailwindcss/vite": "^4.3.5",
-		"@tanstack/react-query": "^5.108.4",
-		"axios": "^1.21.1",
-		"framer-motion": "^14.14.0",
-		"lucide-react": "^1.85.0",
-		"react": "^19.3.1",
-		"react-dom": "^19.3.1",
-		"react-helmet-async": "^3.2.0",
-		"react-router-dom": "^7.18.7",
-		"react-toastify": "^11.2.0",
-		"tailwindcss": "^4.3.5"
-	},
-	"devDependencies": {
-		"@eslint/js": "^10.0.1",
-		"@types/react": "^19.3.0",
-		"@types/react-dom": "^19.3.0",
-		"@vitejs/devtools": "^0.8.3",
-		"@vitejs/devtools-rolldown": "^0.8.3",
-		"@vitejs/devtools-vite": "^0.8.3",
-		"@vitejs/plugin-react": "^6.3.0",
-		"eslint": "^10.15.0",
-		"eslint-plugin-react-hooks": "^7.1.1",
-		"eslint-plugin-react-refresh": "^0.5.8",
-		"globals": "^17.14.0",
-		"vite": "^8.4.0",
-		"vite-plugin-sitemap": "^0.11.0"
-	}
-}
+```jsx
+import React from "react";
+import Logo from "@/components/custom/Logo.jsx";
+import { platformData, useCommon } from "@/platform/index.js";
+
+const GatewayFooter = () => {
+	const { styles } = useCommon();
+	const { metadata } = platformData;
+
+	return (
+		<footer className="relative z-10 border-t border-[#1e2330] py-6 px-4 sm:px-6 md:px-10 w-full">
+			{/* Desktop Layout */}
+			<div className="hidden sm:flex items-center justify-between gap-3">
+				<Logo
+					logoClassName="w-6 h-6 text-[9px]"
+					wrapperClassName="gap-1"
+					brandTitleWrapperClassName="text-sm"
+				/>
+				<p className="text-xs text-[#3a4260]">
+					© {new Date().getFullYear()} {metadata.name}. All rights
+					reserved.
+				</p>
+				<p className="text-xs text-[#3a4260]">
+					Powered by{" "}
+					<a
+						href={metadata.parentCompany.liveLink}
+						style={styles.footerLink}
+						target="_blank"
+						rel="noopener noreferrer"
+						className="hover:text-[#6c63ff] transition-colors"
+					>
+						{metadata.parentCompany.name}
+					</a>
+				</p>
+			</div>
+
+			{/* Mobile Layout - Centered Stack */}
+			<div className="flex sm:hidden flex-col items-center gap-3">
+				<Logo
+					gap="1"
+					fontsize="sm"
+					logoIcon={{
+						width: "22px",
+						height: "22px",
+						fontSize: "9px",
+					}}
+				/>
+				<p className="text-xs text-[#3a4260] text-center">
+					© {new Date().getFullYear()} {metadata.name}.
+					<br />
+					All rights reserved.
+				</p>
+				<p className="text-xs text-[#3a4260]">
+					Powered by{" "}
+					<a
+						href={metadata.parentCompany.liveLink}
+						style={styles.footerLink}
+						target="_blank"
+						rel="noopener noreferrer"
+						className="hover:text-[#6c63ff] transition-colors"
+					>
+						{metadata.parentCompany.name}
+					</a>
+				</p>
+			</div>
+		</footer>
+	);
+};
+
+export default GatewayFooter;
 ```
 
-The global CSS file used to look like so:
+In this <GatewayFooter /> component let's as well drop the use of the Common provider and revert to use Tailwindcss class styling.
 
-```css
-@import url("https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&display=swap");
+In it, we have this component:
 
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
-
-@layer base {
-	body {
-		@apply bg-[#030712] text-white antialiased;
-	}
-
-	::-webkit-scrollbar {
-		@apply w-1.5;
-	}
-
-	::-webkit-scrollbar-track {
-		@apply bg-[#0A0F1F];
-	}
-
-	::-webkit-scrollbar-thumb {
-		@apply bg-white/10 rounded-full hover:bg-white/20 transition-colors;
-	}
-}
-
-@layer utilities {
-	.glass {
-		@apply bg-white/5 backdrop-blur-xl border border-white/5;
-	}
-
-	.glow {
-		@apply shadow-[0_0_30px_rgba(59,130,246,0.1)];
-	}
-
-	.text-gradient {
-		@apply bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent;
-	}
-}
-
-/* Loading spinner */
-.spinner {
-	border: 2px solid rgba(255, 255, 255, 0.1);
-	border-top-color: #3b82f6;
-	border-radius: 50%;
-	width: 24px;
-	height: 24px;
-	animation: spin 0.8s linear infinite;
-}
-
-@keyframes spin {
-	to {
-		transform: rotate(360deg);
-	}
-}
+```text
+~\client\src\components\custom\Logo.jsx
 ```
 
-now as i am updating the application and preparing it to receive Shadcn `~\client\src\index.css`, looks like so:
+```jsx
+import { cn } from "@/lib/utils";
 
-```css
-@import "tailwindcss";
+const Logo = ({
+	wrapperClassName,
+	logoClassName,
+	brandTitleWrapperClassName = "text-lg",
+}) => {
+	return (
+		<div className={cn("flex items-center", wrapperClassName)}>
+			<div
+				className={cn(
+					"bg-linear-to-br from-blue-500 to-purple-600 rounded-lg flex items-center justify-center font-bold text-white",
+					logoClassName,
+				)}
+			>
+				R4
+			</div>
+			<span
+				className={cn(
+					"font-bold text-foreground",
+					brandTitleWrapperClassName,
+				)}
+			>
+				R4{" "}
+				<span className="bg-linear-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent">
+					Hub
+				</span>
+			</span>
+		</div>
+	);
+};
+
+export default Logo;
 ```
 
-As you might have already noticed, i am transitioning the application to adopt the use of Tailwindcss v4 and in the process of initializing Shadcn.
+Work on it's overall responsiveness also the padding of this part needs attention:
 
-With that said, i need your assistance to come up with a preset that can be generated from [New Project](https://ui.shadcn.com/create). I need for that preset to cover the same or similar styles that the application was previously using
+```jsx
+<div
+	className={cn(
+		"bg-linear-to-br from-blue-500 to-purple-600 rounded-lg flex items-center justify-center font-bold text-white",
+		logoClassName,
+	)}
+>
+	R4
+</div>
+```
+
+When the screen width starts to decrease it's padding hasn't been configured.

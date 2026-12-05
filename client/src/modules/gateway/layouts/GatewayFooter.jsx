@@ -1,69 +1,34 @@
-import React from "react";
 import Logo from "@/components/custom/Logo.jsx";
-import { platformData, useCommon } from "@/platform/index.js";
+import { platformData } from "@/platform/index.js";
 
 const GatewayFooter = () => {
-	const { styles } = useCommon();
-	const { metadata } = platformData;
+    const { metadata } = platformData;
 
-	return (
-		<footer className="relative z-10 border-t border-[#1e2330] py-6 px-4 sm:px-6 md:px-10 w-full">
-			{/* Desktop Layout */}
-			<div className="hidden sm:flex items-center justify-between gap-3">
-				<Logo
-					logoClassName="w-6 h-6 text-[9px]"
-					wrapperClassName="gap-1"
-					brandTitleWrapperClassName="text-sm"
-				/>
-				<p className="text-xs text-[#3a4260]">
-					© {new Date().getFullYear()} {metadata.name}. All rights
-					reserved.
-				</p>
-				<p className="text-xs text-[#3a4260]">
-					Powered by{" "}
-					<a
-						href={metadata.parentCompany.liveLink}
-						style={styles.footerLink}
-						target="_blank"
-						rel="noopener noreferrer"
-						className="hover:text-[#6c63ff] transition-colors"
-					>
-						{metadata.parentCompany.name}
-					</a>
-				</p>
-			</div>
+    return (
+        <footer className="relative z-10 w-full border-t border-border px-4 pt-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] sm:px-6 md:px-10">
+            {/* One layout: stacked + centered on mobile, a single row from md up */}
+            <div className="flex flex-col items-center gap-3 text-center md:flex-row md:justify-between md:text-left">
+                <Logo size="sm" />
 
-			{/* Mobile Layout - Centered Stack */}
-			<div className="flex sm:hidden flex-col items-center gap-3">
-				<Logo
-					gap="1"
-					fontsize="sm"
-					logoIcon={{
-						width: "22px",
-						height: "22px",
-						fontSize: "9px",
-					}}
-				/>
-				<p className="text-xs text-[#3a4260] text-center">
-					© {new Date().getFullYear()} {metadata.name}.
-					<br />
-					All rights reserved.
-				</p>
-				<p className="text-xs text-[#3a4260]">
-					Powered by{" "}
-					<a
-						href={metadata.parentCompany.liveLink}
-						style={styles.footerLink}
-						target="_blank"
-						rel="noopener noreferrer"
-						className="hover:text-[#6c63ff] transition-colors"
-					>
-						{metadata.parentCompany.name}
-					</a>
-				</p>
-			</div>
-		</footer>
-	);
+                <p className="text-xs text-muted-foreground">
+                    © {new Date().getFullYear()} {metadata.name}.
+                    <br className="sm:hidden" /> All rights reserved.
+                </p>
+
+                <p className="text-xs text-muted-foreground">
+                    Powered by{" "}
+                    <a
+                        href={metadata.parentCompany.liveLink}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="font-medium text-foreground/70 underline-offset-4 transition-colors hover:text-primary hover:underline"
+                    >
+                        {metadata.parentCompany.name}
+                    </a>
+                </p>
+            </div>
+        </footer>
+    );
 };
 
 export default GatewayFooter;

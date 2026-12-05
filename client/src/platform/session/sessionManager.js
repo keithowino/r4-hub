@@ -5,17 +5,17 @@ class SessionManager {
 		this.listeners = new Set();
 	}
 
-	// getAccessToken() {
-	// 	return tokenStorage.getAccessToken();
-	// }
+	getAccessToken() {
+		return tokenStorage.getAccessToken();
+	}
 
 	getRefreshToken() {
 		return tokenStorage.getRefreshToken();
 	}
 
-	// hasAccessToken() {
-	// 	return Boolean(this.getAccessToken());
-	// }
+	hasAccessToken() {
+		return Boolean(this.getAccessToken());
+	}
 
 	hasRefreshToken() {
 		return Boolean(this.getRefreshToken());

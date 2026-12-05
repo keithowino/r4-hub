@@ -65,11 +65,6 @@ const GatewayHeader = () => {
     return (
         <>
             <nav className="relative z-10 flex w-full items-center justify-between border-b border-border px-4 py-4 sm:px-6 md:px-10 md:py-5">
-                {/* <Logo
-                    logoClassName="w-8 h-8 text-xs"
-                    wrapperClassName="gap-2"
-                    brandTitleWrapperClassName="text-xl"
-                /> */}
                 <Logo />
 
                 {/* Desktop navigation */}
@@ -78,6 +73,7 @@ const GatewayHeader = () => {
                         <RedirectToDashboard />
                     ) : (
                         <>
+                            
                             <Link to="/login" className={ghostLink}>
                                 Sign in
                             </Link>

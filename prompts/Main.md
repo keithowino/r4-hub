@@ -1,136 +1,66 @@
-Here as well:
-
 ```text
-~\client\src\modules\gateway\layouts\GatewayFooter.jsx
+~\client\src\app\router\RouteConfiguration.jsx
 ```
 
 ```jsx
-import React from "react";
-import Logo from "@/components/custom/Logo.jsx";
-import { platformData, useCommon } from "@/platform/index.js";
+import { gatewayRoutes, MarketingLayout, publicIdentityRoutes } from "@/modules/index.js";
+import { PublicOnlyRoute } from "@/platform/index.js";
+import { Navigate, useRoutes } from "react-router-dom";
+// import {
+// 	authenticatedIdentityRoutes,
+// } from "../../modules/index.js";
+// import { AuthenticatedRoute } from "../../platform/index.js";
+// import { labRoutes } from "@/modules/administration/index.js";
 
-const GatewayFooter = () => {
-	const { styles } = useCommon();
-	const { metadata } = platformData;
+/**
+ * React Query will manage asynchronous query states,
+ * but it does not replace route-level error handling.
+ *
+ * When we implement the routes, React Router's errorElement
+ * or equivalent route error-boundary mechanism can handle
+ * unexpected route errors. Expected API failures should remain
+ * within the relevant page so that users can retry without
+ * losing their context.
+ */
 
-	return (
-		<footer className="relative z-10 border-t border-[#1e2330] py-6 px-4 sm:px-6 md:px-10 w-full">
-			{/* Desktop Layout */}
-			<div className="hidden sm:flex items-center justify-between gap-3">
-				<Logo
-					logoClassName="w-6 h-6 text-[9px]"
-					wrapperClassName="gap-1"
-					brandTitleWrapperClassName="text-sm"
-				/>
-				<p className="text-xs text-[#3a4260]">
-					© {new Date().getFullYear()} {metadata.name}. All rights
-					reserved.
-				</p>
-				<p className="text-xs text-[#3a4260]">
-					Powered by{" "}
-					<a
-						href={metadata.parentCompany.liveLink}
-						style={styles.footerLink}
-						target="_blank"
-						rel="noopener noreferrer"
-						className="hover:text-[#6c63ff] transition-colors"
-					>
-						{metadata.parentCompany.name}
-					</a>
-				</p>
-			</div>
+function ApplicationRoutes() {
+	return useRoutes([
+		{
+			element: <MarketingLayout />,
+			children: [
+				...gatewayRoutes,
+				{
+					element: <PublicOnlyRoute />,
+					children: publicIdentityRoutes,
+				},
+			],
+		},
+		// {
+		// 	element: <AuthenticatedRoute />,
+		// 	children: []
+		{
+			path: "*",
+			element: <Navigate to="/" replace />,
+		},
+	]);
+}
 
-			{/* Mobile Layout - Centered Stack */}
-			<div className="flex sm:hidden flex-col items-center gap-3">
-				<Logo
-					gap="1"
-					fontsize="sm"
-					logoIcon={{
-						width: "22px",
-						height: "22px",
-						fontSize: "9px",
-					}}
-				/>
-				<p className="text-xs text-[#3a4260] text-center">
-					© {new Date().getFullYear()} {metadata.name}.
-					<br />
-					All rights reserved.
-				</p>
-				<p className="text-xs text-[#3a4260]">
-					Powered by{" "}
-					<a
-						href={metadata.parentCompany.liveLink}
-						style={styles.footerLink}
-						target="_blank"
-						rel="noopener noreferrer"
-						className="hover:text-[#6c63ff] transition-colors"
-					>
-						{metadata.parentCompany.name}
-					</a>
-				</p>
-			</div>
-		</footer>
-	);
-};
-
-export default GatewayFooter;
+export default function RouterConfiguration() {
+	return <ApplicationRoutes />;
+}
 ```
 
-In this <GatewayFooter /> component let's as well drop the use of the Common provider and revert to use Tailwindcss class styling.
-
-In it, we have this component:
-
-```text
-~\client\src\components\custom\Logo.jsx
-```
+Do you recommend this approach, by this i mean having this part:
 
 ```jsx
-import { cn } from "@/lib/utils";
-
-const Logo = ({
-	wrapperClassName,
-	logoClassName,
-	brandTitleWrapperClassName = "text-lg",
-}) => {
-	return (
-		<div className={cn("flex items-center", wrapperClassName)}>
-			<div
-				className={cn(
-					"bg-linear-to-br from-blue-500 to-purple-600 rounded-lg flex items-center justify-center font-bold text-white",
-					logoClassName,
-				)}
-			>
-				R4
-			</div>
-			<span
-				className={cn(
-					"font-bold text-foreground",
-					brandTitleWrapperClassName,
-				)}
-			>
-				R4{" "}
-				<span className="bg-linear-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent">
-					Hub
-				</span>
-			</span>
-		</div>
-	);
-};
-
-export default Logo;
+{
+    element: <PublicOnlyRoute />,
+    children: publicIdentityRoutes,
+},
 ```
 
-Work on it's overall responsiveness also the padding of this part needs attention:
+as a child of <MarketingLayout />. Because to me something feels off with the outcome.
 
-```jsx
-<div
-	className={cn(
-		"bg-linear-to-br from-blue-500 to-purple-600 rounded-lg flex items-center justify-center font-bold text-white",
-		logoClassName,
-	)}
->
-	R4
-</div>
-```
+A part of me if i was the user attempting to register, i would maybe be expecting probably just the register form card or something else. Curse the feeling, it does not explain it well.
 
-When the screen width starts to decrease it's padding hasn't been configured.
+What's your take?

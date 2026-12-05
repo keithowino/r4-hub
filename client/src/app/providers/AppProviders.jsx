@@ -93,16 +93,14 @@ const queryClient = new QueryClient({
 */
 export function AppProviders({ children }) {
 	return (
-		<ThemeProvider>
-			<IdentityProvider>
-				<HelmetProvider>
-					<QueryClientProvider client={queryClient}>
-						<HelmetProvider>
-							<CommonProvider>{children}</CommonProvider>
-						</HelmetProvider>
-					</QueryClientProvider>
-				</HelmetProvider>
-			</IdentityProvider>
-		</ThemeProvider>
-	);
+        <ThemeProvider>
+            <IdentityProvider>
+                <QueryClientProvider client={queryClient}>
+                    <HelmetProvider>
+                        <CommonProvider>{children}</CommonProvider>
+                    </HelmetProvider>
+                </QueryClientProvider>
+            </IdentityProvider>
+        </ThemeProvider>
+    );
 }

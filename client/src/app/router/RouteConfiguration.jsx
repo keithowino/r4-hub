@@ -1,17 +1,11 @@
-import { gatewayRoutes, MarketingLayout } from "@/modules/index.js";
+import { gatewayRoutes, MarketingLayout, publicIdentityRoutes } from "@/modules/index.js";
+import { PublicOnlyRoute } from "@/platform/index.js";
 import { Navigate, useRoutes } from "react-router-dom";
 // import {
 // 	authenticatedIdentityRoutes,
-// 	gatewayRoutes,
-// 	publicIdentityRoutes,
 // } from "../../modules/index.js";
-// import { AuthenticatedRoute, PublicOnlyRoute } from "../../platform/index.js";
+// import { AuthenticatedRoute } from "../../platform/index.js";
 // import { labRoutes } from "@/modules/administration/index.js";
-// import {
-// 	MarketingLayout,
-// 	WorkspaceLayout,
-// } from "@/components/ui/Layouts/index.js";
-// import workspaceRoutes from "@/modules/workspace/routes/workspace.routes.jsx";
 
 /**
  * React Query will manage asynchronous query states,
@@ -26,34 +20,28 @@ import { Navigate, useRoutes } from "react-router-dom";
 
 function ApplicationRoutes() {
 	return useRoutes([
-		{
-			element: <MarketingLayout />,
-			children: [
-				...gatewayRoutes,
-				// {
-				// 	element: <PublicOnlyRoute />,
-				// 	children: publicIdentityRoutes,
-				// },
-			],
-		},
-		// {
-		// 	element: <AuthenticatedRoute />,
-		// 	children: [
-		// 		{
-		// 			element: <WorkspaceLayout />,
-		// 			children: [
-		// 				...workspaceRoutes,
-		// 				...authenticatedIdentityRoutes,
-		// 			],
-		// 		},
-		// 		...labRoutes, // Dev testing interface
-		// 	],
-		// },
-		{
-			path: "*",
-			element: <Navigate to="/" replace />,
-		},
-	]);
+        {
+            element: <MarketingLayout />,
+            children: [
+                ...gatewayRoutes,
+                // {
+                // 	element: <PublicOnlyRoute />,
+                // 	children: publicIdentityRoutes,
+                // },
+            ],
+        },
+        {
+            element: <PublicOnlyRoute />,
+            children: publicIdentityRoutes,
+        },
+        // {
+        // 	element: <AuthenticatedRoute />,
+        // 	children: []
+        {
+            path: "*",
+            element: <Navigate to="/" replace />,
+        },
+    ]);
 }
 
 export default function RouterConfiguration() {

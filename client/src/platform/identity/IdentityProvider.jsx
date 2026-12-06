@@ -35,7 +35,7 @@ export function IdentityProvider({ children }) {
     // 	const [presence, setPresence] = useState(null);
     // 	const [isLoadingPresence, setIsLoadingPresence] = useState(false);
 
-    // 	const isAuthenticated = user !== null;
+    	const isAuthenticated = user !== null;
 
     // 	/**
     // 	 * Synchronizes the authenticated user with an updated user object
@@ -501,7 +501,7 @@ export function IdentityProvider({ children }) {
         () => ({
             user,
             isLoading,
-            // isAuthenticated,
+            isAuthenticated,
 
             // sessions,
             // isLoadingSessions,
@@ -537,7 +537,7 @@ export function IdentityProvider({ children }) {
         [
             user,
             isLoading,
-            // isAuthenticated,
+            isAuthenticated,
             // sessions,
             // isLoadingSessions,
             // sessionsError,

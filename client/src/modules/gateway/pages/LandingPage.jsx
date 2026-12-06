@@ -6,7 +6,7 @@ import { Badge } from "@/components/ui/badge";
 import { Dot } from "lucide-react";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
-import { RedirectToDashboard } from "@/components/common/Buttons";
+import { DashboardRedirect } from "@/components/ui/custom/DashboardRedirect";
 
 const features = [
     {
@@ -92,7 +92,7 @@ const LandingPage = () => {
 
                         <div className="mb-12 flex flex-wrap justify-center gap-3">
                             {isAuthenticated ? (
-                                <RedirectToDashboard />
+                                <DashboardRedirect />
                             ) : (
                                 <>
                                     <Link to="/register" className={primaryLg}>
@@ -242,7 +242,7 @@ const LandingPage = () => {
                             </p>
                             <div className="relative">
                                 {isAuthenticated ? (
-                                    <RedirectToDashboard />
+                                    <DashboardRedirect />
                                 ) : (
                                     <Link to="/register" className={primaryLg}>
                                         Create your hub →

@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import { Menu, X, Moon, Sun, Monitor } from "lucide-react";
 import Logo from "@/components/custom/Logo.jsx";
 import { platformData, useIdentity, useTheme } from "@/platform/index.js";
-import { RedirectToDashboard } from "@/components/common/Buttons";
+import { DashboardRedirect } from "@/components/ui/custom/DashboardRedirect";
 
 const THEME_CYCLE = ["light", "dark", "system"];
 const ICONS = { light: Sun, dark: Moon, system: Monitor };
@@ -70,7 +70,7 @@ const GatewayHeader = () => {
                 {/* Desktop navigation */}
                 <div className="hidden items-center gap-3 md:flex">
                     {isAuthenticated ? (
-                        <RedirectToDashboard />
+                        <DashboardRedirect />
                     ) : (
                         <>
                             

@@ -7,8 +7,10 @@
 // } from "../pages/index.js";
 // import { Navigate } from "react-router-dom";
 
+import { lazy } from "react";
 import { AuthLayout } from "../layouts/index";
-import { RegisterPage } from "../pages/index.js";
+
+const RegisterPage = lazy(() => import("../pages/RegisterPage.jsx"));
 
 export const publicIdentityRoutes = [
     {

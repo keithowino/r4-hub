@@ -1,1 +1,4 @@
-export { PublicOnlyRoute } from "./ProtectedRoute.jsx";
+export {
+    default as AuthenticatedRoute,
+    PublicOnlyRoute,
+} from "./ProtectedRoute.jsx";

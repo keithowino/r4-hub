@@ -1,7 +1,7 @@
 import { useState, useRef, useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { useAuth } from "../../lib/context/AuthContext";
-import Logo from "../common/Logo";
+// import { useAuth } from "../../lib/context/AuthContext";
+// import Logo from "../common/Logo";
 import {
 	BellIcon,
 	BrainIcon,
@@ -21,7 +21,7 @@ import {
 	PanelRight,
 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
-import { useCommon } from "../../lib/context/CommonContext";
+import { useCommon, useIdentity } from "@/platform/index.js";
 
 const tabs = [
 	{
@@ -168,7 +168,8 @@ const Navbar = ({
 	toggleSidebar,
 	toggleRightPanel,
 }) => {
-	const { user } = useAuth();
+	// const { user } = useAuth();
+	const { user } = useIdentity();
 	const { setIsAddResModalOpen } = useCommon();
 	const location = useLocation();
 
@@ -183,7 +184,7 @@ const Navbar = ({
 					>
 						<Menu size={22} />
 					</button>
-					<Link to="/">
+					{/* <Link to="/">
 						<Logo
 							gap="1"
 							fontsize="lg"
@@ -193,7 +194,7 @@ const Navbar = ({
 								fontSize: "11px",
 							}}
 						/>
-					</Link>
+					</Link> */}
 				</div>
 
 				{/* Desktop Tabs */}

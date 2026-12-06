@@ -1,3 +1,5 @@
+import { cn } from "@/lib/utils";
+
 export function Text({
 	children,
 	className = "",
@@ -5,15 +7,15 @@ export function Text({
 	...props
 }) {
 	return (
-		<p
-			className={[
-				size,
-				"text-muted-foreground leading-relaxed",
-				className,
-			].join(" ")}
-			{...props}
-		>
-			{children}
-		</p>
-	);
+        <p
+            className={cn(
+                size,
+                "text-muted-foreground leading-relaxed",
+                className,
+            )}
+            {...props}
+        >
+            {children}
+        </p>
+    );
 }

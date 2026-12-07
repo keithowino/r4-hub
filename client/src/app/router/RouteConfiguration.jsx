@@ -37,6 +37,15 @@ import { Navigate, useRoutes } from "react-router-dom";
  * losing their context.
  */
 
+//  // The routes that were loaded lazily in the previous build
+// const Home = lazy(() => import("./pages/Home"));
+// const Dashboard = lazy(() => import("./pages/Dashboard"));
+// const Favorites = lazy(() => import("./pages/Favorites"));
+// const Categories = lazy(() => import("./pages/Categories"));
+// const Login = lazy(() => import("./pages/auth/Login"));
+// const Register = lazy(() => import("./pages/auth/Register"));
+// const Profile = lazy(() => import("./pages/Profile"));
+
 function ApplicationRoutes() {
     return useRoutes([
         {

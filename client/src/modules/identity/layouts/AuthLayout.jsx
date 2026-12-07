@@ -11,6 +11,7 @@ import { Text } from "@/components/ui/typography/Text";
 import { MetaDataInsert, useIdentity } from "@/platform/index.js";
 import { Container, Section } from "@/components/ui/custom/layouts/index.js";
 import { FieldDescription } from "@/components/ui/field";
+import { PageLoader } from "@/components/custom/layout/index.js";
 
 export default function AuthLayout() {
     const { isLoading } = useIdentity();
@@ -55,15 +56,10 @@ export default function AuthLayout() {
     }
 
     if (isLoading) {
-        return (
-            <>
-                <MetaDataInsert title="Loading session..." />
+        let pageLoaderMsg = "Loading session...";
 
-                <Container>
-                    {/* <Loader type="page" msg="Checking your session..." /> */}
-                    <Text>Checking your session...</Text>
-                </Container>
-            </>
+        return (
+            <PageLoader msg={pageLoaderMsg} addSEO={{ title: pageLoaderMsg }} />
         );
     }
 

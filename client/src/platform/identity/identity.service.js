@@ -80,25 +80,25 @@ export async function register(payload) {
 	return validateSessionResponse(data, "registration");
 }
 
-// /**
-//  * Authenticates an existing user.
-//  *
-//  * @param {object} payload - Login credentials.
-//  * @returns {Promise<object>} User and session-token data.
-//  */
-// export async function login(payload) {
-// 	const response = await request.post("/auth/login", payload);
+/**
+ * Authenticates an existing user.
+ *
+ * @param {object} payload - Login credentials.
+ * @returns {Promise<object>} User and session-token data.
+ */
+export async function login(payload) {
+	const response = await request.post("/auth/login", payload);
 
-// 	const data = getResponseData(response, "login");
+	const data = getResponseData(response, "login");
 
-// 	if (!data.user || typeof data.user !== "object") {
-// 		throw new ApiError("The login response did not contain a valid user.", {
-// 			code: "INVALID_RESPONSE",
-// 		});
-// 	}
+	if (!data.user || typeof data.user !== "object") {
+		throw new ApiError("The login response did not contain a valid user.", {
+			code: "INVALID_RESPONSE",
+		});
+	}
 
-// 	return validateSessionResponse(data, "login");
-// }
+	return validateSessionResponse(data, "login");
+}
 
 // // export const refresh = async (refreshToken) => {
 // // 	const { data } = await request.post("/auth/refresh", {
@@ -108,26 +108,26 @@ export async function register(payload) {
 // // 	return data.data;
 // // };
 
-// /**
-//  * Logs out the current session on the server.
-//  *
-//  * @param {string} refreshToken - The refresh token to revoke.
-//  * @returns {Promise<void>}
-//  */
-// export async function logout(refreshToken) {
-// 	const response = await request.post("/auth/logout", {
-// 		refreshToken,
-// 	});
+/**
+ * Logs out the current session on the server.
+ *
+ * @param {string} refreshToken - The refresh token to revoke.
+ * @returns {Promise<void>}
+ */
+export async function logout(refreshToken) {
+	const response = await request.post("/auth/logout", {
+		refreshToken,
+	});
 
-// 	if (response?.success !== true) {
-// 		throw new ApiError(
-// 			"The server could not confirm the logout operation.",
-// 			{
-// 				code: "INVALID_RESPONSE",
-// 			},
-// 		);
-// 	}
-// }
+	if (response?.success !== true) {
+		throw new ApiError(
+			"The server could not confirm the logout operation.",
+			{
+				code: "INVALID_RESPONSE",
+			},
+		);
+	}
+}
 
 /**
  * Retrieves the currently authenticated user.
@@ -332,8 +332,8 @@ export async function me() {
 // }
 
 const identityService = {
-	// login,
-	// logout,
+	login,
+	logout,
 	me,
 	register,
 

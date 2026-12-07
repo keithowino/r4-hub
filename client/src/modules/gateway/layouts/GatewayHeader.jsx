@@ -4,6 +4,10 @@ import { Menu, X, Moon, Sun, Monitor } from "lucide-react";
 import Logo from "@/components/custom/Logo.jsx";
 import { platformData, useIdentity, useTheme } from "@/platform/index.js";
 import { DashboardRedirect } from "@/components/ui/custom/DashboardRedirect";
+import { useSignOut } from "@/hooks/useSignOut";
+import { cn } from "@/lib/utils";
+import ProfileDropdown from "@/components/custom/identity/ProfileDropdown";
+import { Button } from "@/components/ui/button";
 
 const THEME_CYCLE = ["light", "dark", "system"];
 const ICONS = { light: Sun, dark: Moon, system: Monitor };
@@ -30,20 +34,22 @@ const ThemeToggle = ({ className = "" }) => {
     };
 
     return (
-        <button
-            type="button"
+        <Button
+            variant="ghost"
+            size="icon"
+            className="rounded-full size-8 shrink-0 border border-border bg-muted/60"
             onClick={cycleTheme}
             aria-label={NEXT_LABEL[theme]}
             title={NEXT_LABEL[theme]}
-            className={`grid size-10 place-items-center rounded-full border border-border bg-muted/60 text-foreground transition-colors hover:bg-muted ${className}`}
         >
-            <Icon className="size-4" />
-        </button>
+            <Icon />
+        </Button>
     );
 };
 
 const GatewayHeader = () => {
     const { isAuthenticated } = useIdentity();
+    const signOut = useSignOut();
     const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
     const { metadata } = platformData;
 
@@ -70,10 +76,12 @@ const GatewayHeader = () => {
                 {/* Desktop navigation */}
                 <div className="hidden items-center gap-3 md:flex">
                     {isAuthenticated ? (
-                        <DashboardRedirect />
+                        <div className="flex gap-4 items-center justify-center">
+                            <DashboardRedirect />
+                            <ProfileDropdown />
+                        </div>
                     ) : (
                         <>
-                            
                             <Link to="/login" className={ghostLink}>
                                 Sign in
                             </Link>
@@ -88,19 +96,15 @@ const GatewayHeader = () => {
                 {/* Mobile: theme toggle + hamburger (toggle was unreachable on mobile before) */}
                 <div className="flex items-center gap-2 md:hidden">
                     <ThemeToggle />
-                    <button
-                        type="button"
+                    <Button
+                        size="icon"
                         onClick={() => setIsMobileMenuOpen((o) => !o)}
-                        className="rounded-lg p-2 text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
+                        className="size-8 shrink-0"
                         aria-label="Toggle menu"
                         aria-expanded={isMobileMenuOpen}
                     >
-                        {isMobileMenuOpen ? (
-                            <X size={24} />
-                        ) : (
-                            <Menu size={24} />
-                        )}
-                    </button>
+                        {isMobileMenuOpen ? <X /> : <Menu />}
+                    </Button>
                 </div>
             </nav>
 
@@ -115,19 +119,15 @@ const GatewayHeader = () => {
 
                     <aside className="fixed right-0 top-0 z-50 h-full w-72 max-w-[85vw] animate-slide-in border-l border-border bg-background p-6 md:hidden">
                         <div className="mb-8 flex items-center justify-between">
-                            <Logo
-                                logoClassName="w-8 h-8 text-xs"
-                                wrapperClassName="gap-2"
-                                brandTitleWrapperClassName="text-xl"
-                            />
-                            <button
-                                type="button"
+                            <Logo size="md" />
+                            <Button
+                                size="icon"
                                 onClick={closeMobileMenu}
-                                className="rounded-lg p-2 text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
+                                className="size-8 shrink-0"
                                 aria-label="Close menu"
                             >
-                                <X size={20} />
-                            </button>
+                                <X />
+                            </Button>
                         </div>
 
                         <div className="flex flex-col gap-3">
@@ -140,10 +140,12 @@ const GatewayHeader = () => {
                                     >
                                         Dashboard →
                                     </Link>
-                                    {/* TODO: wire to your real logout (useIdentity) */}
                                     <button
                                         type="button"
-                                        onClick={closeMobileMenu}
+                                        onClick={() => {
+                                            signOut();
+                                            closeMobileMenu();
+                                        }}
                                         className="w-full rounded-lg border border-border px-4 py-3 text-center text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
                                     >
                                         Sign Out

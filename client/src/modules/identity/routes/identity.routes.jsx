@@ -11,15 +11,16 @@ import { lazy } from "react";
 import { AuthLayout } from "../layouts/index";
 
 const RegisterPage = lazy(() => import("../pages/RegisterPage.jsx"));
+const LoginPage = lazy(() => import("../pages/LoginPage.jsx"));
 
 export const publicIdentityRoutes = [
     {
         element: <AuthLayout />,
         children: [
-            // {
-            //     path: "/login",
-            //     element: <LoginPage />,
-            // },
+            {
+                path: "/login",
+                element: <LoginPage />,
+            },
             {
                 path: "/register",
                 element: <RegisterPage />,

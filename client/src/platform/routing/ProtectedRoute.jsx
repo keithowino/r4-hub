@@ -9,7 +9,7 @@ const AuthenticatedRoute = () => {
 
 	const location = useLocation();
 
-	if (isLoading) return <PageLoader msg={loadMsg} />;
+	if (isLoading) return <PageLoader msg={loadMsg} addSEO={{ title: loadMsg }} />;
 
 	if (!isAuthenticated) {
 		return <Navigate to="/login" state={{ from: location }} replace />;

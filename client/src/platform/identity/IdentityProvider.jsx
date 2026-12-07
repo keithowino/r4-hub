@@ -35,7 +35,7 @@ export function IdentityProvider({ children }) {
     // 	const [presence, setPresence] = useState(null);
     // 	const [isLoadingPresence, setIsLoadingPresence] = useState(false);
 
-    	const isAuthenticated = user !== null;
+    const isAuthenticated = user !== null;
 
     // 	/**
     // 	 * Synchronizes the authenticated user with an updated user object
@@ -261,20 +261,20 @@ export function IdentityProvider({ children }) {
         [],
     );
 
-    // 	/**
-    // 	 * Authenticates an existing user.
-    // 	 *
-    // 	 * @param {object} credentials - Login credentials.
-    // 	 * @returns {Promise<object>} The authenticated user's profile.
-    // 	 */
-    // 	const login = useCallback(
-    // 		async (credentials) => {
-    // 			const result = await identityService.login(credentials);
+    /**
+     * Authenticates an existing user.
+     *
+     * @param {object} credentials - Login credentials.
+     * @returns {Promise<object>} The authenticated user's profile.
+     */
+    const login = useCallback(
+        async (credentials) => {
+            const result = await identityService.login(credentials);
 
-    // 			return completeAuthentication(result);
-    // 		},
-    // 		[completeAuthentication],
-    // 	);
+            return completeAuthentication(result);
+        },
+        [completeAuthentication],
+    );
 
     /**
      * Registers a new user and establishes an authenticated session.
@@ -291,21 +291,21 @@ export function IdentityProvider({ children }) {
         [completeAuthentication],
     );
 
-    // 	const logout = useCallback(async () => {
-    // 		try {
-    // 			if (sessionManager.hasRefreshToken()) {
-    // 				await identityService.logout(sessionManager.getRefreshToken());
-    // 			}
-    // 		} finally {
-    // 			sessionManager.clearSession();
-    // 			setUser(null);
-    // 			setSessions([]);
-    // 			setSessionsError(null);
+    const logout = useCallback(async () => {
+        try {
+            if (sessionManager.hasRefreshToken()) {
+                await identityService.logout(sessionManager.getRefreshToken());
+            }
+        } finally {
+            sessionManager.clearSession();
+            setUser(null);
+            setSessions([]);
+            setSessionsError(null);
 
-    // 			setPreferences(null);
-    // 			setPresence(null);
-    // 		}
-    // 	}, []);
+            setPreferences(null);
+            setPresence(null);
+        }
+    }, []);
 
     // 	/**
     // 	|--------------------------------------------------
@@ -513,9 +513,9 @@ export function IdentityProvider({ children }) {
             // presence,
             // isLoadingPresence,
 
-            // login,
+            login,
             register,
-            // logout,
+            logout,
             // restoreSession,
 
             // updateProfile,
@@ -545,9 +545,9 @@ export function IdentityProvider({ children }) {
             // isLoadingPreferences,
             // presence,
             // isLoadingPresence,
-            // login,
+            login,
             register,
-            // logout,
+            logout,
             // restoreSession,
             // updateProfile,
             // uploadAvatar,

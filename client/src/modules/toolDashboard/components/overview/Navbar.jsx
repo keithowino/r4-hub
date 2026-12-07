@@ -1,280 +1,84 @@
-import { useState, useRef, useEffect } from "react";
-import { Link, useLocation } from "react-router-dom";
-// import { useAuth } from "../../lib/context/AuthContext";
-// import Logo from "../common/Logo";
+import { useLocation } from "react-router-dom";
+import { BellIcon, PanelRight, SearchIcon } from "lucide-react";
+import ProfileDropdown from "@/components/custom/identity/ProfileDropdown";
+import { Button } from "@/components/ui/button";
 import {
-	BellIcon,
-	BrainIcon,
-	CloudIcon,
-	FolderOpenIcon,
-	LayoutDashboard,
-	SearchIcon,
-	Server,
-	WrenchIcon,
-	UserIcon,
-	LogOutIcon,
-	SettingsIcon,
-	ChevronDownIcon,
-	ShieldIcon,
-	KeyIcon,
-	Menu,
-	PanelRight,
-} from "lucide-react";
-import { motion, AnimatePresence } from "framer-motion";
-import { useCommon, useIdentity } from "@/platform/index.js";
+    Breadcrumb,
+    BreadcrumbItem,
+    BreadcrumbList,
+    BreadcrumbPage,
+} from "@/components/ui/breadcrumb";
+import { Separator } from "@/components/ui/separator";
+import { SidebarTrigger } from "@/components/ui/sidebar";
+import { useCommon } from "@/platform/index.js";
+import { getPageTitle } from "./navigation.js";
 
-const tabs = [
-	{
-		id: "dashboard",
-		label: "Dashboard",
-		icon: LayoutDashboard,
-		path: "/overview",
-	},
-	{
-		id: "ai-tools",
-		label: "AI Tools",
-		icon: BrainIcon,
-		path: "/overview/ai-tools",
-	},
-	{
-		id: "platforms",
-		label: "Platforms",
-		icon: Server,
-		path: "/overview/platforms",
-	},
-	{ id: "cloud", label: "Cloud", icon: CloudIcon, path: "/overview/cloud" },
-	{
-		id: "dev-tools",
-		label: "Dev Tools",
-		icon: WrenchIcon,
-		path: "/overview/dev-tools",
-	},
-	{
-		id: "resources",
-		label: "Resources",
-		icon: FolderOpenIcon,
-		path: "/overview/resources",
-	},
-];
+const Navbar = ({ setIsSearchOpen, onOpenRightPanel }) => {
+    const { setIsAddResModalOpen } = useCommon();
+    const { pathname } = useLocation();
 
-const ProfileDropdown = ({ user, handleLogout }) => {
-	const [open, setOpen] = useState(false);
-	const ref = useRef(null);
+    return (
+        <header className="sticky top-0 z-20 flex h-14 shrink-0 items-center gap-2 border-b bg-background">
+            <div className="flex min-w-0 flex-1 items-center gap-2 px-3">
+                <SidebarTrigger />
+                <Separator
+                    orientation="vertical"
+                    className="mr-2 data-[orientation=vertical]:h-4"
+                />
+                <Breadcrumb>
+                    <BreadcrumbList>
+                        <BreadcrumbItem>
+                            <BreadcrumbPage className="line-clamp-1">
+                                {getPageTitle(pathname)}
+                            </BreadcrumbPage>
+                        </BreadcrumbItem>
+                    </BreadcrumbList>
+                </Breadcrumb>
+            </div>
 
-	useEffect(() => {
-		const handler = (e) => {
-			if (ref.current && !ref.current.contains(e.target)) setOpen(false);
-		};
-		document.addEventListener("mousedown", handler);
-		return () => document.removeEventListener("mousedown", handler);
-	}, []);
+            <div className="flex items-center gap-2 px-3">
+                <Button
+                    variant="outline"
+                    size="sm"
+                    onClick={() => setIsSearchOpen((prev) => !prev)}
+                >
+                    <SearchIcon />
+                    <span className="hidden sm:inline">Search</span>
+                </Button>
 
-	useEffect(() => {
-		const handler = (e) => {
-			if (e.key === "Escape") setOpen(false);
-		};
-		document.addEventListener("keydown", handler);
-		return () => document.removeEventListener("keydown", handler);
-	}, []);
+                <Button
+                    variant="ghost"
+                    size="icon"
+                    className="relative size-8"
+                    aria-label="Notifications"
+                >
+                    <BellIcon />
+                    <span className="absolute right-1.5 top-1.5 size-1.5 rounded-full bg-red-500" />
+                </Button>
 
-	const initials = user?.name
-		? user.name
-				.split(" ")
-				.map((n) => n[0])
-				.slice(0, 2)
-				.join("")
-				.toUpperCase()
-		: "?";
+                <Button
+                    size="sm"
+                    className="hidden md:inline-flex"
+                    onClick={() => setIsAddResModalOpen(true)}
+                >
+                    + Add
+                </Button>
 
-	return (
-		<div ref={ref} className="relative">
-			<button
-				onClick={() => setOpen((prev) => !prev)}
-				className="flex items-center gap-2 p-1 rounded-lg hover:bg-white/5 transition-colors group"
-			>
-				<div className="w-8 h-8 rounded-full bg-gradient-to-br from-blue-500 to-purple-500 flex items-center justify-center text-sm font-bold text-white">
-					{initials}
-				</div>
-				<ChevronDownIcon
-					size={14}
-					className={`text-gray-400 transition-transform ${open ? "rotate-180" : ""}`}
-				/>
-			</button>
+                {/* Right panel is a sticky sidebar on lg+, a sheet below that */}
+                <Button
+                    variant="ghost"
+                    size="icon"
+                    className="size-8 lg:hidden"
+                    onClick={onOpenRightPanel}
+                    aria-label="Open overview panel"
+                >
+                    <PanelRight />
+                </Button>
 
-			<AnimatePresence>
-				{open && (
-					<motion.div
-						initial={{ opacity: 0, y: 8, scale: 0.96 }}
-						animate={{ opacity: 1, y: 0, scale: 1 }}
-						exit={{ opacity: 0, y: 8, scale: 0.96 }}
-						className="absolute right-0 top-full mt-2 w-56 bg-[#1a1f2e] border border-white/10 rounded-xl shadow-2xl z-50"
-					>
-						{/* User Header */}
-						<div className="px-4 py-3 border-b border-white/5">
-							<div className="flex items-center gap-3">
-								<div className="w-9 h-9 rounded-full bg-gradient-to-br from-blue-500 to-purple-500 flex items-center justify-center text-sm font-bold text-white">
-									{initials}
-								</div>
-								<div className="min-w-0">
-									<p className="text-sm font-semibold text-white truncate">
-										{user?.name || "User"}
-									</p>
-									<p className="text-xs text-gray-400 truncate">
-										{user?.email}
-									</p>
-								</div>
-							</div>
-						</div>
-
-						{/* Menu Items */}
-						<div className="py-1">
-							<Link
-								to="/profile"
-								onClick={() => setOpen(false)}
-								className="flex items-center gap-3 px-4 py-2 text-sm hover:bg-white/5 text-gray-300"
-							>
-								<UserIcon size={15} /> My Profile
-							</Link>
-							<Link
-								to="/settings"
-								onClick={() => setOpen(false)}
-								className="flex items-center gap-3 px-4 py-2 text-sm hover:bg-white/5 text-gray-300"
-							>
-								<SettingsIcon size={15} /> Settings
-							</Link>
-						</div>
-
-						<div className="border-t border-white/5 py-1">
-							<button
-								onClick={() => {
-									setOpen(false);
-									handleLogout();
-								}}
-								className="w-full flex items-center gap-3 px-4 py-2 text-sm text-red-400 hover:bg-red-500/10"
-							>
-								<LogOutIcon size={15} /> Sign out
-							</button>
-						</div>
-					</motion.div>
-				)}
-			</AnimatePresence>
-		</div>
-	);
-};
-
-const Navbar = ({
-	setIsSearchOpen,
-	handleLogout,
-	toggleSidebar,
-	toggleRightPanel,
-}) => {
-	// const { user } = useAuth();
-	const { user } = useIdentity();
-	const { setIsAddResModalOpen } = useCommon();
-	const location = useLocation();
-
-	return (
-		<nav className="sticky top-0 z-50 bg-[#161920] border-b border-white/5">
-			<div className="flex items-center justify-between px-4 h-14">
-				{/* Left Side */}
-				<div className="flex items-center gap-3">
-					<button
-						onClick={toggleSidebar}
-						className="p-2 hover:bg-white/10 rounded-lg text-gray-400"
-					>
-						<Menu size={22} />
-					</button>
-					{/* <Link to="/">
-						<Logo
-							gap="1"
-							fontsize="lg"
-							logoIcon={{
-								width: "25px",
-								height: "25px",
-								fontSize: "11px",
-							}}
-						/>
-					</Link> */}
-				</div>
-
-				{/* Desktop Tabs */}
-				<div className="hidden lg:flex items-center gap-1 flex-1 justify-center">
-					{tabs.map((tab) => {
-						const isActive = location.pathname === tab.path;
-						return (
-							<Link
-								key={tab.id}
-								to={tab.path}
-								className={`relative flex items-center gap-1.5 px-4 py-2 rounded-lg text-sm font-medium transition-all ${isActive ? "text-white" : "text-gray-400 hover:text-white hover:bg-white/5"}`}
-							>
-								{isActive && (
-									<motion.div
-										layoutId="navbar-active"
-										className="absolute inset-0 bg-gradient-to-r from-blue-500/20 to-purple-500/20 rounded-lg border border-white/10"
-									/>
-								)}
-								<tab.icon size={15} className="relative z-10" />
-								<span className="relative z-10">
-									{tab.label}
-								</span>
-							</Link>
-						);
-					})}
-				</div>
-
-				{/* Right Side */}
-				<div className="flex items-center gap-2">
-					<button
-						onClick={() => setIsSearchOpen((prev) => !prev)}
-						className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-gray-400 hover:text-white"
-					>
-						<SearchIcon size={16} />
-						<span className="hidden sm:inline">Search</span>
-					</button>
-
-					<button className="p-2 hover:bg-white/10 rounded-lg text-gray-400 relative">
-						<BellIcon size={18} />
-						<span className="absolute top-1 right-1 w-1.5 h-1.5 bg-red-500 rounded-full" />
-					</button>
-
-					<button
-						onClick={() => setIsAddResModalOpen(true)}
-						className="hidden md:flex items-center gap-1.5 px-4 py-1.5 bg-gradient-to-r from-blue-600 to-purple-600 rounded-lg text-white text-sm font-medium"
-					>
-						+ Add
-					</button>
-
-					{/* Right Panel Toggle (Mobile) */}
-					<button
-						onClick={toggleRightPanel}
-						className="lg:hidden p-2 hover:bg-white/10 rounded-lg text-gray-400"
-					>
-						<PanelRight size={20} />
-					</button>
-
-					<ProfileDropdown user={user} handleLogout={handleLogout} />
-				</div>
-			</div>
-
-			{/* Mobile Tab Strip */}
-			<div className="lg:hidden flex gap-1 px-3 pb-3 overflow-x-auto scrollbar-hide border-b border-white/5">
-				{tabs.map((tab) => (
-					<Link
-						key={tab.id}
-						to={tab.path}
-						className={`flex items-center gap-1.5 px-4 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap flex-shrink-0 ${
-							location.pathname === tab.path
-								? "bg-blue-500/20 text-blue-400"
-								: "text-gray-400 hover:bg-white/5"
-						}`}
-					>
-						<tab.icon size={14} />
-						{tab.label}
-					</Link>
-				))}
-			</div>
-		</nav>
-	);
+                <ProfileDropdown />
+            </div>
+        </header>
+    );
 };
 
 export default Navbar;

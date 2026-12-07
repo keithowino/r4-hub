@@ -1,19 +1,27 @@
 import { cva } from "class-variance-authority";
 import { cn } from "@/lib/utils";
+import logoMark from "@/assets/logo-mark.png";
 
-const markVariants = cva(
-    "grid shrink-0 select-none place-items-center rounded-lg bg-linear-to-br from-blue-500 to-purple-600 font-bold leading-none tracking-tight text-white",
-    {
-        variants: {
-            size: {
-                sm: "size-5 rounded-md text-[8px] sm:size-6 sm:text-[9px]",
-                md: "size-7 text-[10px] sm:size-8 sm:text-xs",
-                lg: "size-9 text-xs sm:size-10 sm:text-sm",
-            },
+/**
+ * Dark mode. The icon's background is near-black, so on a very 
+ * dark page it could blend in. The thin blue ring in the artwork 
+ * helps, but if it looks lost, add ring-1 ring-border via logoClassName.
+ * 
+ * A light variant (optional). If you want a theme-specific mark, export 
+ * a light version as PNG or SVG and swap with dark:hidden and hidden 
+ * dark:block. Don't use the 32px .ico for this.
+ */
+
+const markVariants = cva("shrink-0 select-none rounded-full", {
+    variants: {
+        size: {
+            sm: "size-5 sm:size-6",
+            md: "size-7 sm:size-8",
+            lg: "size-9 sm:size-10",
         },
-        defaultVariants: { size: "md" },
     },
-);
+    defaultVariants: { size: "md" },
+});
 
 const titleVariants = cva("whitespace-nowrap font-bold text-foreground", {
     variants: {
@@ -35,6 +43,7 @@ const gapVariants = cva("", {
 
 const Logo = ({
     size = "md",
+    showTitle = true,
     wrapperClassName,
     logoClassName,
     brandTitleWrapperClassName,
@@ -47,18 +56,27 @@ const Logo = ({
                 wrapperClassName,
             )}
         >
-            <div className={cn(markVariants({ size }), logoClassName)}>R4</div>
-            <span
-                className={cn(
-                    titleVariants({ size }),
-                    brandTitleWrapperClassName,
-                )}
-            >
-                R4{" "}
-                <span className="bg-linear-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent dark:from-blue-400 dark:to-purple-400">
-                    Hub
+            <img
+                src={logoMark}
+                alt={showTitle ? "" : "R4 Hub"}
+                width={96}
+                height={96}
+                draggable={false}
+                className={cn(markVariants({ size }), logoClassName)}
+            />
+            {showTitle && (
+                <span
+                    className={cn(
+                        titleVariants({ size }),
+                        brandTitleWrapperClassName,
+                    )}
+                >
+                    R4{" "}
+                    <span className="bg-linear-to-r from-blue-600 to-cyan-500 bg-clip-text text-transparent dark:from-blue-400 dark:to-cyan-300">
+                        Hub
+                    </span>
                 </span>
-            </span>
+            )}
         </div>
     );
 };

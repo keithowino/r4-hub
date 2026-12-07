@@ -1,206 +1,153 @@
-import { useState } from "react";
-import {
-	ChevronDownIcon,
-	ChevronRightIcon,
-	CrownIcon,
-	FolderIcon,
-	LayoutDashboard,
-	PlusIcon,
-	StarIcon,
-	TagsIcon,
-	XIcon,
-} from "lucide-react";
 import { Link, useLocation } from "react-router-dom";
-import { useCommon } from "../../lib/context/CommonContext";
+import { CrownIcon, FolderIcon, PlusIcon } from "lucide-react";
+import Logo from "@/components/custom/Logo";
+import { Button } from "@/components/ui/button";
+import {
+    Sidebar,
+    SidebarContent,
+    SidebarFooter,
+    SidebarGroup,
+    SidebarGroupAction,
+    SidebarGroupContent,
+    SidebarGroupLabel,
+    SidebarHeader,
+    SidebarMenu,
+    SidebarMenuBadge,
+    SidebarMenuButton,
+    SidebarMenuItem,
+    SidebarRail,
+    useSidebar,
+} from "@/components/ui/sidebar";
+import { useCommon } from "@/platform";
+import { browseNav, mainNav } from "./navigation.js";
 
-const Sidebar = ({
-	setSearch,
-	resources,
-	favorites,
-	uniqueCategories,
-	allTags,
-	isOpen,
-	onClose,
-}) => {
-	const { categories, getCatColor } = useCommon();
-	const [activeFilter, setActiveFilter] = useState("All");
-	const [expandedFolders, setExpandedFolders] = useState([
-		"AI Tools",
-		"Dev Platforms",
-	]);
+const folders = [
+    { name: "AI Tools", count: 12, color: "#e64799" },
+    { name: "Dev Platforms", count: 8, color: "#12acdb" },
+    { name: "Cloud Services", count: 6, color: "#2197eb" },
+    { name: "Code Tools", count: 10, color: "#f24d3a" },
+];
 
-	const location = useLocation();
+const NavGroup = ({ label, items }) => {
+    const { pathname } = useLocation();
+    const { setOpenMobile } = useSidebar();
 
-	const mainNav = [
-		{ icon: LayoutDashboard, label: "Dashboard", path: "/overview" },
-		{ icon: StarIcon, label: "Favorites", path: "/overview/favorites" },
-		{ icon: TagsIcon, label: "Categories", path: "/overview/categories" },
-	];
-
-	const folders = [
-		{ name: "AI Tools", count: 12, color: "#e64799" },
-		{ name: "Dev Platforms", count: 8, color: "#12acdb" },
-		{ name: "Cloud Services", count: 6, color: "#2197eb" },
-		{ name: "Code Tools", count: 10, color: "#f24d3a" },
-	];
-
-	const toggleFolder = (name) => {
-		setExpandedFolders((prev) =>
-			prev.includes(name)
-				? prev.filter((f) => f !== name)
-				: [...prev, name],
-		);
-	};
-
-	return (
-		<>
-			{/* Mobile Backdrop */}
-			{isOpen && (
-				<div
-					className="fixed inset-0 bg-black/70 z-40 xl:hidden"
-					onClick={onClose}
-				/>
-			)}
-
-			<aside
-				className={`
-					fixed xl:static inset-y-0 left-0 z-50 w-72 bg-[#161920] border-r border-[#2a3044] 
-					transform transition-transform duration-300 xl:translate-x-0 overflow-y-auto
-					${isOpen ? "translate-x-0" : "-translate-x-full"}
-				`}
-			>
-				<div className="p-4 xl:p-3 flex items-center justify-between xl:hidden border-b border-[#2a3044]">
-					<h2 className="text-lg font-semibold">Menu</h2>
-					<button onClick={onClose} className="text-gray-400">
-						<XIcon size={22} />
-					</button>
-				</div>
-
-				<div className="p-3 space-y-6">
-					{/* Main Navigation */}
-					<nav className="space-y-1">
-						{mainNav.map((item) => {
-							const isActive = location.pathname === item.path;
-							return (
-								<Link
-									key={item.path}
-									to={item.path}
-									onClick={onClose}
-									className={`flex items-center gap-3 px-4 py-2.5 rounded-xl transition-all ${
-										isActive
-											? "bg-blue-500/10 text-blue-400"
-											: "text-gray-400 hover:text-white hover:bg-white/5"
-									}`}
-								>
-									<item.icon size={18} />
-									<span className="text-sm font-medium">
-										{item.label}
-									</span>
-								</Link>
-							);
-						})}
-					</nav>
-
-					{/* Folders */}
-					<div>
-						<div className="flex items-center justify-between px-3 mb-3">
-							<span className="text-xs font-semibold text-gray-500 uppercase tracking-wider">
-								Folders
-							</span>
-							<button className="p-1 rounded hover:bg-white/5">
-								<PlusIcon size={14} />
-							</button>
-						</div>
-						<div className="space-y-1 px-2">
-							{folders.map((folder) => {
-								const isExpanded = expandedFolders.includes(
-									folder.name,
-								);
-								return (
-									<div key={folder.name}>
-										<button
-											onClick={() =>
-												toggleFolder(folder.name)
-											}
-											className="w-full flex items-center justify-between px-4 py-2.5 rounded-xl hover:bg-white/5 text-sm text-gray-300"
-										>
-											<div className="flex items-center gap-2">
-												<FolderIcon
-													size={16}
-													fill={folder.color}
-												/>
-												{folder.name}
-											</div>
-											<div className="flex items-center gap-2 text-xs text-gray-500">
-												{folder.count}
-												{isExpanded ? (
-													<ChevronDownIcon
-														size={14}
-													/>
-												) : (
-													<ChevronRightIcon
-														size={14}
-													/>
-												)}
-											</div>
-										</button>
-									</div>
-								);
-							})}
-						</div>
-					</div>
-
-					{/* Categories */}
-					{uniqueCategories.length > 0 && (
-						<div>
-							<div className="text-xs font-semibold text-gray-500 uppercase tracking-wider px-3 mb-2">
-								Categories
-							</div>
-							{uniqueCategories.map((cat) => {
-								const c = getCatColor(cat);
-								return (
-									<div
-										key={cat}
-										onClick={() => setActiveFilter(cat)}
-										className="flex items-center gap-3 px-4 py-2.5 rounded-xl cursor-pointer hover:bg-white/5 text-sm"
-									>
-										<div
-											className="w-2 h-2 rounded-full"
-											style={{ background: c }}
-										/>
-										{cat}
-										<span className="ml-auto text-xs text-gray-500">
-											{
-												resources.filter(
-													(r) => r.category === cat,
-												).length
-											}
-										</span>
-									</div>
-								);
-							})}
-						</div>
-					)}
-
-					{/* Upgrade Card */}
-					<div className="mt-8 p-4 rounded-2xl bg-gradient-to-br from-blue-500/10 to-purple-500/10 border border-white/10">
-						<div className="flex items-center gap-2 mb-3">
-							<CrownIcon size={18} className="text-yellow-400" />
-							<span className="font-semibold">
-								Upgrade to Pro
-							</span>
-						</div>
-						<p className="text-xs text-gray-400 mb-4">
-							Unlock custom themes, analytics & more.
-						</p>
-						<button className="w-full py-2.5 bg-gradient-to-r from-blue-500 to-purple-500 rounded-xl text-sm font-medium">
-							Upgrade Now
-						</button>
-					</div>
-				</div>
-			</aside>
-		</>
-	);
+    return (
+        <SidebarGroup>
+            {label && <SidebarGroupLabel>{label}</SidebarGroupLabel>}
+            <SidebarGroupContent>
+                <SidebarMenu>
+                    {items.map((item) => (
+                        <SidebarMenuItem key={item.path}>
+                            <SidebarMenuButton
+                                isActive={pathname === item.path}
+                                render={
+                                    <Link
+                                        to={item.path}
+                                        onClick={() => setOpenMobile(false)}
+                                    />
+                                }
+                            >
+                                <item.icon />
+                                <span>{item.label}</span>
+                            </SidebarMenuButton>
+                        </SidebarMenuItem>
+                    ))}
+                </SidebarMenu>
+            </SidebarGroupContent>
+        </SidebarGroup>
+    );
 };
 
-export default Sidebar;
+const LeftSidebar = ({ resources, uniqueCategories, ...props }) => {
+    const { getCatColor } = useCommon();
+
+    return (
+        <Sidebar className="border-r-0" {...props}>
+            <SidebarHeader className="h-14 justify-center border-b border-sidebar-border px-4">
+                <Link to="/" aria-label="R4 Hub home">
+                    <Logo />
+                </Link>
+            </SidebarHeader>
+
+            <SidebarContent>
+                <NavGroup items={mainNav} />
+                <NavGroup label="Browse" items={browseNav} />
+
+                {/* Folders */}
+                <SidebarGroup>
+                    <SidebarGroupLabel>Folders</SidebarGroupLabel>
+                    <SidebarGroupAction title="Add folder">
+                        <PlusIcon />
+                        <span className="sr-only">Add folder</span>
+                    </SidebarGroupAction>
+                    <SidebarGroupContent>
+                        <SidebarMenu>
+                            {folders.map((folder) => (
+                                <SidebarMenuItem key={folder.name}>
+                                    <SidebarMenuButton>
+                                        <FolderIcon fill={folder.color} />
+                                        <span>{folder.name}</span>
+                                    </SidebarMenuButton>
+                                    <SidebarMenuBadge>
+                                        {folder.count}
+                                    </SidebarMenuBadge>
+                                </SidebarMenuItem>
+                            ))}
+                        </SidebarMenu>
+                    </SidebarGroupContent>
+                </SidebarGroup>
+
+                {/* Categories */}
+                {uniqueCategories.length > 0 && (
+                    <SidebarGroup>
+                        <SidebarGroupLabel>Categories</SidebarGroupLabel>
+                        <SidebarGroupContent>
+                            <SidebarMenu>
+                                {uniqueCategories.map((cat) => (
+                                    <SidebarMenuItem key={cat}>
+                                        <SidebarMenuButton>
+                                            <span
+                                                className={`size-2 rounded-full bg-linear-to-br ${getCatColor(cat)}`}
+                                            />
+                                            <span>{cat}</span>
+                                        </SidebarMenuButton>
+                                        <SidebarMenuBadge>
+                                            {
+                                                resources.filter(
+                                                    (r) => r.category === cat,
+                                                ).length
+                                            }
+                                        </SidebarMenuBadge>
+                                    </SidebarMenuItem>
+                                ))}
+                            </SidebarMenu>
+                        </SidebarGroupContent>
+                    </SidebarGroup>
+                )}
+            </SidebarContent>
+
+            {/* Upgrade card */}
+            <SidebarFooter>
+                <div className="rounded-2xl border border-border bg-linear-to-br from-blue-500/10 to-purple-500/10 p-4">
+                    <div className="mb-2 flex items-center gap-2">
+                        <CrownIcon size={18} className="text-yellow-400" />
+                        <span className="text-sm font-semibold">
+                            Upgrade to Pro
+                        </span>
+                    </div>
+                    <p className="mb-3 text-xs text-muted-foreground">
+                        Unlock custom themes, analytics & more.
+                    </p>
+                    <Button className="w-full rounded-xl bg-linear-to-r from-blue-500 to-purple-500 text-sm font-medium text-white">
+                        Upgrade Now
+                    </Button>
+                </div>
+            </SidebarFooter>
+
+            <SidebarRail />
+        </Sidebar>
+    );
+};
+
+export default LeftSidebar;

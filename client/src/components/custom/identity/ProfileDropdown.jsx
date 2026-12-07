@@ -73,7 +73,10 @@ const ProfileDropdown = () => {
                     </Button>
                 }
             />
-            <DropdownMenuContent className="w-56">
+            <DropdownMenuContent
+                align="center"
+                className="data-open:slide-in-from-left-0 data-open:data-[side=bottom]:slide-in-from-bottom-20 data-open:data-[side=top]:slide-in-from-bottom-20 data-closed:slide-out-to-bottom-20 data-closed:slide-out-to-left-0 data-closed:zoom-out-100 w-56 duration-400 mt-7"
+            >
                 <DropdownMenuGroup>
                     <DropdownMenuLabel className="flex items-center gap-2">
                         <Avatar>

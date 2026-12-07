@@ -5,7 +5,6 @@ import Logo from "@/components/custom/Logo.jsx";
 import { platformData, useIdentity, useTheme } from "@/platform/index.js";
 import { DashboardRedirect } from "@/components/ui/custom/DashboardRedirect";
 import { useSignOut } from "@/hooks/useSignOut";
-import { cn } from "@/lib/utils";
 import ProfileDropdown from "@/components/custom/identity/ProfileDropdown";
 import { Button } from "@/components/ui/button";
 
@@ -78,10 +77,12 @@ const GatewayHeader = () => {
                     {isAuthenticated ? (
                         <div className="flex gap-4 items-center justify-center">
                             <DashboardRedirect />
+                            <ThemeToggle />
                             <ProfileDropdown />
                         </div>
                     ) : (
                         <>
+                            <ThemeToggle />
                             <Link to="/login" className={ghostLink}>
                                 Sign in
                             </Link>
@@ -90,7 +91,6 @@ const GatewayHeader = () => {
                             </Link>
                         </>
                     )}
-                    <ThemeToggle />
                 </div>
 
                 {/* Mobile: theme toggle + hamburger (toggle was unreachable on mobile before) */}

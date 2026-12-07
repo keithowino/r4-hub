@@ -14,6 +14,7 @@ import {
 	ThemeProvider,
 } from "@/platform/index.js";
 import { HelmetProvider } from "react-helmet-async";
+import { TooltipProvider } from "@/components/ui/tooltip";
 
 /**
 |--------------------------------------------------
@@ -97,7 +98,9 @@ export function AppProviders({ children }) {
             <IdentityProvider>
                 <QueryClientProvider client={queryClient}>
                     <HelmetProvider>
-                        <CommonProvider>{children}</CommonProvider>
+                        <CommonProvider>
+                            <TooltipProvider>{children}</TooltipProvider>
+                        </CommonProvider>
                     </HelmetProvider>
                 </QueryClientProvider>
             </IdentityProvider>

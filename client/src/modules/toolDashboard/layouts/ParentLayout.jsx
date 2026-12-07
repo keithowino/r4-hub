@@ -1,102 +1,69 @@
-import { Outlet, useNavigate } from "react-router-dom";
-import { ToolDashboardNavbar } from "../components/index.js";
-// import OverviewNavbar from "./overview/Navbar";
-// import OverviewSidebar from "./overview/Sidebar";
-// import OverviewRightPanel from "./overview/RightPanel";
-// import { useCommon } from "../lib/context/CommonContext";
-// import { useAuth } from "../lib/context/AuthContext";
-// import { useResources } from "../hooks/useResources";
+import { Outlet } from "react-router-dom";
 import { useState } from "react";
+import { SidebarInset, SidebarProvider } from "@/components/ui/sidebar";
+import {
+    ToolDashboardLeftPanel,
+    ToolDashboardNavbar,
+    ToolDashboardRightPanel,
+    ToolDashboardRightPanelSheet,
+} from "../components/index.js";
 // import AddResourceModal from "./common/modals/AddResourceModal";
 
+// Cleanup. You can delete the demo files the CLI generated: sidebar-left, sidebar-right, nav-*, team-switcher, calendars, date-picker and nav-user. Keep ui/sidebar, ui/breadcrumb, ui/separator and ui/sheet, which we now use.
+// Dark mode. I used theme tokens (bg-muted/50, text-muted-foreground, border-border) in place of hardcoded #1e2330, text-gray-* and text-white. The light theme now works in these panels, and the sidebar picks up your --sidebar-* variables.
+// Dropped or fixed in passing:
+// The folder expand/collapse state is gone, since it never rendered anything.
+// The unused activeFilter and setSearch are removed.
+// getCatColor returns Tailwind gradient classes, not colors, so the old style={{ background: c }} never worked. It's now bg-linear-to-br ${c}.
+// The right panel's stat grid now renders all four stats; the original had a "…other stat cards" placeholder.
+// Mobile. Mobile navigation tabs are replaced by the sidebar sheet. The SidebarTrigger also handles desktop collapse and Ctrl/Cmd+B.
+// API check. I assumed the base-mira style uses the render prop, which matches your ProfileDropdown. If SidebarMenuButton complains, check the generated ui/sidebar.jsx for whether it expects render or asChild.
+
 const ParentLayout = () => {
-    // const { isAddResModalOpen, setIsAddResModalOpen } = useCommon();
-    // const { user, logout } = useAuth();
-    const navigate = useNavigate();
-
     // const { resources = [], createResource } = useResources();
+    const resources = [{ category: "Frontend" }, { category: "LLM" }]; // dummy
 
-    const [isSidebarOpen, setIsSidebarOpen] = useState(false);
+    // Only the right-panel sheet (< lg) needs local state; SidebarProvider owns the left one
     const [isRightPanelOpen, setIsRightPanelOpen] = useState(false);
 
-    // const favorites = resources.filter((r) => r.favorite);
-    // const uniqueCategories = [...new Set(resources.map((r) => r.category))];
-    // const allTags = [...new Set(resources.flatMap((r) => r.tags || []))];
+    const favorites = resources.filter((r) => r.favorite);
+    const uniqueCategories = [...new Set(resources.map((r) => r.category))];
+    const allTags = [...new Set(resources.flatMap((r) => r.tags || []))];
 
-    // const stats = {
-    //     total: resources.length,
-    //     favorites: favorites.length,
-    //     categories: uniqueCategories.length,
-    //     tags: allTags.length,
-    // };
-
-    const handleLogout = () => {
-        // logout();
-        navigate("/login");
+    const stats = {
+        total: resources.length,
+        favorites: favorites.length,
+        categories: uniqueCategories.length,
+        tags: allTags.length,
     };
 
     return (
-        <div className="min-h-screen bg-[#0d0f14] flex flex-col">
-            {/* <OverviewNavbar
-                setIsSearchOpen={() => {}}
-                handleLogout={handleLogout}
-                toggleSidebar={() => setIsSidebarOpen(!isSidebarOpen)}
-                toggleRightPanel={() => setIsRightPanelOpen(!isRightPanelOpen)}
-            /> */}
-            <ToolDashboardNavbar
-                setIsSearchOpen={() => {}}
-                handleLogout={handleLogout}
-                toggleSidebar={() => setIsSidebarOpen(!isSidebarOpen)}
-                toggleRightPanel={() => setIsRightPanelOpen(!isRightPanelOpen)}
+        <SidebarProvider>
+            <ToolDashboardLeftPanel
+                resources={resources}
+                uniqueCategories={uniqueCategories}
             />
 
-            <div className="flex flex-1 overflow-hidden relative">
-                {/* Sidebar */}
-                {/* <OverviewSidebar
-                    resources={resources}
-                    favorites={favorites}
-                    uniqueCategories={uniqueCategories}
-                    allTags={allTags}
-                    isOpen={isSidebarOpen}
-                    onClose={() => setIsSidebarOpen(false)}
-                /> */}
-
-                {/* Main Content */}
-                <main className="flex-1 overflow-y-auto p-4 lg:p-6 xl:p-8">
+            <SidebarInset>
+                <ToolDashboardNavbar
+                    setIsSearchOpen={() => {}}
+                    onOpenRightPanel={() => setIsRightPanelOpen(true)}
+                />
+                <div className="flex flex-1 flex-col p-4 lg:p-6 xl:p-8">
                     <Outlet />
-                </main>
+                </div>
+            </SidebarInset>
 
-                {/* Right Panel */}
-                {/* <aside
-                    className={`
-						fixed lg:static right-0 inset-y-0 z-40 lg:z-30 w-80 lg:w-64 
-						bg-[#161920] border-l border-[#2a3044] overflow-y-auto p-5 
-						transition-transform duration-300
-						${isRightPanelOpen ? "translate-x-0" : "translate-x-full lg:translate-x-0"}
-					`}
-                >
-                    <OverviewRightPanel
-                        stats={stats}
-                        resources={resources}
-                        onClose={() => setIsRightPanelOpen(false)}
-                    />
-                </aside> */}
+            <ToolDashboardRightPanel stats={stats} resources={resources} />
+            <ToolDashboardRightPanelSheet
+                open={isRightPanelOpen}
+                onOpenChange={setIsRightPanelOpen}
+                stats={stats}
+                resources={resources}
+            />
 
-                {/* Mobile Backdrop */}
-                {/* {isRightPanelOpen && (
-                    <div
-                        className="fixed inset-0 bg-black/70 z-30 lg:hidden"
-                        onClick={() => setIsRightPanelOpen(false)}
-                    />
-                )} */}
-            </div>
-
-            {/* <AddResourceModal
-                isOpen={isAddResModalOpen}
-                onClose={() => setIsAddResModalOpen(false)}
-                onSave={createResource}
-            /> */}
-        </div>
+            {/* <AddResourceModal ... /> */}
+        </SidebarProvider>
     );
 };
 

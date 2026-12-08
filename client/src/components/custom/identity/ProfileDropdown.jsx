@@ -19,12 +19,14 @@ import {
     BellIcon,
     LogOutIcon,
 } from "lucide-react";
+import { useNavigate } from "react-router-dom";
 
 const listItems = [
-    // {
-    //     icon: <UserIcon />,
-    //     property: "Profile",
-    // },
+    {
+        icon: <UserIcon />,
+        property: "Profile",
+        path: "/account",
+    },
     // {
     //     icon: <SettingsIcon />,
     //     property: "Settings",
@@ -48,9 +50,13 @@ const ProfileDropdown = () => {
     const { user } = useIdentity();
     const signOut = useSignOut();
 
+    const navigate = useNavigate();
+
     const handleMenuItemClick = (item) => {
         if (item?.onClick === "SIGN_OUT") {
             signOut();
+        } else if (item?.path) {
+            navigate(item.path);
         }
     };
 

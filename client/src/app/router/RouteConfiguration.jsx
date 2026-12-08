@@ -1,5 +1,6 @@
 import { PageLoader } from "@/components/custom/layout/index.js";
 import {
+    authenticatedIdentityRoutes,
     gatewayRoutes,
     MarketingLayout,
     publicIdentityRoutes,
@@ -8,10 +9,6 @@ import {
 import { AuthenticatedRoute, PublicOnlyRoute } from "@/platform/index.js";
 import { Suspense } from "react";
 import { Navigate, useRoutes } from "react-router-dom";
-// import {
-// 	authenticatedIdentityRoutes,
-// } from "../../modules/index.js";
-// import { AuthenticatedRoute } from "../../platform/index.js";
 // import { labRoutes } from "@/modules/administration/index.js";
 
 /**
@@ -58,7 +55,7 @@ function ApplicationRoutes() {
         },
         {
             element: <AuthenticatedRoute />,
-            children: [...toolDashboardRoutes],
+            children: [...toolDashboardRoutes, ...authenticatedIdentityRoutes],
         },
         {
             path: "*",

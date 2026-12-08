@@ -1,1 +1,4 @@
-export { publicIdentityRoutes } from "./identity.routes.jsx";
+export {
+    authenticatedIdentityRoutes,
+    publicIdentityRoutes,
+} from "./identity.routes.jsx";

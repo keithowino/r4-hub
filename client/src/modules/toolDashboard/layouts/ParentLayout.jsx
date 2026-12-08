@@ -7,9 +7,9 @@ import {
     ToolDashboardRightPanel,
     ToolDashboardRightPanelSheet,
 } from "../components/index.js";
+import { useResources } from "@/hooks/useResources.js";
 // import AddResourceModal from "./common/modals/AddResourceModal";
 // import { useCommon } from "../lib/context/CommonContext";
-// import { useResources } from "../hooks/useResources";
 
 // Cleanup. You can delete the demo files the CLI generated: sidebar-left, sidebar-right, nav-*, team-switcher, calendars, date-picker and nav-user. Keep ui/sidebar, ui/breadcrumb, ui/separator and ui/sheet, which we now use.
 // Dark mode. I used theme tokens (bg-muted/50, text-muted-foreground, border-border) in place of hardcoded #1e2330, text-gray-* and text-white. The light theme now works in these panels, and the sidebar picks up your --sidebar-* variables.
@@ -24,31 +24,17 @@ import {
 const ParentLayout = () => {
     // const { isAddResModalOpen, setIsAddResModalOpen } = useCommon();
     // const { resources = [], createResource } = useResources();
-    const resources = [{ category: "Frontend" }, { category: "LLM" }]; // dummy
+    const { resources = [], stats } = useResources();
 
     /**
-     * Only the right-panel sheet (< lg) needs local state; SidebarProvider 
+     * Only the right-panel sheet (< lg) needs local state; SidebarProvider
      * owns the left one
      */
     const [isRightPanelOpen, setIsRightPanelOpen] = useState(false);
 
-    const favorites = resources.filter((r) => r.favorite);
-    const uniqueCategories = [...new Set(resources.map((r) => r.category))];
-    const allTags = [...new Set(resources.flatMap((r) => r.tags || []))];
-
-    const stats = {
-        total: resources.length,
-        favorites: favorites.length,
-        categories: uniqueCategories.length,
-        tags: allTags.length,
-    };
-
     return (
         <SidebarProvider>
-            <ToolDashboardLeftPanel
-                resources={resources}
-                uniqueCategories={uniqueCategories}
-            />
+            <ToolDashboardLeftPanel resources={resources} />
 
             <SidebarInset>
                 <ToolDashboardNavbar
@@ -68,7 +54,11 @@ const ParentLayout = () => {
                 resources={resources}
             />
 
-            {/* <AddResourceModal ... /> */}
+            {/* <AddResourceModal
+                isOpen={isAddResModalOpen}
+                onClose={() => setIsAddResModalOpen(false)}
+                onSave={createResource}
+            /> */}
         </SidebarProvider>
     );
 };

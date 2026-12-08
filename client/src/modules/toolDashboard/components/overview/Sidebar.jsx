@@ -59,8 +59,24 @@ const NavGroup = ({ label, items }) => {
     );
 };
 
-const LeftSidebar = ({ resources, uniqueCategories, ...props }) => {
+/**
+ * #### Previous state
+ * 
+ * const Sidebar = ({
+ *  setSearch,
+ *  resources,
+ *  favorites,
+ *  uniqueCategories,
+ *  allTags,
+ *  isOpen,
+ *  onClose,
+ * }) => {}
+ * 
+ */
+const LeftSidebar = ({ resources, ...props }) => {
     const { getCatColor } = useCommon();
+
+    const uniqueCategories = [...new Set(resources.map((r) => r.category))];
 
     return (
         <Sidebar className="border-r-0" {...props}>

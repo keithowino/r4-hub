@@ -22,6 +22,17 @@ export function getInitials(user) {
         .toUpperCase();
 }
 
+export function memberSince(user) {
+    let output = user?.createdAt
+        ? new Date(user.createdAt).toLocaleDateString("en-US", {
+              month: "long",
+              year: "numeric",
+          })
+        : "—";
+
+    return output;
+}
+
 export function getErrorMessage(error, mode) {
     if (error?.status === 400) {
         return (

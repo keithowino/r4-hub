@@ -36,27 +36,29 @@ class UserPresenter {
 		}
 
 		return {
-			id: getId(user),
-			firstName: user.firstName,
-			lastName: user.lastName,
-			email: user.email,
+            id: getId(user),
+            firstName: user.firstName,
+            lastName: user.lastName,
+            email: user.email,
 
-			role: user.role,
+            role: user.role,
 
-			// avatar: this.presentAvatar(user.avatar),
+            // avatar: this.presentAvatar(user.avatar),
 
-			// preferences: {
-			// 	appearance: {
-			// 		theme:
-			// 			user.preferences?.appearance?.theme ??
-			// 			THEME_STATUS.SYSTEM,
-			// 	},
-			// },
+            // preferences: {
+            // 	appearance: {
+            // 		theme:
+            // 			user.preferences?.appearance?.theme ??
+            // 			THEME_STATUS.SYSTEM,
+            // 	},
+            // },
 
-			// presence: {
-			// 	status: user.presence?.status ?? PRESENCE_STATUS.AVAILABLE,
-			// },
-		};
+            // presence: {
+            // 	status: user.presence?.status ?? PRESENCE_STATUS.AVAILABLE,
+            // },
+
+            createdAt: user.createdAt,
+        };
 	}
 
 	presentMany(users) {

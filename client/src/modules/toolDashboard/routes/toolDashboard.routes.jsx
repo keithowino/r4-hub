@@ -22,7 +22,7 @@ export const toolDashboardRoutes = [
         element: <ParentLayout />,
         children: [
             {
-                index: "first-tester",
+                index: true,
                 element: <h1>First Testing</h1>,
             },
             {

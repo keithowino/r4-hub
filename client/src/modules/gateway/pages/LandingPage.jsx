@@ -3,7 +3,6 @@ import { MetaDataInsert, platformData, useIdentity } from "@/platform/index.js";
 import { Text } from "@/components/ui/typography/Text.jsx";
 import Heading from "@/components/ui/typography/Heading";
 import { Badge } from "@/components/ui/badge";
-import { Dot } from "lucide-react";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
 import { DashboardRedirect } from "@/components/ui/custom/DashboardRedirect";
@@ -66,10 +65,10 @@ const LandingPage = () => {
                     {/* Hero */}
                     <section className="relative z-1 mx-auto flex max-w-3xl flex-col items-center px-4 pb-14 pt-12 text-center sm:px-6 sm:pt-20">
                         <Badge
-                            variant="outline"
-                            className="mb-6 text-xs text-primary"
+                            variant="ghost"
+                            className="mb-6 text-xs text-primary border border-primary"
                         >
-                            <Dot data-icon="inline-start" />
+                            <span className="w-1.5 h-1.5 rounded-full bg-primary inline-start" />
                             Developer Resource Manager
                         </Badge>
 

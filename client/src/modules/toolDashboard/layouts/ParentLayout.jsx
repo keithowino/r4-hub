@@ -8,6 +8,8 @@ import {
     ToolDashboardRightPanelSheet,
 } from "../components/index.js";
 // import AddResourceModal from "./common/modals/AddResourceModal";
+// import { useCommon } from "../lib/context/CommonContext";
+// import { useResources } from "../hooks/useResources";
 
 // Cleanup. You can delete the demo files the CLI generated: sidebar-left, sidebar-right, nav-*, team-switcher, calendars, date-picker and nav-user. Keep ui/sidebar, ui/breadcrumb, ui/separator and ui/sheet, which we now use.
 // Dark mode. I used theme tokens (bg-muted/50, text-muted-foreground, border-border) in place of hardcoded #1e2330, text-gray-* and text-white. The light theme now works in these panels, and the sidebar picks up your --sidebar-* variables.
@@ -20,10 +22,14 @@ import {
 // API check. I assumed the base-mira style uses the render prop, which matches your ProfileDropdown. If SidebarMenuButton complains, check the generated ui/sidebar.jsx for whether it expects render or asChild.
 
 const ParentLayout = () => {
+    // const { isAddResModalOpen, setIsAddResModalOpen } = useCommon();
     // const { resources = [], createResource } = useResources();
     const resources = [{ category: "Frontend" }, { category: "LLM" }]; // dummy
 
-    // Only the right-panel sheet (< lg) needs local state; SidebarProvider owns the left one
+    /**
+     * Only the right-panel sheet (< lg) needs local state; SidebarProvider 
+     * owns the left one
+     */
     const [isRightPanelOpen, setIsRightPanelOpen] = useState(false);
 
     const favorites = resources.filter((r) => r.favorite);

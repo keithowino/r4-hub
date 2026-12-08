@@ -15,7 +15,7 @@ export const mainNav = [
     { label: "Categories", icon: TagsIcon, path: "/overview/categories" },
 ];
 
-// These were the top-navbar tabs
+/** These were the top-navbar tabs */
 export const browseNav = [
     { label: "AI Tools", icon: BrainIcon, path: "/overview/ai-tools" },
     { label: "Platforms", icon: Server, path: "/overview/platforms" },

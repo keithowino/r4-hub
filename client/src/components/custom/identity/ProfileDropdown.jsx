@@ -25,7 +25,8 @@ const listItems = [
     {
         icon: <UserIcon />,
         property: "Profile",
-        path: "/account",
+        // path: "/account",
+        path: "/account/profile",
     },
     // {
     //     icon: <SettingsIcon />,

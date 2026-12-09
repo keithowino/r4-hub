@@ -9,7 +9,7 @@ import {
 import { AuthenticatedRoute, PublicOnlyRoute } from "@/platform/index.js";
 import { Suspense } from "react";
 import { Navigate, useRoutes } from "react-router-dom";
-// import { labRoutes } from "@/modules/administration/index.js";
+import { sandboxRoutes as labRoutes } from "@/modules/administration/index.js";
 
 /**
  * Do not lazy-load every component indiscriminately.
@@ -55,7 +55,11 @@ function ApplicationRoutes() {
         },
         {
             element: <AuthenticatedRoute />,
-            children: [...toolDashboardRoutes, ...authenticatedIdentityRoutes],
+            children: [
+                ...toolDashboardRoutes,
+                ...authenticatedIdentityRoutes,
+                ...labRoutes,
+            ],
         },
         {
             path: "*",

@@ -1,0 +1,20 @@
+@baseUrl = http://localhost:5000/api/v1
+
+@accessTokenA = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2YjE1ZmVlY2RiZjhmMjNkZjM1NmExYTciLCJlbWFpbCI6ImRlc2lnbnNvbHV0aW9uczE2MjlAZ21haWwuY29tIiwic2lkIjoiNmIxOWU1MzAzYTQ5M2MyNjkyODdiZDRkIiwiaWF0IjoxNzk2ODU5MTg0LCJleHAiOjE3OTY5NDU1ODQsImF1ZCI6InI0X2h1Yl9jbGllbnQiLCJpc3MiOiJyNF9odWIifQ.CYI9A3esnfIpzy2e4AskqYSvA33FuomvsBry7B44EvY
+
+### Get Account preferences
+
+GET {{baseUrl}}/auth/preferences 
+Authorization: Bearer {{accessTokenA}}
+
+### Update Account theme
+
+PATCH {{baseUrl}}/auth/preferences
+Authorization: Bearer {{accessTokenA}} 
+Content-Type: application/json
+
+{
+    "appearance": {
+        "theme": "dark"
+    }
+}

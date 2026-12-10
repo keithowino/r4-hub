@@ -223,12 +223,6 @@ export default function AccountPage() {
                                                 onChange={handleChange}
                                             />
                                             <Field
-                                                id="phone"
-                                                label="Phone"
-                                                value={form.phone}
-                                                onChange={handleChange}
-                                            />
-                                            <Field
                                                 id="jobTitle"
                                                 label="Job Title"
                                                 value={form.jobTitle}
@@ -242,7 +236,7 @@ export default function AccountPage() {
                                             />
                                         </div>
 
-                                        {/* <div className="space-y-2">
+                                        <div className="space-y-2">
                                             <Label htmlFor="bio">Bio</Label>
                                             <Textarea
                                                 id="bio"
@@ -251,18 +245,7 @@ export default function AccountPage() {
                                                 onChange={handleChange}
                                                 placeholder="Tell us about yourself..."
                                             />
-                                        </div> */}
-
-                                        {/* <div className="space-y-2">
-                                            <Label htmlFor="location">
-                                                Location
-                                            </Label>
-                                            <Input
-                                                id="location"
-                                                value={form.location}
-                                                onChange={handleChange}
-                                            />
-                                        </div> */}
+                                        </div>
 
                                         <div className="flex justify-end gap-2">
                                             <Button

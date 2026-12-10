@@ -1,13 +1,16 @@
 import mongoose from "mongoose";
-import { ROLE_STATUS, ROLE_STATUS_VALUES } from "../../../app/index.js";
+import {
+    ROLE_STATUS,
+    ROLE_STATUS_VALUES,
+    THEME_STATUS,
+    THEME_STATUS_VALUES,
+} from "../../../app/index.js";
 // import {
 // 	IMAGE_SOURCE,
 // 	IMAGE_SOURCE_VALUES,
 // 	PRESENCE_STATUS,
 // 	PRESENCE_STATUS_VALUES,
 // 	STORAGE_PROVIDER_VALUES,
-// 	THEME_STATUS,
-// 	THEME_STATUS_VALUES,
 // } from "../../../app/index.js";
 
 /**
@@ -20,44 +23,44 @@ import { ROLE_STATUS, ROLE_STATUS_VALUES } from "../../../app/index.js";
 
 const { Schema, model, models } = mongoose;
 
-// /**
-// |--------------------------------------------------
-// | Appearance Preferences
-// |--------------------------------------------------
-// */
+/**
+|--------------------------------------------------
+| Appearance Preferences
+|--------------------------------------------------
+*/
 
-// const appearancePreferencesSchema = new Schema(
-// 	{
-// 		theme: {
-// 			type: String,
-// 			enum: THEME_STATUS_VALUES,
-// 			default: THEME_STATUS.SYSTEM,
-// 		},
-// 	},
-// 	{
-// 		_id: false,
-// 		strict: true,
-// 	},
-// );
+const appearancePreferencesSchema = new Schema(
+    {
+        theme: {
+            type: String,
+            enum: THEME_STATUS_VALUES,
+            default: THEME_STATUS.SYSTEM,
+        },
+    },
+    {
+        _id: false,
+        strict: true,
+    },
+);
 
-// /**
-// |--------------------------------------------------
-// | User Preferences
-// |--------------------------------------------------
-// */
+/**
+|--------------------------------------------------
+| User Preferences
+|--------------------------------------------------
+*/
 
-// const preferencesSchema = new Schema(
-// 	{
-// 		appearance: {
-// 			type: appearancePreferencesSchema,
-// 			default: () => ({}),
-// 		},
-// 	},
-// 	{
-// 		_id: false,
-// 		strict: true,
-// 	},
-// );
+const preferencesSchema = new Schema(
+    {
+        appearance: {
+            type: appearancePreferencesSchema,
+            default: () => ({}),
+        },
+    },
+    {
+        _id: false,
+        strict: true,
+    },
+);
 
 // /**
 // |--------------------------------------------------
@@ -197,78 +200,78 @@ const { Schema, model, models } = mongoose;
 // 	},
 // );
 
-// /**
-// |--------------------------------------------------
-// | User Model
-// |--------------------------------------------------
-// */
+/**
+|--------------------------------------------------
+| User Model
+|--------------------------------------------------
+*/
 
 const userSchema = new Schema(
-	{
-		firstName: {
-			type: String,
-			required: true,
-			trim: true,
-		},
+    {
+        firstName: {
+            type: String,
+            required: true,
+            trim: true,
+        },
 
-		lastName: {
-			type: String,
-			trim: true,
-		},
+        lastName: {
+            type: String,
+            trim: true,
+        },
 
-		email: {
-			type: String,
-			unique: true,
-			required: true,
-			lowercase: true,
-			trim: true,
-			match: [
-				/^\w+([.-]?\w+)*@\w+([.-]?\w+)*(\.\w{2,3})+$/,
-				"Please provide a valid email",
-			],
-		},
+        email: {
+            type: String,
+            unique: true,
+            required: true,
+            lowercase: true,
+            trim: true,
+            match: [
+                /^\w+([.-]?\w+)*@\w+([.-]?\w+)*(\.\w{2,3})+$/,
+                "Please provide a valid email",
+            ],
+        },
 
-		password: {
-			type: String,
-			required: true,
-			minlength: 8,
-		},
+        password: {
+            type: String,
+            required: true,
+            minlength: 8,
+        },
 
-		// avatar: {
-		// 	type: avatarSchema,
-		// 	default: undefined,
-		// },
+        // avatar: {
+        // 	type: avatarSchema,
+        // 	default: undefined,
+        // },
 
-		// preferences: {
-		// 	type: preferencesSchema,
-		// 	default: () => ({}),
-		// },
+        preferences: {
+            type: preferencesSchema,
+            default: () => ({}),
+        },
 
-		// presence: {
-		// 	type: presenceSchema,
-		// 	default: () => ({}),
-		// },
+        // presence: {
+        // 	type: presenceSchema,
+        // 	default: () => ({}),
+        // },
 
-		emailVerified: {
-			type: Boolean,
-			default: false,
-		},
+        emailVerified: {
+            type: Boolean,
+            default: false,
+        },
 
-		active: {
-			type: Boolean,
-			default: true,
-		},
+        active: {
+            type: Boolean,
+            default: true,
+        },
 
-		role: {
-			type: String,
-			enum: ROLE_STATUS_VALUES,
-			default: ROLE_STATUS.USER,
-		},
-	},
-	{
-		timestamps: true,
-		strict: true,
-	},
+        role: {
+            type: String,
+            enum: ROLE_STATUS_VALUES,
+            default: ROLE_STATUS.USER,
+        },
+    },
+    {
+        timestamps: true,
+        strict: true,
+    },
 );
 
 const User = models.User || model("User", userSchema);

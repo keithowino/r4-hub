@@ -9,11 +9,11 @@ import {
 } from "../validators/index.js";
 import { asyncHandler, success, validateRequest } from "../../../app/index.js";
 
-// const sessions = asyncHandler(async (req, res) => {
-// 	const result = await authService.sessions(req.user._id, req.sessionId);
+const sessions = asyncHandler(async (req, res) => {
+	const result = await authService.sessions(req.user._id, req.sessionId);
 
-// 	return success(res, result);
-// });
+	return success(res, result);
+});
 
 const register = asyncHandler(async (req, res) => {
 	const { body } = validateRequest(
@@ -77,17 +77,17 @@ const logout = asyncHandler(async (req, res) => {
 	return success(res, null, "Logged out successfully.");
 });
 
-// const revokeSession = asyncHandler(async (req, res) => {
-// 	await authService.revokeSession(req.user._id, req.params.sessionId);
+const revokeSession = asyncHandler(async (req, res) => {
+	await authService.revokeSession(req.user._id, req.params.sessionId);
 
-// 	return success(res, null, "Session revoked successfully.");
-// });
+	return success(res, null, "Session revoked successfully.");
+});
 
-// const revokeOtherSessions = asyncHandler(async (req, res) => {
-// 	await authService.revokeOtherSessions(req.user._id, req.sessionId);
+const revokeOtherSessions = asyncHandler(async (req, res) => {
+	await authService.revokeOtherSessions(req.user._id, req.sessionId);
 
-// 	return success(res, null, "Other sessions revoked successfully.");
-// });
+	return success(res, null, "Other sessions revoked successfully.");
+});
 
 const me = asyncHandler(async (req, res) => {
 	const result = {
@@ -115,13 +115,13 @@ const me = asyncHandler(async (req, res) => {
 // });
 
 export default {
-	// sessions,
+	sessions,
 	register,
 	login,
 	refresh,
 	logout,
-	// revokeSession,
-	// revokeOtherSessions,
+	revokeSession,
+	revokeOtherSessions,
 	me,
 	// forgotPassword,
 };

@@ -2,40 +2,40 @@
 import { getId } from "../../../app/index.js";
 
 class UserPresenter {
-	// presentAvatar(avatar) {
-	// 	if (!avatar || !avatar.url) {
-	// 		return null;
-	// 	}
+    // presentAvatar(avatar) {
+    // 	if (!avatar || !avatar.url) {
+    // 		return null;
+    // 	}
 
-	// 	return {
-	// 		url: avatar.url,
+    // 	return {
+    // 		url: avatar.url,
 
-	// 		source: avatar.source,
+    // 		source: avatar.source,
 
-	// 		storage: avatar.storage
-	// 			? {
-	// 					provider: avatar.storage.provider,
-	// 					key: avatar.storage.key,
-	// 				}
-	// 			: null,
+    // 		storage: avatar.storage
+    // 			? {
+    // 					provider: avatar.storage.provider,
+    // 					key: avatar.storage.key,
+    // 				}
+    // 			: null,
 
-	// 		metadata: avatar.metadata
-	// 			? {
-	// 					width: avatar.metadata.width,
-	// 					height: avatar.metadata.height,
-	// 					format: avatar.metadata.format,
-	// 					bytes: avatar.metadata.bytes,
-	// 				}
-	// 			: null,
-	// 	};
-	// }
+    // 		metadata: avatar.metadata
+    // 			? {
+    // 					width: avatar.metadata.width,
+    // 					height: avatar.metadata.height,
+    // 					format: avatar.metadata.format,
+    // 					bytes: avatar.metadata.bytes,
+    // 				}
+    // 			: null,
+    // 	};
+    // }
 
-	present(user) {
-		if (!user) {
-			return null;
-		}
+    present(user) {
+        if (!user) {
+            return null;
+        }
 
-		return {
+        return {
             id: getId(user),
             firstName: user.firstName,
             lastName: user.lastName,
@@ -45,13 +45,13 @@ class UserPresenter {
 
             // avatar: this.presentAvatar(user.avatar),
 
-            // preferences: {
-            // 	appearance: {
-            // 		theme:
-            // 			user.preferences?.appearance?.theme ??
-            // 			THEME_STATUS.SYSTEM,
-            // 	},
-            // },
+            preferences: {
+                appearance: {
+                    theme:
+                        user.preferences?.appearance?.theme ??
+                        THEME_STATUS.SYSTEM,
+                },
+            },
 
             // presence: {
             // 	status: user.presence?.status ?? PRESENCE_STATUS.AVAILABLE,
@@ -59,11 +59,11 @@ class UserPresenter {
 
             createdAt: user.createdAt,
         };
-	}
+    }
 
-	presentMany(users) {
-		return users.map((user) => this.present(user));
-	}
+    presentMany(users) {
+        return users.map((user) => this.present(user));
+    }
 }
 
 export default new UserPresenter();

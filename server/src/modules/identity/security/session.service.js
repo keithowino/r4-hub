@@ -4,7 +4,7 @@ import accessTokenService from "./accessToken.service.js";
 import refreshTokenService from "./refreshToken.service.js";
 import { hashToken } from "./tokenHasher.js";
 import userRepository from "../repositories/user.repository.js";
-// import { sessionPresenter } from "../presenters/index.js";
+import { sessionPresenter } from "../presenters/index.js";
 import { AppError, env, ErrorCodes, HTTP_STATUS } from "../../../app/index.js";
 
 class SessionService {
@@ -83,32 +83,35 @@ class SessionService {
 		}
 		await sessionRepository.revoke(session);
 	}
-	// async list(userId, currentSessionId) {
-	// 	const sessions = await sessionRepository.findActiveByUser(userId);
-	// 	return {
-	// 		sessions: sessionPresenter.presentCollection(
-	// 			sessions,
-	// 			currentSessionId,
-	// 		),
-	// 	};
-	// }
-	// async revoke(userId, sessionId) {
-	// 	const session = await sessionRepository.findActiveByIdAndUser(
-	// 		sessionId,
-	// 		userId,
-	// 	);
-	// 	if (!session) {
-	// 		throw new AppError(
-	// 			"Session not found.",
-	// 			HTTP_STATUS.NOT_FOUND,
-	// 			ErrorCodes.NOT_FOUND,
-	// 		);
-	// 	}
-	// 	await sessionRepository.revoke(session);
-	// }
-	// async revokeOthers(userId, currentSessionId) {
-	// 	await sessionRepository.revokeAllExcept(userId, currentSessionId);
-	// }
+
+	async list(userId, currentSessionId) {
+		const sessions = await sessionRepository.findActiveByUser(userId);
+		return {
+			sessions: sessionPresenter.presentCollection(
+				sessions,
+				currentSessionId,
+			),
+		};
+	}
+
+	async revoke(userId, sessionId) {
+		const session = await sessionRepository.findActiveByIdAndUser(
+			sessionId,
+			userId,
+		);
+		if (!session) {
+			throw new AppError(
+				"Session not found.",
+				HTTP_STATUS.NOT_FOUND,
+				ErrorCodes.NOT_FOUND,
+			);
+		}
+		await sessionRepository.revoke(session);
+	}
+	
+	async revokeOthers(userId, currentSessionId) {
+		await sessionRepository.revokeAllExcept(userId, currentSessionId);
+	}
 
 	/**
 	 * Translates a missing/invalid session into the platform's existing authentication error.

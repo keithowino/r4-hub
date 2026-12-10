@@ -21,22 +21,22 @@ async function create(sessionData) {
 // // 	});
 // // }
 
-// async function findActiveByUser(userId) {
-// 	return Session.find({
-// 		user: userId,
-// 		isRevoked: false,
-// 	})
-// 		.sort({ lastActivityAt: -1 })
-// 		.lean();
-// }
+async function findActiveByUser(userId) {
+	return Session.find({
+		user: userId,
+		isRevoked: false,
+	})
+		.sort({ lastActivityAt: -1 })
+		.lean();
+}
 
-// async function findActiveByIdAndUser(sessionId, userId) {
-// 	return Session.findOne({
-// 		_id: sessionId,
-// 		user: userId,
-// 		isRevoked: false,
-// 	});
-// }
+async function findActiveByIdAndUser(sessionId, userId) {
+	return Session.findOne({
+		_id: sessionId,
+		user: userId,
+		isRevoked: false,
+	});
+}
 
 async function findByRefreshTokenHash(hash) {
 	return Session.findOne({
@@ -66,21 +66,21 @@ async function revoke(session) {
 // // 	);
 // // }
 
-// async function revokeAllExcept(userId, sessionId) {
-// 	return Session.updateMany(
-// 		{
-// 			user: userId,
-// 			isRevoked: false,
-// 			_id: { $ne: sessionId },
-// 		},
-// 		{
-// 			$set: {
-// 				isRevoked: true,
-// 				revokedAt: new Date(),
-// 			},
-// 		},
-// 	);
-// }
+async function revokeAllExcept(userId, sessionId) {
+	return Session.updateMany(
+		{
+			user: userId,
+			isRevoked: false,
+			_id: { $ne: sessionId },
+		},
+		{
+			$set: {
+				isRevoked: true,
+				revokedAt: new Date(),
+			},
+		},
+	);
+}
 
 /**
  * ### Why this is preferable
@@ -120,12 +120,12 @@ export default {
 	// // save,
 	// // findById,
 	// // findByUser,
-	// findActiveByUser,
-	// findActiveByIdAndUser,
+	findActiveByUser,
+	findActiveByIdAndUser,
 	findByRefreshTokenHash,
 	revoke,
 	// // revokeAll,
-	// revokeAllExcept,
+	revokeAllExcept,
 
 	touchActiveByIdAndUser,
 };

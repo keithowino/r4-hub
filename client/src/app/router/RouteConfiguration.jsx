@@ -58,6 +58,8 @@ function ApplicationRoutes() {
             children: [
                 ...toolDashboardRoutes,
                 ...authenticatedIdentityRoutes,
+
+                /** Just a sandbox for testing implementations */
                 ...labRoutes,
             ],
         },

@@ -2,14 +2,14 @@
 
 @emailA = designsolutions1629@gmail.com
 @passwordA = keith@1234
-@accessTokenA = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2YjE1ZmVlY2RiZjhmMjNkZjM1NmExYTciLCJlbWFpbCI6ImRlc2lnbnNvbHV0aW9uczE2MjlAZ21haWwuY29tIiwic2lkIjoiNmIxN2Y5ZjFmNzg0YjlhYzY2ZGQ4ZThlIiwiaWF0IjoxNzk2NzMzNDI1LCJleHAiOjE3OTY4MTk4MjUsImF1ZCI6InI0X2h1Yl9jbGllbnQiLCJpc3MiOiJyNF9odWIifQ.Qe0xByhW0JU1Gz6L_5j_y-o1aohgheZE-ApFuwxHgFA
-@refreshTokenA = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2YjE1ZmVlY2RiZjhmMjNkZjM1NmExYTciLCJqdGkiOiJmMzMwMGRlOS00MzJlLTQ1OTMtOTg2YS1kMjlhYjg5OGE1MzgiLCJpYXQiOjE3OTY3MzM0MjUsImV4cCI6MTc5Nzk0MzAyNSwiYXVkIjoicjRfaHViX2NsaWVudCIsImlzcyI6InI0X2h1YiJ9.-uG3UANsf08Mmb6RiizzdqywjGc3PYdT0ecUiyq8QFE
+@accessTokenA = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2YjE1ZmVlY2RiZjhmMjNkZjM1NmExYTciLCJlbWFpbCI6ImRlc2lnbnNvbHV0aW9uczE2MjlAZ21haWwuY29tIiwic2lkIjoiNmIxOWU1MzAzYTQ5M2MyNjkyODdiZDRkIiwiaWF0IjoxNzk2ODU5MTg0LCJleHAiOjE3OTY5NDU1ODQsImF1ZCI6InI0X2h1Yl9jbGllbnQiLCJpc3MiOiJyNF9odWIifQ.CYI9A3esnfIpzy2e4AskqYSvA33FuomvsBry7B44EvY
+@refreshTokenA = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2YjE1ZmVlY2RiZjhmMjNkZjM1NmExYTciLCJqdGkiOiJjOWU2YTgxMy04Zjg4LTQxYWEtOTlmZC04NGZiYzNhNmI2N2QiLCJpYXQiOjE3OTY4NTkxODQsImV4cCI6MTc5ODA2ODc4NCwiYXVkIjoicjRfaHViX2NsaWVudCIsImlzcyI6InI0X2h1YiJ9.DSLjbQ3cCZBpJfqYHMwmNlJZH_b-SkUsGCEc7B2G40o
 
 @emailB = rembo1234@gmail.com
 @passwordB = rembo@1234
 @accessTokenB = ACCESS_TOKEN_B
 
-@sessionId = 6ae0d958b42ea729c944078f
+@sessionId = 6b190c59d92a09b3bfa29fb2
 
 ### Register user
 
@@ -52,10 +52,23 @@ Content-Type: application/json
 	"refreshToken": "{{refreshTokenA}}"
 }
 
-### Authentication — Valid Access Token (First, log in then copy the returned access token.)
+### sessions
 
-GET {{baseUrl}}/auth/me
-Authorization: Bearer {{accessTokenA}}
+GET {{baseUrl}}/auth/sessions 
+Authorization: Bearer {{accessTokenA}} 
+Content-Type: application/json
+
+### revoke/ delete 1 of User A's sessions
+
+DELETE {{baseUrl}}/auth/sessions/{{sessionId}} 
+Authorization: Bearer {{accessTokenA}} 
+Content-Type: application/json
+
+### Revoke other User A's sessions
+
+DELETE {{baseUrl}}/auth/sessions 
+Authorization: Bearer {{accessTokenA}} 
+Content-Type: application/json
 
 ### Successful Refresh ("refreshToken": "<refresh_token_from_login_response>"), then Reuse the Old Refresh Token
 

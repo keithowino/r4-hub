@@ -22,38 +22,38 @@ async function findByEmail(email) {
 // // 	return user.save();
 // // }
 
-// async function updateProfile(userId, profileData) {
-// 	return User.findOneAndUpdate(
-// 		{
-// 			_id: userId,
-// 		},
-// 		{
-// 			$set: profileData,
-// 		},
-// 		{
-// 			returnDocument: "after",
-// 			runValidators: true,
-// 		},
-// 	);
-// }
+async function updateProfile(userId, profileData) {
+	return User.findOneAndUpdate(
+		{
+			_id: userId,
+		},
+		{
+			$set: profileData,
+		},
+		{
+			returnDocument: "after",
+			runValidators: true,
+		},
+	);
+}
 
-// async function updatePreferences(userId, preferencesData) {
-// 	return User.findOneAndUpdate(
-// 		{
-// 			_id: userId,
-// 		},
-// 		{
-// 			$set: {
-// 				"preferences.appearance.theme":
-// 					preferencesData.appearance.theme,
-// 			},
-// 		},
-// 		{
-// 			returnDocument: "after",
-// 			runValidators: true,
-// 		},
-// 	);
-// }
+async function updatePreferences(userId, preferencesData) {
+	return User.findOneAndUpdate(
+		{
+			_id: userId,
+		},
+		{
+			$set: {
+				"preferences.appearance.theme":
+					preferencesData.appearance.theme,
+			},
+		},
+		{
+			returnDocument: "after",
+			runValidators: true,
+		},
+	);
+}
 
 // async function updatePresence(userId, presenceData) {
 // 	return User.findOneAndUpdate(
@@ -110,9 +110,9 @@ export default {
 	create,
 	findById,
 	findByEmail,
-	// // save,
-	// updateProfile,
-	// updatePreferences,
+	// save,
+	updateProfile,
+	updatePreferences,
 	// updatePresence,
 	// updateAvatar,
 	// removeAvatar,

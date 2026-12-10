@@ -19,9 +19,9 @@ import { userPresenter } from "../presenters/index.js";
  * Orchestrates authentication workflows (register, login, logout, resetPassword).
  */
 class AuthService {
-	// async sessions(userId, currentSessionId) {
-	// 	return sessionService.list(userId, currentSessionId);
-	// }
+	async sessions(userId, currentSessionId) {
+		return sessionService.list(userId, currentSessionId);
+	}
 
 	async register({ data, requestMetadata }) {
 		const existingUser = await userRepository.findByEmail(data.email);
@@ -94,13 +94,13 @@ class AuthService {
 		return sessionService.logout(refreshToken);
 	}
 
-	// async revokeSession(userId, sessionId) {
-	// 	return sessionService.revoke(userId, sessionId);
-	// }
+	async revokeSession(userId, sessionId) {
+		return sessionService.revoke(userId, sessionId);
+	}
 
-	// async revokeOtherSessions(userId, currentSessionId) {
-	// 	return sessionService.revokeOthers(userId, currentSessionId);
-	// }
+	async revokeOtherSessions(userId, currentSessionId) {
+		return sessionService.revokeOthers(userId, currentSessionId);
+	}
 
 	// async forgotPassword(email) {
 	// 	const user = await userRepository.findByEmail(email);

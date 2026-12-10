@@ -1,5 +1,5 @@
 import { Router } from "express";
-import { authController } from "../controllers/index.js"; // accountController
+import { accountController, authController } from "../controllers/index.js";
 import authenticate from "../middleware/authenticate.js";
 // import {
 // 	validateImageContent,
@@ -21,8 +21,8 @@ router.use(authenticate);
 router.get("/me", authController.me);
 
 // /** Account profile */
-// // New account endpoints
-// router.patch("/me", accountController.updateProfile);
+// New account endpoints
+router.patch("/me", accountController.updateProfile);
 
 // /** Account avatar */
 // router.put(
@@ -35,16 +35,16 @@ router.get("/me", authController.me);
 // router.delete("/me/avatar", accountController.removeAvatar);
 
 // /** Account preferences */
-// router.get("/preferences", accountController.getPreferences);
-// router.patch("/preferences", accountController.updatePreferences);
+router.get("/preferences", accountController.getPreferences);
+router.patch("/preferences", accountController.updatePreferences);
 
 // /** Manual account presence */
 // router.get("/presence", accountController.getPresence);
 // router.patch("/presence", accountController.updatePresence);
 
 // /** Session mng. */
-// router.get("/sessions", authController.sessions);
-// router.delete("/sessions/:sessionId", authController.revokeSession);
-// router.delete("/sessions", authController.revokeOtherSessions);
+router.get("/sessions", authController.sessions);
+router.delete("/sessions/:sessionId", authController.revokeSession);
+router.delete("/sessions", authController.revokeOtherSessions);
 
 export default router;

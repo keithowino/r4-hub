@@ -20,6 +20,11 @@ import {
 } from "@/components/ui/sidebar";
 import { useCommon } from "@/platform";
 import { browseNav, mainNav } from "./navigation.js";
+import {
+    Tooltip,
+    TooltipContent,
+    TooltipTrigger,
+} from "@/components/ui/tooltip.jsx";
 
 const folders = [
     { name: "AI Tools", count: 12, color: "#e64799" },
@@ -61,7 +66,7 @@ const NavGroup = ({ label, items }) => {
 
 /**
  * #### Previous state
- * 
+ *
  * const Sidebar = ({
  *  setSearch,
  *  resources,
@@ -71,7 +76,7 @@ const NavGroup = ({ label, items }) => {
  *  isOpen,
  *  onClose,
  * }) => {}
- * 
+ *
  */
 const LeftSidebar = ({ resources, ...props }) => {
     const { getCatColor } = useCommon();
@@ -88,7 +93,18 @@ const LeftSidebar = ({ resources, ...props }) => {
 
             <SidebarContent>
                 <NavGroup items={mainNav} />
-                <NavGroup label="Browse" items={browseNav} />
+                <Tooltip>
+                    <TooltipTrigger
+                        render={
+                            <span>
+                                <NavGroup label="Browse" items={browseNav} />
+                            </span>
+                        }
+                    />
+                    <TooltipContent side="right">
+                        <p>This features are currently unavailable</p>
+                    </TooltipContent>
+                </Tooltip>
 
                 {/* Folders */}
                 <SidebarGroup>
@@ -99,17 +115,36 @@ const LeftSidebar = ({ resources, ...props }) => {
                     </SidebarGroupAction>
                     <SidebarGroupContent>
                         <SidebarMenu>
-                            {folders.map((folder) => (
-                                <SidebarMenuItem key={folder.name}>
-                                    <SidebarMenuButton>
-                                        <FolderIcon fill={folder.color} />
-                                        <span>{folder.name}</span>
-                                    </SidebarMenuButton>
-                                    <SidebarMenuBadge>
-                                        {folder.count}
-                                    </SidebarMenuBadge>
-                                </SidebarMenuItem>
-                            ))}
+                            <Tooltip>
+                                <TooltipTrigger
+                                    render={
+                                        <span>
+                                            {folders.map((folder) => (
+                                                <SidebarMenuItem
+                                                    key={folder.name}
+                                                >
+                                                    <SidebarMenuButton>
+                                                        <FolderIcon
+                                                            fill={folder.color}
+                                                        />
+                                                        <span>
+                                                            {folder.name}
+                                                        </span>
+                                                    </SidebarMenuButton>
+                                                    <SidebarMenuBadge>
+                                                        {folder.count}
+                                                    </SidebarMenuBadge>
+                                                </SidebarMenuItem>
+                                            ))}
+                                        </span>
+                                    }
+                                />
+                                <TooltipContent side="right">
+                                    <p>
+                                        This features are currently unavailable
+                                    </p>
+                                </TooltipContent>
+                            </Tooltip>
                         </SidebarMenu>
                     </SidebarGroupContent>
                 </SidebarGroup>
@@ -120,23 +155,39 @@ const LeftSidebar = ({ resources, ...props }) => {
                         <SidebarGroupLabel>Categories</SidebarGroupLabel>
                         <SidebarGroupContent>
                             <SidebarMenu>
-                                {uniqueCategories.map((cat) => (
-                                    <SidebarMenuItem key={cat}>
-                                        <SidebarMenuButton>
-                                            <span
-                                                className={`size-2 rounded-full bg-linear-to-br ${getCatColor(cat)}`}
-                                            />
-                                            <span>{cat}</span>
-                                        </SidebarMenuButton>
-                                        <SidebarMenuBadge>
-                                            {
-                                                resources.filter(
-                                                    (r) => r.category === cat,
-                                                ).length
-                                            }
-                                        </SidebarMenuBadge>
-                                    </SidebarMenuItem>
-                                ))}
+                                <Tooltip>
+                                    <TooltipTrigger
+                                        render={
+                                            <span>
+                                                {uniqueCategories.map((cat) => (
+                                                    <SidebarMenuItem key={cat}>
+                                                        <SidebarMenuButton>
+                                                            <span
+                                                                className={`size-2 rounded-full bg-linear-to-br ${getCatColor(cat)}`}
+                                                            />
+                                                            <span>{cat}</span>
+                                                        </SidebarMenuButton>
+                                                        <SidebarMenuBadge>
+                                                            {
+                                                                resources.filter(
+                                                                    (r) =>
+                                                                        r.category ===
+                                                                        cat,
+                                                                ).length
+                                                            }
+                                                        </SidebarMenuBadge>
+                                                    </SidebarMenuItem>
+                                                ))}
+                                            </span>
+                                        }
+                                    />
+                                    <TooltipContent side="right">
+                                        <p>
+                                            This features are currently
+                                            unavailable
+                                        </p>
+                                    </TooltipContent>
+                                </Tooltip>
                             </SidebarMenu>
                         </SidebarGroupContent>
                     </SidebarGroup>
@@ -155,9 +206,23 @@ const LeftSidebar = ({ resources, ...props }) => {
                     <p className="mb-3 text-xs text-muted-foreground">
                         Unlock custom themes, analytics & more.
                     </p>
-                    <Button className="w-full rounded-xl bg-linear-to-r from-blue-500 to-purple-500 text-sm font-medium text-white">
-                        Upgrade Now
-                    </Button>
+                    <Tooltip>
+                        <TooltipTrigger
+                            render={
+                                <span>
+                                    <Button
+                                        className="w-full rounded-xl bg-linear-to-r from-blue-500 to-purple-500 text-sm font-medium text-white"
+                                        disabled
+                                    >
+                                        Upgrade Now
+                                    </Button>
+                                </span>
+                            }
+                        />
+                        <TooltipContent>
+                            <p>This feature is currently unavailable</p>
+                        </TooltipContent>
+                    </Tooltip>
                 </div>
             </SidebarFooter>
 

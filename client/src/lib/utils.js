@@ -1,5 +1,8 @@
 import clsx from "clsx";
 import { twMerge } from "tailwind-merge";
+import platformData from "@/platform/data.js";
+
+const { THEME_OPTIONS } = platformData;
 
 export function cn(...inputs) {
     return twMerge(clsx(inputs));
@@ -73,4 +76,20 @@ export function getDestination(location) {
     }
 
     return `${from.pathname}${from.search ?? ""}${from.hash ?? ""}`;
+}
+
+export function isValidTheme(theme) {
+    let validateThemeOutput;
+
+    const validateTheme = THEME_OPTIONS.find(
+        (item) => item.value === theme,
+    );
+
+    if (validateTheme) {
+        validateThemeOutput = true;
+    } else {
+        validateThemeOutput = false;
+    }
+
+    return validateThemeOutput;
 }

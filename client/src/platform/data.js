@@ -29,8 +29,27 @@ const stack = [
 	"Cloudinary",
 ];
 
+const THEME_OPTIONS = [
+    {
+        value: "system",
+        label: "System",
+        description: "Follow your device's appearance preference.",
+    },
+    {
+        value: "light",
+        label: "Light",
+        description: "Always use the light appearance.",
+    },
+    {
+        value: "dark",
+        label: "Dark",
+        description: "Always use the dark appearance.",
+    },
+];
+
 export default {
-	metadata,
-	social,
-	stack,
+    metadata,
+    social,
+    stack,
+    THEME_OPTIONS,
 };

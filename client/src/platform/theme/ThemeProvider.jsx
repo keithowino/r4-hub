@@ -1,5 +1,6 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import ThemeContext from "./ThemeContext.jsx";
+import { isValidTheme } from "@/lib/utils.js";
 
 /**
  * Local theme state, persisted to localStorage and reflected as the
@@ -10,55 +11,108 @@ import ThemeContext from "./ThemeContext.jsx";
  */
 
 function readStoredTheme(storageKey, defaultTheme) {
-	if (typeof window === "undefined") {
-		return "system";
-	}
-	const stored = window.localStorage.getItem(storageKey);
-	return stored === "light" || stored === "dark" || stored === "system"
-		? stored
-		: defaultTheme;
+    if (typeof window === "undefined") {
+        return isValidTheme(defaultTheme) ? defaultTheme : "system";
+    }
+
+    try {
+        const stored = window.localStorage.getItem(storageKey);
+
+        if (isValidTheme(stored)) {
+            return stored;
+        }
+    } catch {
+        // Local storage may be unavailable in restricted browser contexts.
+    }
+
+    return isValidTheme(defaultTheme) ? defaultTheme : "system";
 }
 
 export function ThemeProvider({
-	children,
-	defaultTheme = "dark",
-	storageKey = "preemie-ui-theme",
-	...props
+    children,
+    defaultTheme = "dark",
+    storageKey = "r4-hub-ui-theme",
+    ...props
 }) {
-	const [theme, setTheme] = useState(
-		readStoredTheme(storageKey, defaultTheme),
-	);
+    // const [theme, setTheme] = useState(
+    //     readStoredTheme(storageKey, defaultTheme),
+    // );
+	const [theme, setThemeState] = useState(() =>
+        readStoredTheme(storageKey, defaultTheme),
+    );
 
-	useEffect(() => {
-		const root = window.document.documentElement;
+    /**
+     * Applies the selected theme to local state and local storage.
+     *
+     * The selected value may be "system"; the resolved light/dark
+     * value is applied separately by the theme effect.
+     */
+    const setTheme = useCallback(
+        (nextTheme) => {
+            if (!isValidTheme(nextTheme)) {
+                throw new Error(
+                    'Invalid theme. Expected "light", "dark", or "system".',
+                );
+            }
 
-		root.classList.remove("light", "dark");
+            try {
+                window.localStorage.setItem(storageKey, nextTheme);
+            } catch {
+                /** Theme selection should still work if storage is unavailable. */
+            }
 
-		if (theme === "system") {
-			const systemTheme = window.matchMedia(
-				"(prefers-color-scheme: dark)",
-			).matches
-				? "dark"
-				: "light";
+            setThemeState(nextTheme);
+        },
+        [storageKey],
+    );
 
-			root.classList.add(systemTheme);
-			return;
-		}
+    /**
+     * Applies the selected theme to the document.
+     *
+     * When "system" is selected, subscribe to operating-system
+     * color-scheme changes so the interface updates immediately.
+     */
+    useEffect(() => {
+        const root = window.document.documentElement;
+        const mediaQuery = window.matchMedia("(prefers-color-scheme: dark)");
 
-		root.classList.add(theme);
-	}, [theme]);
+        const applyTheme = () => {
+            root.classList.remove("light", "dark");
 
-	const value = {
-		theme,
-		setTheme: (theme) => {
-			localStorage.setItem(storageKey, theme);
-			setTheme(theme);
-		},
-	};
+            const resolvedTheme =
+                theme === "system"
+                    ? mediaQuery.matches
+                        ? "dark"
+                        : "light"
+                    : theme;
 
-	return (
-		<ThemeContext.Provider {...props} value={value}>
-			{children}
-		</ThemeContext.Provider>
-	);
+            root.classList.add(resolvedTheme);
+        };
+
+        applyTheme();
+
+        if (theme !== "system") {
+            return undefined;
+        }
+
+        mediaQuery.addEventListener("change", applyTheme);
+
+        return () => {
+            mediaQuery.removeEventListener("change", applyTheme);
+        };
+    }, [theme]);
+
+    const value = useMemo(
+        () => ({
+            theme,
+            setTheme,
+        }),
+        [theme, setTheme],
+    );
+
+    return (
+        <ThemeContext.Provider {...props} value={value}>
+            {children}
+        </ThemeContext.Provider>
+    );
 }

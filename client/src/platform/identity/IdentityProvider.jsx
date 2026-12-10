@@ -7,9 +7,9 @@ import { sessionManager } from "../session/index.js";
 
 import apiClient from "../api/apiClient.js";
 import { refreshSession } from "../api/sessionRefresh.js";
-// import { isValidTheme } from "@/lib/utils.js";
+import { isValidTheme } from "@/lib/utils.js";
 
-// import { useTheme } from "../theme/index.js";
+import { useTheme } from "../theme/index.js";
 
 // /**
 //  * #### Why we are not implementing refresh yet
@@ -27,12 +27,12 @@ export function IdentityProvider({ children }) {
     // 	const [isLoadingSessions, setIsLoadingSessions] = useState(false);
     // 	const [sessionsError, setSessionsError] = useState(null);
 
-    // 	const [preferences, setPreferences] = useState(null);
-    // 	const [isLoadingPreferences, setIsLoadingPreferences] = useState(false);
+    const [preferences, setPreferences] = useState(null);
+    const [isLoadingPreferences, setIsLoadingPreferences] = useState(false);
 
-    // 	const { setTheme } = useTheme();
+    const { setTheme } = useTheme();
 
-    // 	const [presence, setPresence] = useState(null);
+    const [presence, setPresence] = useState(null);
     // 	const [isLoadingPresence, setIsLoadingPresence] = useState(false);
 
     const isAuthenticated = user !== null;
@@ -60,57 +60,57 @@ export function IdentityProvider({ children }) {
     // 		return updatedUser;
     // 	}, []);
 
-    // 	/**
-    // 	 * Synchronizes an account-specific value in both its dedicated
-    // 	 * provider state and the authenticated user object.
-    // 	 *
-    // 	 * @param {"preferences"|"presence"} key
-    // 	 * @param {object} value
-    // 	 */
-    // 	const synchronizeAccountState = useCallback((key, value) => {
-    // 		if (!value || typeof value !== "object" || Array.isArray(value)) {
-    // 			throw new Error(`The server returned invalid ${key} data.`);
-    // 		}
+    /**
+     * Synchronizes an account-specific value in both its dedicated
+     * provider state and the authenticated user object.
+     *
+     * @param {"preferences"|"presence"} key
+     * @param {object} value
+     */
+    const synchronizeAccountState = useCallback((key, value) => {
+        if (!value || typeof value !== "object" || Array.isArray(value)) {
+            throw new Error(`The server returned invalid ${key} data.`);
+        }
 
-    // 		if (key === "preferences") {
-    // 			setPreferences(value);
-    // 		}
+        if (key === "preferences") {
+            setPreferences(value);
+        }
 
-    // 		if (key === "presence") {
-    // 			setPresence(value);
-    // 		}
+        if (key === "presence") {
+            setPresence(value);
+        }
 
-    // 		setUser((currentUser) =>
-    // 			currentUser ? { ...currentUser, [key]: value } : currentUser,
-    // 		);
+        setUser((currentUser) =>
+            currentUser ? { ...currentUser, [key]: value } : currentUser,
+        );
 
-    // 		return value;
-    // 	}, []);
+        return value;
+    }, []);
 
-    // 	/**
-    // 	 * Retrieves the authenticated user's preferences.
-    // 	 *
-    // 	 * @returns {Promise<object>}
-    // 	 */
-    // 	const loadPreferences = useCallback(async () => {
-    // 		setIsLoadingPreferences(true);
+    /**
+     * Retrieves the authenticated user's preferences.
+     *
+     * @returns {Promise<object>}
+     */
+    const loadPreferences = useCallback(async () => {
+        setIsLoadingPreferences(true);
 
-    // 		try {
-    // 			const result = await identityService.getPreferences();
+        try {
+            const result = await identityService.getPreferences();
 
-    // 			synchronizeAccountState("preferences", result);
+            synchronizeAccountState("preferences", result);
 
-    // 			const savedTheme = result?.appearance?.theme;
+            const savedTheme = result?.appearance?.theme;
 
-    // 			if (isValidTheme(savedTheme)) {
-    // 				setTheme(savedTheme);
-    // 			}
+            if (isValidTheme(savedTheme)) {
+                setTheme(savedTheme);
+            }
 
-    // 			return result;
-    // 		} finally {
-    // 			setIsLoadingPreferences(false);
-    // 		}
-    // 	}, [setTheme, synchronizeAccountState]);
+            return result;
+        } finally {
+            setIsLoadingPreferences(false);
+        }
+    }, [setTheme, synchronizeAccountState]);
 
     // 	/**
     // 	 * Retrieves the authenticated user's presence information.
@@ -138,7 +138,7 @@ export function IdentityProvider({ children }) {
                     if (!sessionManager.hasRefreshToken()) {
                         setUser(null);
 
-                        // setPreferences(null);
+                        setPreferences(null);
                         // setPresence(null);
 
                         return;
@@ -154,14 +154,14 @@ export function IdentityProvider({ children }) {
 
                 setUser(currentUser);
 
-                // /**
-                //  * Preference loading must not invalidate an otherwise valid
-                //  * authenticated session if the preferences request fails.
-                //  */
-                // await Promise.all([
-                //     loadPreferences().catch(() => null),
-                //     loadPresence().catch(() => null),
-                // ]);
+                /**
+                 * Preference loading must not invalidate an otherwise valid
+                 * authenticated session if the preferences request fails.
+                 */
+                await Promise.all([
+                    loadPreferences().catch(() => null),
+                    // loadPresence().catch(() => null),
+                ]);
             } catch (error) {
                 const status = error?.status ?? error?.response?.status;
 
@@ -175,14 +175,14 @@ export function IdentityProvider({ children }) {
 
                 setUser(null);
 
-                // setPreferences(null);
+                setPreferences(null);
                 // setPresence(null);
             } finally {
                 setIsLoading(false);
             }
         },
         // [loadPreferences, loadPresence]
-        [],
+        [loadPreferences],
     );
 
     useEffect(() => {
@@ -196,7 +196,7 @@ export function IdentityProvider({ children }) {
                 // setSessions([]);
                 // setSessionsError(null);
 
-                // setPreferences(null);
+                setPreferences(null);
                 // setPresence(null);
             }
         });
@@ -222,7 +222,7 @@ export function IdentityProvider({ children }) {
             try {
                 setUser(null);
 
-                // setPreferences(null);
+                setPreferences(null);
                 // setPresence(null);
 
                 sessionManager.saveSession({
@@ -234,14 +234,14 @@ export function IdentityProvider({ children }) {
 
                 setUser(authenticatedUser);
 
-                // /**
-                //  * Load persisted preferences after authentication.
-                //  * A preference-loading failure should not invalidate login.
-                //  */
-                // await Promise.all([
-                // 	loadPreferences().catch(() => null),
-                // 	loadPresence().catch(() => null),
-                // ]);
+                /**
+                 * Load persisted preferences after authentication.
+                 * A preference-loading failure should not invalidate login.
+                 */
+                await Promise.all([
+                    loadPreferences().catch(() => null),
+                    // loadPresence().catch(() => null),
+                ]);
 
                 return authenticatedUser;
             } catch (error) {
@@ -249,7 +249,7 @@ export function IdentityProvider({ children }) {
 
                 setUser(null);
 
-                // setPreferences(null);
+                setPreferences(null);
                 // setPresence(null);
 
                 throw error;
@@ -258,7 +258,7 @@ export function IdentityProvider({ children }) {
             }
         },
         // [loadPreferences, loadPresence],
-        [],
+        [loadPreferences],
     );
 
     /**
@@ -299,11 +299,11 @@ export function IdentityProvider({ children }) {
         } finally {
             sessionManager.clearSession();
             setUser(null);
-            setSessions([]);
-            setSessionsError(null);
+            // setSessions([]);
+            // setSessionsError(null);
 
             setPreferences(null);
-            setPresence(null);
+            // setPresence(null);
         }
     }, []);
 
@@ -375,34 +375,34 @@ export function IdentityProvider({ children }) {
     // 		return synchronizeUser(updatedUser);
     // 	}, [synchronizeUser]);
 
-    // 	/**
-    // 	|--------------------------------------------------
-    // 	| Preferences management
-    // 	|--------------------------------------------------
-    // 	*/
+    /**
+    |--------------------------------------------------
+    | Preferences management
+    |--------------------------------------------------
+    */
 
-    // 	/**
-    // 	 * Updates the authenticated user's preferences.
-    // 	 *
-    // 	 * @param {object} command
-    // 	 * @returns {Promise<object>}
-    // 	 */
-    // 	const updatePreferences = useCallback(
-    // 		async (command) => {
-    // 			const result = await identityService.updatePreferences(command);
+    /**
+     * Updates the authenticated user's preferences.
+     *
+     * @param {object} command
+     * @returns {Promise<object>}
+     */
+    const updatePreferences = useCallback(
+        async (command) => {
+            const result = await identityService.updatePreferences(command);
 
-    // 			synchronizeAccountState("preferences", result);
+            synchronizeAccountState("preferences", result);
 
-    // 			const savedTheme = result?.appearance?.theme;
+            const savedTheme = result?.appearance?.theme;
 
-    // 			if (isValidTheme(savedTheme)) {
-    // 				setTheme(savedTheme);
-    // 			}
+            if (isValidTheme(savedTheme)) {
+                setTheme(savedTheme);
+            }
 
-    // 			return result;
-    // 		},
-    // 		[setTheme, synchronizeAccountState],
-    // 	);
+            return result;
+        },
+        [setTheme, synchronizeAccountState],
+    );
 
     // 	/**
     // 	|--------------------------------------------------
@@ -507,10 +507,10 @@ export function IdentityProvider({ children }) {
             // isLoadingSessions,
             // sessionsError,
 
-            // preferences,
-            // isLoadingPreferences,
+            preferences,
+            isLoadingPreferences,
 
-            // presence,
+            presence,
             // isLoadingPresence,
 
             login,
@@ -524,8 +524,8 @@ export function IdentityProvider({ children }) {
             // updateAvatarUrl,
             // removeAvatar,
 
-            // loadPreferences,
-            // updatePreferences,
+            loadPreferences,
+            updatePreferences,
 
             // loadPresence,
             // updatePresence,
@@ -541,9 +541,9 @@ export function IdentityProvider({ children }) {
             // sessions,
             // isLoadingSessions,
             // sessionsError,
-            // preferences,
-            // isLoadingPreferences,
-            // presence,
+            preferences,
+            isLoadingPreferences,
+            presence,
             // isLoadingPresence,
             login,
             register,
@@ -553,8 +553,8 @@ export function IdentityProvider({ children }) {
             // uploadAvatar,
             // updateAvatarUrl,
             // removeAvatar,
-            // loadPreferences,
-            // updatePreferences,
+            loadPreferences,
+            updatePreferences,
             // loadPresence,
             // updatePresence,
             // loadSessions,

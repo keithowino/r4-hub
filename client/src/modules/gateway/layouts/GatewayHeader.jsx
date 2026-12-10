@@ -1,50 +1,19 @@
 import { Link } from "react-router-dom";
 import { useEffect, useState } from "react";
-import { Menu, X, Moon, Sun, Monitor } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import Logo from "@/components/custom/Logo.jsx";
-import { platformData, useIdentity, useTheme } from "@/platform/index.js";
+import { platformData, useIdentity } from "@/platform/index.js";
 import { DashboardRedirect } from "@/components/ui/custom/DashboardRedirect";
 import { useSignOut } from "@/hooks/useSignOut";
 import ProfileDropdown from "@/components/custom/identity/ProfileDropdown";
 import { Button } from "@/components/ui/button";
-
-const THEME_CYCLE = ["light", "dark", "system"];
-const ICONS = { light: Sun, dark: Moon, system: Monitor };
-const NEXT_LABEL = {
-    light: "Switch to dark theme",
-    dark: "Switch to system theme",
-    system: "Switch to light theme",
-};
+import ThemeToggler from "@/components/custom/ThemeToggler";
 
 // Shared link styles (replace styles.btnGhost / styles.btnPrimary)
 const ghostLink =
     "rounded-lg border border-border px-4 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-accent hover:text-accent-foreground";
 const primaryLink =
     "rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90";
-
-const ThemeToggle = ({ className = "" }) => {
-    const { theme, setTheme } = useTheme();
-    const Icon = ICONS[theme] ?? Monitor;
-
-    const cycleTheme = () => {
-        const next =
-            THEME_CYCLE[(THEME_CYCLE.indexOf(theme) + 1) % THEME_CYCLE.length];
-        setTheme(next);
-    };
-
-    return (
-        <Button
-            variant="ghost"
-            size="icon"
-            className="rounded-full size-8 shrink-0 border border-border bg-muted/60"
-            onClick={cycleTheme}
-            aria-label={NEXT_LABEL[theme]}
-            title={NEXT_LABEL[theme]}
-        >
-            <Icon />
-        </Button>
-    );
-};
 
 const GatewayHeader = () => {
     const { isAuthenticated } = useIdentity();
@@ -77,12 +46,12 @@ const GatewayHeader = () => {
                     {isAuthenticated ? (
                         <div className="flex gap-4 items-center justify-center">
                             <DashboardRedirect />
-                            <ThemeToggle />
+                            <ThemeToggler />
                             <ProfileDropdown />
                         </div>
                     ) : (
                         <>
-                            <ThemeToggle />
+                            <ThemeToggler />
                             <Link to="/login" className={ghostLink}>
                                 Sign in
                             </Link>
@@ -95,7 +64,7 @@ const GatewayHeader = () => {
 
                 {/* Mobile: theme toggle + hamburger (toggle was unreachable on mobile before) */}
                 <div className="flex items-center gap-2 md:hidden">
-                    <ThemeToggle />
+                    <ThemeToggler />
                     <Button
                         size="icon"
                         onClick={() => setIsMobileMenuOpen((o) => !o)}

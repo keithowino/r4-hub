@@ -218,28 +218,28 @@ export async function me() {
 // 	return getResponseData(response, "avatar removal");
 // }
 
-// /**
-//  * Retrieves the authenticated user's preferences.
-//  *
-//  * @returns {Promise<object>} Account preferences.
-//  */
-// export async function getPreferences() {
-// 	const response = await request.get("/auth/preferences");
+/**
+ * Retrieves the authenticated user's preferences.
+ *
+ * @returns {Promise<object>} Account preferences.
+ */
+export async function getPreferences() {
+	const response = await request.get("/auth/preferences");
 
-// 	return getResponseData(response, "preferences retrieval");
-// }
+	return getResponseData(response, "preferences retrieval");
+}
 
-// /**
-//  * Updates the authenticated user's preferences.
-//  *
-//  * @param {object} payload - Preference fields to update.
-//  * @returns {Promise<object>} Updated account preferences.
-//  */
-// export async function updatePreferences(payload) {
-// 	const response = await request.patch("/auth/preferences", payload);
+/**
+ * Updates the authenticated user's preferences.
+ *
+ * @param {object} payload - Preference fields to update.
+ * @returns {Promise<object>} Updated account preferences.
+ */
+export async function updatePreferences(payload) {
+	const response = await request.patch("/auth/preferences", payload);
 
-// 	return getResponseData(response, "preferences update");
-// }
+	return getResponseData(response, "preferences update");
+}
 
 // /**
 //  * Retrieves the authenticated user's presence.
@@ -345,9 +345,9 @@ const identityService = {
 	// updateAvatarUrl,
 	// removeAvatar,
 
-	// /** Preferences */
-	// getPreferences,
-	// updatePreferences,
+	/** Preferences */
+	getPreferences,
+	updatePreferences,
 
 	// /** Presence */
 	// getPresence,

@@ -12,6 +12,12 @@ import { Separator } from "@/components/ui/separator";
 import { SidebarTrigger } from "@/components/ui/sidebar";
 import { useCommon } from "@/platform/index.js";
 import { getPageTitle } from "./navigation.js";
+import ThemeToggler from "@/components/custom/ThemeToggler.jsx";
+import {
+    Tooltip,
+    TooltipContent,
+    TooltipTrigger,
+} from "@/components/ui/tooltip.jsx";
 
 const Navbar = ({ setIsSearchOpen, onOpenRightPanel }) => {
     const { setIsAddResModalOpen } = useCommon();
@@ -37,32 +43,70 @@ const Navbar = ({ setIsSearchOpen, onOpenRightPanel }) => {
             </div>
 
             <div className="flex items-center gap-2 px-3">
-                <Button
-                    variant="outline"
-                    size="sm"
-                    onClick={() => setIsSearchOpen((prev) => !prev)}
-                >
-                    <SearchIcon />
-                    <span className="hidden sm:inline">Search</span>
-                </Button>
+                <Tooltip>
+                    <TooltipTrigger
+                        render={
+                            <span>
+                                <Button
+                                    variant="outline"
+                                    size="sm"
+                                    onClick={() =>
+                                        setIsSearchOpen((prev) => !prev)
+                                    }
+                                >
+                                    <SearchIcon />
+                                    <span className="hidden sm:inline">
+                                        Search
+                                    </span>
+                                </Button>
+                            </span>
+                        }
+                    />
+                    <TooltipContent>
+                        <p>This feature is currently unavailable</p>
+                    </TooltipContent>
+                </Tooltip>
 
-                <Button
-                    variant="ghost"
-                    size="icon"
-                    className="relative size-8"
-                    aria-label="Notifications"
-                >
-                    <BellIcon />
-                    <span className="absolute right-1.5 top-1.5 size-1.5 rounded-full bg-red-500" />
-                </Button>
+                <Tooltip>
+                    <TooltipTrigger
+                        render={
+                            <span>
+                                <Button
+                                    variant="ghost"
+                                    size="icon"
+                                    className="relative size-8"
+                                    aria-label="Notifications"
+                                >
+                                    <BellIcon />
+                                    <span className="absolute right-1.5 top-1.5 size-1.5 rounded-full bg-red-500" />
+                                </Button>
+                            </span>
+                        }
+                    />
+                    <TooltipContent>
+                        <p>This feature is currently unavailable</p>
+                    </TooltipContent>
+                </Tooltip>
 
-                <Button
-                    size="sm"
-                    className="hidden md:inline-flex"
-                    onClick={() => setIsAddResModalOpen(true)}
-                >
-                    + Add
-                </Button>
+                <Tooltip>
+                    <TooltipTrigger
+                        render={
+                            <span>
+                                <Button
+                                    size="sm"
+                                    className="hidden md:inline-flex"
+                                    onClick={() => setIsAddResModalOpen(true)}
+                                    disabled
+                                >
+                                    + Add
+                                </Button>
+                            </span>
+                        }
+                    />
+                    <TooltipContent>
+                        <p>This feature is currently unavailable</p>
+                    </TooltipContent>
+                </Tooltip>
 
                 {/* Right panel is a sticky sidebar on lg+, a sheet below that */}
                 <Button
@@ -74,6 +118,8 @@ const Navbar = ({ setIsSearchOpen, onOpenRightPanel }) => {
                 >
                     <PanelRight />
                 </Button>
+
+                <ThemeToggler />
 
                 <ProfileDropdown />
             </div>

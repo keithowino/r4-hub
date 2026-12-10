@@ -1,0 +1,103 @@
+@baseUrl = http://localhost:5000/api/v1
+
+@accessTokenA = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2YjE1ZmVlY2RiZjhmMjNkZjM1NmExYTciLCJlbWFpbCI6ImRlc2lnbnNvbHV0aW9uczE2MjlAZ21haWwuY29tIiwic2lkIjoiNmIxOWU2MDMzYTQ5M2MyNjkyODdiZDRlIiwiaWF0IjoxNzk2ODU5Mzk1LCJleHAiOjE3OTY5NDU3OTUsImF1ZCI6InI0X2h1Yl9jbGllbnQiLCJpc3MiOiJyNF9odWIifQ.iYT1oUVYAZhHEz34atLhyMlO-koBkSZh5efwUvn4hoo
+
+### Upload an avatar
+
+PUT {{baseUrl}}/auth/me/avatar
+Authorization: Bearer {{accessTokenA}}
+Content-Type: multipart/form-data; boundary=----R4HubAvatarBoundary
+
+------R4HubAvatarBoundary
+Content-Disposition: form-data; name="avatar"; filename="avatar.png"
+Content-Type: image/png
+
+< ../test-assets/png-1mb.png
+------R4HubAvatarBoundary--
+
+### Set an external avatar URL
+
+PATCH {{baseUrl}}/auth/me/avatar
+Authorization: Bearer {{accessTokenA}}
+Content-Type: application/json
+
+{
+    "url": "https://img.freepik.com/premium-photo/male-female-profile-avatar-user-avatars-gender-icons_1020867-75532.jpg"
+}
+
+### Reject an HTTP avatar URL
+
+PATCH {{baseUrl}}/auth/me/avatar
+Authorization: Bearer {{accessTokenA}}
+Content-Type: application/json
+
+{
+    "url": "http://example.com/images/avatar.jpg"
+}
+
+### Reject an invalid avatar URL
+
+PATCH {{baseUrl}}/auth/me/avatar
+Authorization: Bearer {{accessTokenA}}
+Content-Type: application/json
+
+{
+    "url": "not-a-valid-url"
+}
+
+### Reject unexpected properties
+
+PATCH {{baseUrl}}/auth/me/avatar
+Authorization: Bearer {{accessTokenA}}
+Content-Type: application/json
+
+{
+    "url": "https://example.com/images/avatar.jpg",
+    "userId": "some-other-user-id"
+}
+
+### Remove the current avatar
+
+DELETE {{baseUrl}}/auth/me/avatar
+Authorization: Bearer {{accessTokenA}}
+
+### Reject an avatar upload without a file
+
+PUT {{baseUrl}}/auth/me/avatar
+Authorization: Bearer {{accessTokenA}}
+Content-Type: multipart/form-data; boundary=----R4HubAvatarBoundary
+
+------R4HubAvatarBoundary--
+
+### Reject an unsupported file type
+
+PUT {{baseUrl}}/auth/me/avatar
+Authorization: Bearer {{accessTokenA}}
+Content-Type: multipart/form-data; boundary=----R4HubAvatarBoundary
+
+------R4HubAvatarBoundary
+Content-Disposition: form-data; name="avatar"; filename="document.txt"
+Content-Type: text/plain
+
+< ./test-assets/document.txt
+------R4HubAvatarBoundary--
+
+### Reject a file whose contents are not an image
+
+PUT {{baseUrl}}/auth/me/avatar
+Authorization: Bearer {{accessTokenA}}
+Content-Type: multipart/form-data; boundary=----R4HubAvatarBoundary
+
+------R4HubAvatarBoundary
+Content-Disposition: form-data; name="avatar"; filename="fake-image.jpg"
+Content-Type: image/jpeg
+
+This is not an actual JPEG image.
+------R4HubAvatarBoundary--
+
+### Reject an unauthenticated avatar upload
+
+PUT {{baseUrl}}/auth/me/avatar
+Content-Type: multipart/form-data; boundary=----R4HubAvatarBoundary
+
+------R4HubAvatarBoundary--

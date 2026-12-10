@@ -15,11 +15,11 @@ const envSchema = z.object({
 	 */
 	PORT: z.coerce.number().int().positive().default(5000),
 
-	// REQUEST_BODY_LIMIT: z
-	// 	.string()
-	// 	.trim()
-	// 	.min(1, "REQUEST_BODY_LIMIT cannot be empty.")
-	// 	.default("64kb"),
+	REQUEST_BODY_LIMIT: z
+		.string()
+		.trim()
+		.min(1, "REQUEST_BODY_LIMIT cannot be empty.")
+		.default("64kb"),
 
 	MONGODB_URI: z.string().min(1, "MONGODB_URI is required."),
 

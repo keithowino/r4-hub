@@ -1,16 +1,16 @@
 import mongoose from "mongoose";
 import {
+    IMAGE_SOURCE,
+    IMAGE_SOURCE_VALUES,
     ROLE_STATUS,
     ROLE_STATUS_VALUES,
+    STORAGE_PROVIDER_VALUES,
     THEME_STATUS,
     THEME_STATUS_VALUES,
 } from "../../../app/index.js";
 // import {
-// 	IMAGE_SOURCE,
-// 	IMAGE_SOURCE_VALUES,
 // 	PRESENCE_STATUS,
 // 	PRESENCE_STATUS_VALUES,
-// 	STORAGE_PROVIDER_VALUES,
 // } from "../../../app/index.js";
 
 /**
@@ -82,123 +82,123 @@ const preferencesSchema = new Schema(
 // 	},
 // );
 
-// /**
-//  * --------------------------------------------------
-//  * Avatar Storage
-//  * --------------------------------------------------
-//  *
-//  * Provider-independent storage reference.
-//  *
-//  * Example:
-//  * {
-//  *     provider: "CLOUDINARY",
-//  *     key: "preemie/uploads/users/profile/avatar/..."
-//  * }
-//  *
-//  */
+/**
+ * --------------------------------------------------
+ * Avatar Storage
+ * --------------------------------------------------
+ *
+ * Provider-independent storage reference.
+ *
+ * Example:
+ * {
+ *     provider: "CLOUDINARY",
+ *     key: "r4-hub/uploads/users/profile/avatar/..."
+ * }
+ *
+ */
 
-// const avatarStorageSchema = new Schema(
-// 	{
-// 		provider: {
-// 			type: String,
-// 			enum: STORAGE_PROVIDER_VALUES,
-// 			required: true,
-// 			trim: true,
-// 			uppercase: true,
-// 		},
+const avatarStorageSchema = new Schema(
+	{
+		provider: {
+			type: String,
+			enum: STORAGE_PROVIDER_VALUES,
+			required: true,
+			trim: true,
+			uppercase: true,
+		},
 
-// 		key: {
-// 			type: String,
-// 			required: true,
-// 			trim: true,
-// 		},
-// 	},
-// 	{
-// 		_id: false,
-// 		strict: true,
-// 	},
-// );
+		key: {
+			type: String,
+			required: true,
+			trim: true,
+		},
+	},
+	{
+		_id: false,
+		strict: true,
+	},
+);
 
-// /**
-// |--------------------------------------------------
-// | Avatar Metadata
-// |--------------------------------------------------
-// */
+/**
+|--------------------------------------------------
+| Avatar Metadata
+|--------------------------------------------------
+*/
 
-// const avatarMetadataSchema = new Schema(
-// 	{
-// 		width: {
-// 			type: Number,
-// 			min: 1,
-// 		},
+const avatarMetadataSchema = new Schema(
+	{
+		width: {
+			type: Number,
+			min: 1,
+		},
 
-// 		height: {
-// 			type: Number,
-// 			min: 1,
-// 		},
+		height: {
+			type: Number,
+			min: 1,
+		},
 
-// 		format: {
-// 			type: String,
-// 			trim: true,
-// 			lowercase: true,
-// 		},
+		format: {
+			type: String,
+			trim: true,
+			lowercase: true,
+		},
 
-// 		bytes: {
-// 			type: Number,
-// 			min: 1,
-// 		},
-// 	},
-// 	{
-// 		_id: false,
-// 		strict: true,
-// 	},
-// );
+		bytes: {
+			type: Number,
+			min: 1,
+		},
+	},
+	{
+		_id: false,
+		strict: true,
+	},
+);
 
-// /**
-//  * --------------------------------------------------
-//  * User Avatar
-//  * --------------------------------------------------
-//  *
-//  * source:
-//  * - UPLOAD: image uploaded through Preemie.
-//  * - EXTERNAL: image hosted externally.
-//  *
-//  * storage and metadata are required for UPLOAD.
-//  * They are not required for EXTERNAL.
-//  *
-//  */
+/**
+ * --------------------------------------------------
+ * User Avatar
+ * --------------------------------------------------
+ *
+ * source:
+ * - UPLOAD: image uploaded through R4 Hub.
+ * - EXTERNAL: image hosted externally.
+ *
+ * storage and metadata are required for UPLOAD.
+ * They are not required for EXTERNAL.
+ *
+ */
 
-// const avatarSchema = new Schema(
-// 	{
-// 		url: {
-// 			type: String,
-// 			required: true,
-// 			trim: true,
-// 		},
+const avatarSchema = new Schema(
+	{
+		url: {
+			type: String,
+			required: true,
+			trim: true,
+		},
 
-// 		source: {
-// 			type: String,
-// 			required: true,
-// 			enum: IMAGE_SOURCE_VALUES,
-// 		},
+		source: {
+			type: String,
+			required: true,
+			enum: IMAGE_SOURCE_VALUES,
+		},
 
-// 		storage: {
-// 			type: avatarStorageSchema,
+		storage: {
+			type: avatarStorageSchema,
 
-// 			required: function () {
-// 				return this.source === IMAGE_SOURCE.UPLOAD;
-// 			},
-// 		},
+			required: function () {
+				return this.source === IMAGE_SOURCE.UPLOAD;
+			},
+		},
 
-// 		metadata: {
-// 			type: avatarMetadataSchema,
-// 		},
-// 	},
-// 	{
-// 		_id: false,
-// 		strict: true,
-// 	},
-// );
+		metadata: {
+			type: avatarMetadataSchema,
+		},
+	},
+	{
+		_id: false,
+		strict: true,
+	},
+);
 
 /**
 |--------------------------------------------------
@@ -237,10 +237,10 @@ const userSchema = new Schema(
             minlength: 8,
         },
 
-        // avatar: {
-        // 	type: avatarSchema,
-        // 	default: undefined,
-        // },
+        avatar: {
+        	type: avatarSchema,
+        	default: undefined,
+        },
 
         preferences: {
             type: preferencesSchema,

@@ -1,10 +1,10 @@
 import { Router } from "express";
 import { accountController, authController } from "../controllers/index.js";
 import authenticate from "../middleware/authenticate.js";
-// import {
-// 	validateImageContent,
-// 	uploadAvatar as parseAvatarUpload,
-// } from "../../../app/index.js";
+import {
+	validateImageContent,
+	uploadAvatar as parseAvatarUpload,
+} from "../../../app/index.js";
 
 const router = Router();
 
@@ -24,15 +24,15 @@ router.get("/me", authController.me);
 // New account endpoints
 router.patch("/me", accountController.updateProfile);
 
-// /** Account avatar */
-// router.put(
-// 	"/me/avatar",
-// 	parseAvatarUpload,
-// 	validateImageContent,
-// 	accountController.uploadAvatar,
-// );
-// router.patch("/me/avatar", accountController.updateAvatarUrl);
-// router.delete("/me/avatar", accountController.removeAvatar);
+/** Account avatar */
+router.put(
+	"/me/avatar",
+	parseAvatarUpload,
+	validateImageContent,
+	accountController.uploadAvatar,
+);
+router.patch("/me/avatar", accountController.updateAvatarUrl);
+router.delete("/me/avatar", accountController.removeAvatar);
 
 // /** Account preferences */
 router.get("/preferences", accountController.getPreferences);

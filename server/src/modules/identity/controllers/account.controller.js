@@ -8,13 +8,14 @@ import {
 } from "../../../app/index.js";
 
 import {
+    updateAvatarUrlRequestSchema,
     updatePreferencesRequestSchema,
     updateProfileRequestSchema,
     // updatePresenceRequestSchema,
     // updateAvatarUrlRequestSchema,
 } from "../validators/index.js";
 
-import { accountService } from "../services/index.js"; // avatarService
+import { accountService, avatarService } from "../services/index.js";
 
 class AccountController {
     updateProfile = asyncHandler(async (req, res) => {
@@ -74,41 +75,42 @@ class AccountController {
     //     return success(res, presence, "Presence updated successfully.");
     // });
 
-    // uploadAvatar = asyncHandler(async (req, res) => {
-    //     if (!req.file) {
-    //         throw new AppError(
-    //             "An avatar image must be provided.",
-    //             HTTP_STATUS.BAD_REQUEST,
-    //             ErrorCodes.BAD_REQUEST,
-    //         );
-    //     }
+    uploadAvatar = asyncHandler(async (req, res) => {
 
-    //     const user = await avatarService.uploadAvatar(req.user._id, req.file);
+        if (!req.file) {
+            throw new AppError(
+                "An avatar image must be provided.",
+                HTTP_STATUS.BAD_REQUEST,
+                ErrorCodes.BAD_REQUEST,
+            );
+        }
 
-    //     return success(res, user, "Avatar uploaded successfully.");
-    // });
+        const user = await avatarService.uploadAvatar(req.user._id, req.file);
 
-    // updateAvatarUrl = asyncHandler(async (req, res) => {
-    //     const { body } = validateRequest(
-    //         {
-    //             body: updateAvatarUrlRequestSchema,
-    //         },
-    //         req,
-    //     );
+        return success(res, user, "Avatar uploaded successfully.");
+    });
 
-    //     const user = await avatarService.setExternalAvatar(
-    //         req.user._id,
-    //         body.url,
-    //     );
+    updateAvatarUrl = asyncHandler(async (req, res) => {
+        const { body } = validateRequest(
+            {
+                body: updateAvatarUrlRequestSchema,
+            },
+            req,
+        );
 
-    //     return success(res, user, "Avatar updated successfully.");
-    // });
+        const user = await avatarService.setExternalAvatar(
+            req.user._id,
+            body.url,
+        );
 
-    // removeAvatar = asyncHandler(async (req, res) => {
-    //     const user = await avatarService.removeAvatar(req.user._id);
+        return success(res, user, "Avatar updated successfully.");
+    });
 
-    //     return success(res, user, "Avatar removed successfully.");
-    // });
+    removeAvatar = asyncHandler(async (req, res) => {
+        const user = await avatarService.removeAvatar(req.user._id);
+
+        return success(res, user, "Avatar removed successfully.");
+    });
 }
 
 export default new AccountController();

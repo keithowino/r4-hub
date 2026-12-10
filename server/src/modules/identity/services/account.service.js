@@ -1,29 +1,16 @@
-import { AppError, ErrorCodes, HTTP_STATUS } from "../../../app/index.js";
+import {
+    AppError,
+    ErrorCodes,
+    findAccount,
+    HTTP_STATUS,
+} from "../../../app/index.js";
 
 import { userRepository } from "../repositories/index.js";
 import { userPresenter } from "../presenters/index.js";
 
 class AccountService {
-    /**
-     * Retrieves an account and translates a missing account
-     * into the platform's standard not-found error.
-     */
-    async findAccount(userId) {
-        const user = await userRepository.findById(userId);
-
-        if (!user) {
-            throw new AppError(
-                "Account not found.",
-                HTTP_STATUS.NOT_FOUND,
-                ErrorCodes.NOT_FOUND,
-            );
-        }
-
-        return user;
-    }
-
     // async getProfile(userId) {
-    //     const user = await this.findAccount(userId);
+    //     const user = await findAccount(userId);
 
     //     return userPresenter.present(user);
     // }
@@ -52,7 +39,7 @@ class AccountService {
     }
 
     async getPreferences(userId) {
-        const user = await this.findAccount(userId);
+        const user = await findAccount(userId);
 
         return userPresenter.present(user).preferences;
     }
@@ -75,7 +62,7 @@ class AccountService {
     }
 
     // async getPresence(userId) {
-    //     const user = await this.findAccount(userId);
+    //     const user = await findAccount(userId);
 
     //     return userPresenter.present(user).presence;
     // }

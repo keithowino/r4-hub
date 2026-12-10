@@ -1,34 +1,33 @@
-// import { PRESENCE_STATUS, THEME_STATUS } from "../../../app/index.js";
-import { getId } from "../../../app/index.js";
+import { getId, THEME_STATUS } from "../../../app/index.js"; // PRESENCE_STATUS
 
 class UserPresenter {
-    // presentAvatar(avatar) {
-    // 	if (!avatar || !avatar.url) {
-    // 		return null;
-    // 	}
+    presentAvatar(avatar) {
+    	if (!avatar || !avatar.url) {
+    		return null;
+    	}
 
-    // 	return {
-    // 		url: avatar.url,
+    	return {
+    		url: avatar.url,
 
-    // 		source: avatar.source,
+    		source: avatar.source,
 
-    // 		storage: avatar.storage
-    // 			? {
-    // 					provider: avatar.storage.provider,
-    // 					key: avatar.storage.key,
-    // 				}
-    // 			: null,
+    		storage: avatar.storage
+    			? {
+    					provider: avatar.storage.provider,
+    					key: avatar.storage.key,
+    				}
+    			: null,
 
-    // 		metadata: avatar.metadata
-    // 			? {
-    // 					width: avatar.metadata.width,
-    // 					height: avatar.metadata.height,
-    // 					format: avatar.metadata.format,
-    // 					bytes: avatar.metadata.bytes,
-    // 				}
-    // 			: null,
-    // 	};
-    // }
+    		metadata: avatar.metadata
+    			? {
+    					width: avatar.metadata.width,
+    					height: avatar.metadata.height,
+    					format: avatar.metadata.format,
+    					bytes: avatar.metadata.bytes,
+    				}
+    			: null,
+    	};
+    }
 
     present(user) {
         if (!user) {
@@ -43,7 +42,7 @@ class UserPresenter {
 
             role: user.role,
 
-            // avatar: this.presentAvatar(user.avatar),
+            avatar: this.presentAvatar(user.avatar),
 
             preferences: {
                 appearance: {

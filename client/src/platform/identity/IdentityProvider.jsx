@@ -23,9 +23,9 @@ export function IdentityProvider({ children }) {
     const [user, setUser] = useState(null);
     const [isLoading, setIsLoading] = useState(true);
 
-    // 	const [sessions, setSessions] = useState([]);
-    // 	const [isLoadingSessions, setIsLoadingSessions] = useState(false);
-    // 	const [sessionsError, setSessionsError] = useState(null);
+    const [sessions, setSessions] = useState([]);
+    const [isLoadingSessions, setIsLoadingSessions] = useState(false);
+    const [sessionsError, setSessionsError] = useState(null);
 
     const [preferences, setPreferences] = useState(null);
     const [isLoadingPreferences, setIsLoadingPreferences] = useState(false);
@@ -37,28 +37,28 @@ export function IdentityProvider({ children }) {
 
     const isAuthenticated = user !== null;
 
-    // 	/**
-    // 	 * Synchronizes the authenticated user with an updated user object
-    // 	 * returned by the backend.
-    // 	 *
-    // 	 * @param {object} updatedUser
-    // 	 * @returns {object} Updated user.
-    // 	 */
-    // 	const synchronizeUser = useCallback((updatedUser) => {
-    // 		if (
-    // 			!updatedUser ||
-    // 			typeof updatedUser !== "object" ||
-    // 			Array.isArray(updatedUser)
-    // 		) {
-    // 			throw new Error("The server returned an invalid user object.");
-    // 		}
+    /**
+     * Synchronizes the authenticated user with an updated user object
+     * returned by the backend.
+     *
+     * @param {object} updatedUser
+     * @returns {object} Updated user.
+     */
+    const synchronizeUser = useCallback((updatedUser) => {
+        if (
+            !updatedUser ||
+            typeof updatedUser !== "object" ||
+            Array.isArray(updatedUser)
+        ) {
+            throw new Error("The server returned an invalid user object.");
+        }
 
-    // 		setUser((currentUser) =>
-    // 			currentUser ? { ...currentUser, ...updatedUser } : updatedUser,
-    // 		);
+        setUser((currentUser) =>
+            currentUser ? { ...currentUser, ...updatedUser } : updatedUser,
+        );
 
-    // 		return updatedUser;
-    // 	}, []);
+        return updatedUser;
+    }, []);
 
     /**
      * Synchronizes an account-specific value in both its dedicated
@@ -193,8 +193,8 @@ export function IdentityProvider({ children }) {
         return sessionManager.subscribe((event) => {
             if (event.type === "session:cleared") {
                 setUser(null);
-                // setSessions([]);
-                // setSessionsError(null);
+                setSessions([]);
+                setSessionsError(null);
 
                 setPreferences(null);
                 // setPresence(null);
@@ -299,81 +299,81 @@ export function IdentityProvider({ children }) {
         } finally {
             sessionManager.clearSession();
             setUser(null);
-            // setSessions([]);
-            // setSessionsError(null);
+            setSessions([]);
+            setSessionsError(null);
 
             setPreferences(null);
             // setPresence(null);
         }
     }, []);
 
-    // 	/**
-    // 	|--------------------------------------------------
-    // 	| Profile management
-    // 	|--------------------------------------------------
-    // 	*/
+    /**
+    |--------------------------------------------------
+    | Profile management
+    |--------------------------------------------------
+    */
 
-    // 	/**
-    // 	 * Updates the authenticated user's profile.
-    // 	 *
-    // 	 * @param {object} command
-    // 	 * @returns {Promise<object>}
-    // 	 */
-    // 	const updateProfile = useCallback(
-    // 		async (command) => {
-    // 			const updatedUser = await identityService.updateProfile(command);
+    /**
+     * Updates the authenticated user's profile.
+     *
+     * @param {object} command
+     * @returns {Promise<object>}
+     */
+    const updateProfile = useCallback(
+        async (command) => {
+            const updatedUser = await identityService.updateProfile(command);
 
-    // 			return synchronizeUser(updatedUser);
-    // 		},
-    // 		[synchronizeUser],
-    // 	);
+            return synchronizeUser(updatedUser);
+        },
+        [synchronizeUser],
+    );
 
-    // 	/**
-    // 	|--------------------------------------------------
-    // 	| Avatar management
-    // 	|--------------------------------------------------
-    // 	*/
+    /**
+    |--------------------------------------------------
+    | Avatar management
+    |--------------------------------------------------
+    */
 
-    // 	/**
-    // 	 * Uploads a new avatar for the authenticated user.
-    // 	 *
-    // 	 * @param {File} file
-    // 	 * @returns {Promise<object>}
-    // 	 */
-    // 	const uploadAvatar = useCallback(
-    // 		async (file) => {
-    // 			const updatedUser = await identityService.uploadAvatar(file);
+    /**
+     * Uploads a new avatar for the authenticated user.
+     *
+     * @param {File} file
+     * @returns {Promise<object>}
+     */
+    const uploadAvatar = useCallback(
+        async (file) => {
+            const updatedUser = await identityService.uploadAvatar(file);
 
-    // 			return synchronizeUser(updatedUser);
-    // 		},
-    // 		[synchronizeUser],
-    // 	);
+            return synchronizeUser(updatedUser);
+        },
+        [synchronizeUser],
+    );
 
-    // 	/**
-    // 	 * Sets an external avatar URL for the authenticated user.
-    // 	 *
-    // 	 * @param {string} url
-    // 	 * @returns {Promise<object>}
-    // 	 */
-    // 	const updateAvatarUrl = useCallback(
-    // 		async (url) => {
-    // 			const updatedUser = await identityService.updateAvatarUrl(url);
+    /**
+     * Sets an external avatar URL for the authenticated user.
+     *
+     * @param {string} url
+     * @returns {Promise<object>}
+     */
+    const updateAvatarUrl = useCallback(
+        async (url) => {
+            const updatedUser = await identityService.updateAvatarUrl(url);
 
-    // 			return synchronizeUser(updatedUser);
-    // 		},
-    // 		[synchronizeUser],
-    // 	);
+            return synchronizeUser(updatedUser);
+        },
+        [synchronizeUser],
+    );
 
-    // 	/**
-    // 	 * Removes the authenticated user's avatar.
-    // 	 *
-    // 	 * @returns {Promise<object>}
-    // 	 */
-    // 	const removeAvatar = useCallback(async () => {
-    // 		const updatedUser = await identityService.removeAvatar();
+    /**
+     * Removes the authenticated user's avatar.
+     *
+     * @returns {Promise<object>}
+     */
+    const removeAvatar = useCallback(async () => {
+        const updatedUser = await identityService.removeAvatar();
 
-    // 		return synchronizeUser(updatedUser);
-    // 	}, [synchronizeUser]);
+        return synchronizeUser(updatedUser);
+    }, [synchronizeUser]);
 
     /**
     |--------------------------------------------------
@@ -425,77 +425,77 @@ export function IdentityProvider({ children }) {
     // 		[synchronizeAccountState],
     // 	);
 
-    // 	/**
-    // 	|--------------------------------------------------
-    // 	| Session management
-    // 	|--------------------------------------------------
-    // 	*/
+    /**
+    |--------------------------------------------------
+    | Session management
+    |--------------------------------------------------
+    */
 
-    // 	/**
-    // 	 * Retrieves the authenticated user's active sessions.
-    // 	 *
-    // 	 * @returns {Promise<Array<object>|null>}
-    // 	 */
-    // 	const loadSessions = useCallback(async () => {
-    // 		setIsLoadingSessions(true);
-    // 		setSessionsError(null);
+    /**
+     * Retrieves the authenticated user's active sessions.
+     *
+     * @returns {Promise<Array<object>|null>}
+     */
+    const loadSessions = useCallback(async () => {
+        setIsLoadingSessions(true);
+        setSessionsError(null);
 
-    // 		try {
-    // 			const result = await identityService.sessions();
+        try {
+            const result = await identityService.sessions();
 
-    // 			setSessions(result);
+            setSessions(result);
 
-    // 			return result;
-    // 		} catch (error) {
-    // 			setSessionsError(error);
+            return result;
+        } catch (error) {
+            setSessionsError(error);
 
-    // 			return null;
-    // 		} finally {
-    // 			setIsLoadingSessions(false);
-    // 		}
-    // 	}, []);
+            return null;
+        } finally {
+            setIsLoadingSessions(false);
+        }
+    }, []);
 
-    // 	/**
-    // 	 * Revokes a specific session and refreshes the session collection.
-    // 	 *
-    // 	 * @param {string} sessionId
-    // 	 * @returns {Promise<void>}
-    // 	 */
-    // 	const revokeSession = useCallback(
-    // 		async (sessionId) => {
-    // 			const targetSession = sessions.find(
-    // 				(session) => session.id === sessionId,
-    // 			);
+    /**
+     * Revokes a specific session and refreshes the session collection.
+     *
+     * @param {string} sessionId
+     * @returns {Promise<void>}
+     */
+    const revokeSession = useCallback(
+        async (sessionId) => {
+            const targetSession = sessions.find(
+                (session) => session.id === sessionId,
+            );
 
-    // 			if (targetSession?.current) {
-    // 				throw new Error(
-    // 					"The current session cannot be revoked through this operation.",
-    // 				);
-    // 			}
+            if (targetSession?.current) {
+                throw new Error(
+                    "The current session cannot be revoked through this operation.",
+                );
+            }
 
-    // 			await identityService.revokeSession(sessionId);
+            await identityService.revokeSession(sessionId);
 
-    // 			await loadSessions();
-    // 		},
-    // 		[sessions, loadSessions],
-    // 	);
+            await loadSessions();
+        },
+        [sessions, loadSessions],
+    );
 
-    // 	/**
-    // 	 * Revokes all active sessions except the current session.
-    // 	 *
-    // 	 * @returns {Promise<void>}
-    // 	 */
-    // 	const revokeOtherSessions = useCallback(async () => {
-    // 		await identityService.revokeOtherSessions();
+    /**
+     * Revokes all active sessions except the current session.
+     *
+     * @returns {Promise<void>}
+     */
+    const revokeOtherSessions = useCallback(async () => {
+        await identityService.revokeOtherSessions();
 
-    // 		await loadSessions();
-    // 	}, [loadSessions]);
+        await loadSessions();
+    }, [loadSessions]);
 
-    // 	/**
-    // 	|--------------------------------------------------
-    // 	| Context value
-    // 	|--------------------------------------------------
-    // 	*/
+    /**
+    |--------------------------------------------------
+    | Context value
+    |--------------------------------------------------
+    */
 
     const value = useMemo(
         () => ({
@@ -503,9 +503,9 @@ export function IdentityProvider({ children }) {
             isLoading,
             isAuthenticated,
 
-            // sessions,
-            // isLoadingSessions,
-            // sessionsError,
+            sessions,
+            isLoadingSessions,
+            sessionsError,
 
             preferences,
             isLoadingPreferences,
@@ -516,13 +516,13 @@ export function IdentityProvider({ children }) {
             login,
             register,
             logout,
-            // restoreSession,
+            restoreSession,
 
-            // updateProfile,
+            updateProfile,
 
-            // uploadAvatar,
-            // updateAvatarUrl,
-            // removeAvatar,
+            uploadAvatar,
+            updateAvatarUrl,
+            removeAvatar,
 
             loadPreferences,
             updatePreferences,
@@ -530,17 +530,17 @@ export function IdentityProvider({ children }) {
             // loadPresence,
             // updatePresence,
 
-            // loadSessions,
-            // revokeSession,
-            // revokeOtherSessions,
+            loadSessions,
+            revokeSession,
+            revokeOtherSessions,
         }),
         [
             user,
             isLoading,
             isAuthenticated,
-            // sessions,
-            // isLoadingSessions,
-            // sessionsError,
+            sessions,
+            isLoadingSessions,
+            sessionsError,
             preferences,
             isLoadingPreferences,
             presence,
@@ -548,18 +548,18 @@ export function IdentityProvider({ children }) {
             login,
             register,
             logout,
-            // restoreSession,
-            // updateProfile,
-            // uploadAvatar,
-            // updateAvatarUrl,
-            // removeAvatar,
+            restoreSession,
+            updateProfile,
+            uploadAvatar,
+            updateAvatarUrl,
+            removeAvatar,
             loadPreferences,
             updatePreferences,
             // loadPresence,
             // updatePresence,
-            // loadSessions,
-            // revokeSession,
-            // revokeOtherSessions,
+            loadSessions,
+            revokeSession,
+            revokeOtherSessions,
         ],
     );
 

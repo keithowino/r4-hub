@@ -37,14 +37,23 @@ import { Text } from "@/components/ui/typography/Text";
 import Heading from "@/components/ui/typography/Heading";
 
 const profile = {
-    firstName: "John",
-    lastName: "Doe",
-    email: "john.doe@example.com",
+    firstName: "Linux",
+    lastName: "Distro",
+    email: "linuxdistro@example.com",
     jobTitle: "Senior Product Designer",
 };
 
 export default function AccountPage() {
-    const { user } = useIdentity();
+    const {
+        isLoadingPreferences,
+        loadPreferences,
+        preferences,
+        removeAvatar,
+        updateAvatarUrl,
+        updatePreferences,
+        uploadAvatar,
+        user,
+    } = useIdentity();
     const { resources = [], stats } = useResources();
 
     // Personal form
@@ -53,7 +62,7 @@ export default function AccountPage() {
         lastName: profile.lastName,
         email: profile.email,
         jobTitle: profile.jobTitle,
-        company: "Acme Inc.",
+        company: "Linux",
     });
 
     // Account tab toggles
@@ -142,7 +151,10 @@ export default function AccountPage() {
 
                                     <div className="flex-1 space-y-2">
                                         <div className="flex flex-col gap-2 md:flex-row md:items-center">
-                                            <Heading level={4} className="my-0!">
+                                            <Heading
+                                                level={4}
+                                                className="my-0!"
+                                            >
                                                 {displayName(user)}
                                             </Heading>
                                             <Badge variant="secondary">

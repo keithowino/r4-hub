@@ -1,7 +1,7 @@
 import { Router } from "express";
 import { database } from "../bootstrap/index.js";
 import { success } from "../lib/index.js";
-import { authRoutes } from "../../modules/index.js";
+import { authRoutes, resourceRoutes } from "../../modules/index.js";
 
 const router = Router();
 
@@ -25,6 +25,6 @@ router.get("/health", (req, res) => {
 });
 
 router.use("/auth", authRoutes);
-// router.use("/resources", resourceRoutes);
+router.use("/resources", resourceRoutes);
 
 export default router;

@@ -15,20 +15,20 @@ import { ApiError, request } from "../api/index.js";
  * @throws {ApiError} When the response does not match the expected structure.
  */
 function getResponseData(payload, operation) {
-	if (
-		payload?.success !== true ||
-		!payload.data ||
-		typeof payload.data !== "object"
-	) {
-		throw new ApiError(
-			`The server returned an invalid response during ${operation}.`,
-			{
-				code: "INVALID_RESPONSE",
-			},
-		);
-	}
+    if (
+        payload?.success !== true ||
+        !payload.data ||
+        typeof payload.data !== "object"
+    ) {
+        throw new ApiError(
+            `The server returned an invalid response during ${operation}.`,
+            {
+                code: "INVALID_RESPONSE",
+            },
+        );
+    }
 
-	return payload.data;
+    return payload.data;
 }
 
 /**
@@ -40,21 +40,21 @@ function getResponseData(payload, operation) {
  * @throws {ApiError} When either token is missing.
  */
 function validateSessionResponse(data, operation) {
-	if (
-		typeof data?.accessToken !== "string" ||
-		!data.accessToken.trim() ||
-		typeof data?.refreshToken !== "string" ||
-		!data.refreshToken.trim()
-	) {
-		throw new ApiError(
-			`The server returned an incomplete session during ${operation}.`,
-			{
-				code: "INVALID_RESPONSE",
-			},
-		);
-	}
+    if (
+        typeof data?.accessToken !== "string" ||
+        !data.accessToken.trim() ||
+        typeof data?.refreshToken !== "string" ||
+        !data.refreshToken.trim()
+    ) {
+        throw new ApiError(
+            `The server returned an incomplete session during ${operation}.`,
+            {
+                code: "INVALID_RESPONSE",
+            },
+        );
+    }
 
-	return data;
+    return data;
 }
 
 /**
@@ -64,20 +64,20 @@ function validateSessionResponse(data, operation) {
  * @returns {Promise<object>} User and session-token data.
  */
 export async function register(payload) {
-	const response = await request.post("/auth/register", payload);
+    const response = await request.post("/auth/register", payload);
 
-	const data = getResponseData(response, "registration");
+    const data = getResponseData(response, "registration");
 
-	if (!data.user || typeof data.user !== "object") {
-		throw new ApiError(
-			"The registration response did not contain a valid user.",
-			{
-				code: "INVALID_RESPONSE",
-			},
-		);
-	}
+    if (!data.user || typeof data.user !== "object") {
+        throw new ApiError(
+            "The registration response did not contain a valid user.",
+            {
+                code: "INVALID_RESPONSE",
+            },
+        );
+    }
 
-	return validateSessionResponse(data, "registration");
+    return validateSessionResponse(data, "registration");
 }
 
 /**
@@ -87,17 +87,17 @@ export async function register(payload) {
  * @returns {Promise<object>} User and session-token data.
  */
 export async function login(payload) {
-	const response = await request.post("/auth/login", payload);
+    const response = await request.post("/auth/login", payload);
 
-	const data = getResponseData(response, "login");
+    const data = getResponseData(response, "login");
 
-	if (!data.user || typeof data.user !== "object") {
-		throw new ApiError("The login response did not contain a valid user.", {
-			code: "INVALID_RESPONSE",
-		});
-	}
+    if (!data.user || typeof data.user !== "object") {
+        throw new ApiError("The login response did not contain a valid user.", {
+            code: "INVALID_RESPONSE",
+        });
+    }
 
-	return validateSessionResponse(data, "login");
+    return validateSessionResponse(data, "login");
 }
 
 // // export const refresh = async (refreshToken) => {
@@ -115,18 +115,18 @@ export async function login(payload) {
  * @returns {Promise<void>}
  */
 export async function logout(refreshToken) {
-	const response = await request.post("/auth/logout", {
-		refreshToken,
-	});
+    const response = await request.post("/auth/logout", {
+        refreshToken,
+    });
 
-	if (response?.success !== true) {
-		throw new ApiError(
-			"The server could not confirm the logout operation.",
-			{
-				code: "INVALID_RESPONSE",
-			},
-		);
-	}
+    if (response?.success !== true) {
+        throw new ApiError(
+            "The server could not confirm the logout operation.",
+            {
+                code: "INVALID_RESPONSE",
+            },
+        );
+    }
 }
 
 /**
@@ -135,88 +135,88 @@ export async function logout(refreshToken) {
  * @returns {Promise<object>} The current user's public profile.
  */
 export async function me() {
-	const response = await request.get("/auth/me");
+    const response = await request.get("/auth/me");
 
-	const data = getResponseData(response, "current-user retrieval");
+    const data = getResponseData(response, "current-user retrieval");
 
-	if (!data.user || typeof data.user !== "object") {
-		throw new ApiError(
-			"The current-user response did not contain a valid user.",
-			{
-				code: "INVALID_RESPONSE",
-			},
-		);
-	}
+    if (!data.user || typeof data.user !== "object") {
+        throw new ApiError(
+            "The current-user response did not contain a valid user.",
+            {
+                code: "INVALID_RESPONSE",
+            },
+        );
+    }
 
-	return data.user;
+    return data.user;
 }
 
-// /**
-//  * Updates the authenticated user's profile.
-//  *
-//  * @param {object} payload - Profile fields to update.
-//  * @returns {Promise<object>} The updated user profile.
-//  */
-// export async function updateProfile(payload) {
-// 	const response = await request.patch("/auth/me", payload);
+/**
+ * Updates the authenticated user's profile.
+ *
+ * @param {object} payload - Profile fields to update.
+ * @returns {Promise<object>} The updated user profile.
+ */
+export async function updateProfile(payload) {
+	const response = await request.patch("/auth/me", payload);
 
-// 	return getResponseData(response, "profile update");
-// }
+	return getResponseData(response, "profile update");
+}
 
-// /**
-//  * Uploads a profile avatar.
-//  *
-//  * The backend expects the uploaded file under the multipart field "avatar".
-//  *
-//  * @param {File} file - The image file to upload.
-//  * @returns {Promise<object>} The updated user profile.
-//  */
-// export async function uploadAvatar(file) {
-// 	if (!file) {
-// 		throw new ApiError("An avatar image file is required.", {
-// 			code: "INVALID_INPUT",
-// 		});
-// 	}
+/**
+ * Uploads a profile avatar.
+ *
+ * The backend expects the uploaded file under the multipart field "avatar".
+ *
+ * @param {File} file - The image file to upload.
+ * @returns {Promise<object>} The updated user profile.
+ */
+export async function uploadAvatar(file) {
+    if (!file) {
+        throw new ApiError("An avatar image file is required.", {
+            code: "INVALID_INPUT",
+        });
+    }
 
-// 	const formData = new FormData();
+    const formData = new FormData();
 
-// 	formData.append("avatar", file);
+    formData.append("avatar", file);
 
-// 	const response = await request.put("/auth/me/avatar", formData);
+    const response = await request.put("/auth/me/avatar", formData);
 
-// 	return getResponseData(response, "avatar upload");
-// }
+    return getResponseData(response, "avatar upload");
+}
 
-// /**
-//  * Sets an external HTTPS avatar URL.
-//  *
-//  * @param {string} url - The external avatar URL.
-//  * @returns {Promise<object>} The updated user profile.
-//  */
-// export async function updateAvatarUrl(url) {
-// 	if (typeof url !== "string" || !url.trim()) {
-// 		throw new ApiError("A valid avatar URL is required.", {
-// 			code: "INVALID_INPUT",
-// 		});
-// 	}
+/**
+ * Sets an external HTTPS avatar URL.
+ *
+ * @param {string} url - The external avatar URL.
+ * @returns {Promise<object>} The updated user profile.
+ */
+export async function updateAvatarUrl(url) {
+    if (typeof url !== "string" || !url.trim()) {
+        throw new ApiError("A valid avatar URL is required.", {
+            code: "INVALID_INPUT",
+        });
+    }
 
-// 	const response = await request.patch("/auth/me/avatar", {
-// 		url: url.trim(),
-// 	});
+    const response = await request.patch("/auth/me/avatar", {
+        url: url.trim(),
+    });
 
-// 	return getResponseData(response, "avatar URL update");
-// }
+    return getResponseData(response, "avatar URL update");
+}
 
-// /**
-//  * Removes the authenticated user's current avatar.
-//  *
-//  * @returns {Promise<object>} The updated user profile.
-//  */
-// export async function removeAvatar() {
-// 	const response = await request.delete("/auth/me/avatar");
+/**
+ * Removes the authenticated user's current avatar.
+ *
+ * @returns {Promise<object>} The updated user profile.
+ */
+export async function removeAvatar() {
+    const response = await request.delete("/auth/me/avatar");
 
-// 	return getResponseData(response, "avatar removal");
-// }
+    return getResponseData(response, "avatar removal");
+}
 
 /**
  * Retrieves the authenticated user's preferences.
@@ -224,9 +224,9 @@ export async function me() {
  * @returns {Promise<object>} Account preferences.
  */
 export async function getPreferences() {
-	const response = await request.get("/auth/preferences");
+    const response = await request.get("/auth/preferences");
 
-	return getResponseData(response, "preferences retrieval");
+    return getResponseData(response, "preferences retrieval");
 }
 
 /**
@@ -236,9 +236,9 @@ export async function getPreferences() {
  * @returns {Promise<object>} Updated account preferences.
  */
 export async function updatePreferences(payload) {
-	const response = await request.patch("/auth/preferences", payload);
+    const response = await request.patch("/auth/preferences", payload);
 
-	return getResponseData(response, "preferences update");
+    return getResponseData(response, "preferences update");
 }
 
 // /**
@@ -264,99 +264,99 @@ export async function updatePreferences(payload) {
 // 	return getResponseData(response, "presence update");
 // }
 
-// /**
-//  * Retrieves all active sessions belonging to the authenticated user.
-//  *
-//  * @returns {Promise<Array<object>>} Active session records.
-//  */
-// export async function sessions() {
-// 	const response = await request.get("/auth/sessions");
+/**
+ * Retrieves all active sessions belonging to the authenticated user.
+ *
+ * @returns {Promise<Array<object>>} Active session records.
+ */
+export async function sessions() {
+    const response = await request.get("/auth/sessions");
 
-// 	const data = getResponseData(response, "session retrieval");
+    const data = getResponseData(response, "session retrieval");
 
-// 	if (!Array.isArray(data.sessions)) {
-// 		throw new ApiError(
-// 			"The server returned an invalid sessions collection.",
-// 			{
-// 				code: "INVALID_RESPONSE",
-// 			},
-// 		);
-// 	}
+    if (!Array.isArray(data.sessions)) {
+        throw new ApiError(
+            "The server returned an invalid sessions collection.",
+            {
+                code: "INVALID_RESPONSE",
+            },
+        );
+    }
 
-// 	return data.sessions;
-// }
+    return data.sessions;
+}
 
-// /**
-//  * Revokes a specific session.
-//  *
-//  * @param {string} sessionId - The session identifier.
-//  * @returns {Promise<void>}
-//  */
-// export async function revokeSession(sessionId) {
-// 	if (typeof sessionId !== "string" || !sessionId.trim()) {
-// 		throw new ApiError("A valid session ID is required.", {
-// 			code: "INVALID_INPUT",
-// 		});
-// 	}
+/**
+ * Revokes a specific session.
+ *
+ * @param {string} sessionId - The session identifier.
+ * @returns {Promise<void>}
+ */
+export async function revokeSession(sessionId) {
+    if (typeof sessionId !== "string" || !sessionId.trim()) {
+        throw new ApiError("A valid session ID is required.", {
+            code: "INVALID_INPUT",
+        });
+    }
 
-// 	const response = await request.delete(
-// 		`/auth/sessions/${encodeURIComponent(sessionId)}`,
-// 	);
+    const response = await request.delete(
+        `/auth/sessions/${encodeURIComponent(sessionId)}`,
+    );
 
-// 	if (response?.success !== true) {
-// 		throw new ApiError(
-// 			"The server could not confirm the session revocation.",
-// 			{
-// 				code: "INVALID_RESPONSE",
-// 			},
-// 		);
-// 	}
-// }
+    if (response?.success !== true) {
+        throw new ApiError(
+            "The server could not confirm the session revocation.",
+            {
+                code: "INVALID_RESPONSE",
+            },
+        );
+    }
+}
 
-// /**
-//  * Revokes every active session except the current session.
-//  *
-//  * @returns {Promise<void>}
-//  */
-// export async function revokeOtherSessions() {
-// 	const response = await request.delete("/auth/sessions");
+/**
+ * Revokes every active session except the current session.
+ *
+ * @returns {Promise<void>}
+ */
+export async function revokeOtherSessions() {
+    const response = await request.delete("/auth/sessions");
 
-// 	if (response?.success !== true) {
-// 		throw new ApiError(
-// 			"The server could not confirm the other sessions revocation.",
-// 			{
-// 				code: "INVALID_RESPONSE",
-// 			},
-// 		);
-// 	}
-// }
+    if (response?.success !== true) {
+        throw new ApiError(
+            "The server could not confirm the other sessions revocation.",
+            {
+                code: "INVALID_RESPONSE",
+            },
+        );
+    }
+}
 
 const identityService = {
-	login,
-	logout,
-	me,
-	register,
+    login,
+    logout,
+    me,
+    register,
 
-	// /** Profile */
-	// updateProfile,
+    /** Profile */
+    updateProfile,
 
-	// /** Avatar */
-	// uploadAvatar,
-	// updateAvatarUrl,
-	// removeAvatar,
+    /** Avatar */
+    uploadAvatar,
+    updateAvatarUrl,
+    removeAvatar,
 
-	/** Preferences */
-	getPreferences,
-	updatePreferences,
+    /** Preferences */
+    getPreferences,
+    updatePreferences,
 
-	// /** Presence */
-	// getPresence,
-	// updatePresence,
+    // /** Presence */
+    // getPresence,
+    // updatePresence,
 
-	// /** Sessions */
-	// sessions,
-	// revokeSession,
-	// revokeOtherSessions,
+    /** Sessions */
+    sessions,
+    revokeSession,
+    revokeOtherSessions,
 };
 
 export default identityService;

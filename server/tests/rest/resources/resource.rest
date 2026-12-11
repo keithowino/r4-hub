@@ -1,0 +1,284 @@
+
+### Resource API — VS Code REST Client
+
+@baseUrl = http://localhost:5000/api/v1
+@accessToken = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2YjE1ZmVlY2RiZjhmMjNkZjM1NmExYTciLCJlbWFpbCI6ImRlc2lnbnNvbHV0aW9uczE2MjlAZ21haWwuY29tIiwic2lkIjoiNmIxYmVjMGE1ODJlYzczOGM3NmQxMTBhIiwiaWF0IjoxNzk2OTkyMDEwLCJleHAiOjE3OTcwNzg0MTAsImF1ZCI6InI0X2h1Yl9jbGllbnQiLCJpc3MiOiJyNF9odWIifQ.BrLlbYgFN6pMSFDjqI0leCiZt8xovUZIA7l2QEUKjwg
+@resourceId = 6b1c01ac30305129fdde4c8b
+
+###############################################################################
+# 2. RESOURCE CREATION
+###############################################################################
+
+# @name createResource
+POST {{baseUrl}}/resources
+Content-Type: application/json
+Authorization: Bearer {{accessToken}}
+
+{
+    "title": "OpenAI Platform",
+    "url": "https://platform.openai.com/",
+    "category": "LLM",
+    "subcategory": "AI Development",
+    "tags": [
+        "AI",
+        "LLM",
+        "Development"
+    ],
+    "notes": "OpenAI developer platform and API documentation.",
+    "icon": "🤖"
+}
+
+
+###############################################################################
+# 3. GET ALL ACTIVE RESOURCES
+###############################################################################
+
+# @name getResources
+GET {{baseUrl}}/resources
+Authorization: Bearer {{accessToken}}
+
+
+###############################################################################
+# 4. GET RESOURCES — CATEGORY FILTER
+###############################################################################
+
+# @name getResourcesByCategory
+GET {{baseUrl}}/resources?category=LLM
+Authorization: Bearer {{accessToken}}
+
+
+###############################################################################
+# 5. GET RESOURCES — FAVORITE FILTER
+###############################################################################
+
+# @name getFavoriteResources
+GET {{baseUrl}}/resources?favorite=true
+Authorization: Bearer {{accessToken}}
+
+
+###############################################################################
+# 6. GET RESOURCES — TAG FILTER
+###############################################################################
+
+# @name getResourcesByTag
+GET {{baseUrl}}/resources?tag=AI
+Authorization: Bearer {{accessToken}}
+
+
+###############################################################################
+# 7. GET RESOURCES — SEARCH
+###############################################################################
+
+# @name searchResources
+GET {{baseUrl}}/resources?search=OpenAI
+Authorization: Bearer {{accessToken}}
+
+
+###############################################################################
+# 8. GET RESOURCES — COMBINED FILTERS
+###############################################################################
+
+# @name getFilteredResources
+GET {{baseUrl}}/resources?category=LLM&favorite=true&tag=AI&search=OpenAI
+Authorization: Bearer {{accessToken}}
+
+
+###############################################################################
+# 9. GET ARCHIVED RESOURCES
+###############################################################################
+
+# @name getArchivedResources
+GET {{baseUrl}}/resources?status=archived
+Authorization: Bearer {{accessToken}}
+
+
+###############################################################################
+# 10. GET A SINGLE RESOURCE
+###############################################################################
+
+# @name getResource
+GET {{baseUrl}}/resources/{{resourceId}}
+Authorization: Bearer {{accessToken}}
+
+
+###############################################################################
+# 11. UPDATE RESOURCE
+###############################################################################
+
+# @name updateResource
+PUT {{baseUrl}}/resources/{{resourceId}}
+Content-Type: application/json
+Authorization: Bearer {{accessToken}}
+
+{
+    "title": "OpenAI Developer Platform",
+    "subcategory": "AI and API Development",
+    "tags": [
+        "AI",
+        "LLM",
+        "API",
+        "Development"
+    ],
+    "notes": "Updated resource information."
+}
+
+
+###############################################################################
+# 12. UPDATE RESOURCE URL
+###############################################################################
+
+# @name updateResourceUrl
+PUT {{baseUrl}}/resources/{{resourceId}}
+Content-Type: application/json
+Authorization: Bearer {{accessToken}}
+
+{
+    "url": "https://developers.openai.com/"
+}
+
+
+###############################################################################
+# 13. TOGGLE FAVORITE
+###############################################################################
+
+# @name toggleFavorite
+PATCH {{baseUrl}}/resources/{{resourceId}}/favorite
+Authorization: Bearer {{accessToken}}
+
+
+###############################################################################
+# 14. RECORD RESOURCE VISIT
+###############################################################################
+
+# @name incrementVisit
+PATCH {{baseUrl}}/resources/{{resourceId}}/visit
+Authorization: Bearer {{accessToken}}
+
+
+###############################################################################
+# 15. ARCHIVE RESOURCE
+###############################################################################
+
+# @name archiveResource
+PATCH {{baseUrl}}/resources/{{resourceId}}/archive
+Authorization: Bearer {{accessToken}}
+
+
+###############################################################################
+# 16. VERIFY ARCHIVED RESOURCE
+###############################################################################
+
+# @name verifyArchivedResource
+GET {{baseUrl}}/resources?status=archived
+Authorization: Bearer {{accessToken}}
+
+
+###############################################################################
+# 17. DELETE RESOURCE
+###############################################################################
+
+# @name deleteResource
+DELETE {{baseUrl}}/resources/{{resourceId}}
+Authorization: Bearer {{accessToken}}
+
+
+###############################################################################
+# 18. VERIFY DELETION
+###############################################################################
+
+# @name verifyDeletedResource
+GET {{baseUrl}}/resources/{{resourceId}}
+Authorization: Bearer {{accessToken}}
+
+
+###############################################################################
+# 19. VALIDATION — MISSING REQUIRED TITLE
+###############################################################################
+
+# @name invalidCreateMissingTitle
+POST {{baseUrl}}/resources
+Content-Type: application/json
+Authorization: Bearer {{accessToken}}
+
+{
+    "url": "https://example.com",
+    "category": "Other"
+}
+
+
+###############################################################################
+# 20. VALIDATION — INVALID URL PROTOCOL
+###############################################################################
+
+# @name invalidCreateUrl
+POST {{baseUrl}}/resources
+Content-Type: application/json
+Authorization: Bearer {{accessToken}}
+
+{
+    "title": "Invalid URL Test",
+    "url": "ftp://example.com",
+    "category": "Other"
+}
+
+
+###############################################################################
+# 21. VALIDATION — INVALID CATEGORY
+###############################################################################
+
+# @name invalidCreateCategory
+POST {{baseUrl}}/resources
+Content-Type: application/json
+Authorization: Bearer {{accessToken}}
+
+{
+    "title": "Invalid Category Test",
+    "url": "https://example.com",
+    "category": "Invalid Category"
+}
+
+
+###############################################################################
+# 22. VALIDATION — UNKNOWN PROPERTY
+###############################################################################
+
+# @name invalidCreateUnknownProperty
+POST {{baseUrl}}/resources
+Content-Type: application/json
+Authorization: Bearer {{accessToken}}
+
+{
+    "title": "Unknown Property Test",
+    "url": "https://example.com",
+    "category": "Other",
+    "user": "65f000000000000000000001"
+}
+
+
+###############################################################################
+# 23. VALIDATION — EMPTY UPDATE
+###############################################################################
+
+# @name invalidEmptyUpdate
+PUT {{baseUrl}}/resources/{{resourceId}}
+Content-Type: application/json
+Authorization: Bearer {{accessToken}}
+
+{}
+
+
+###############################################################################
+# 24. VALIDATION — INVALID RESOURCE ID
+###############################################################################
+
+# @name invalidResourceId
+GET {{baseUrl}}/resources/not-a-valid-object-id
+Authorization: Bearer {{accessToken}}
+
+
+###############################################################################
+# 25. AUTHENTICATION — NO ACCESS TOKEN
+###############################################################################
+
+# @name unauthorizedResources
+GET {{baseUrl}}/resources

@@ -1,0 +1,1 @@
+export { default as resourceRepository } from "./resource.repository.js"

@@ -1,0 +1,1 @@
+export { default as resourceController } from "./resource.controller.js"

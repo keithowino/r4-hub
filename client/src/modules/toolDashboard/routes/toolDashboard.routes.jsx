@@ -1,6 +1,10 @@
 import { lazy } from "react";
 import { ParentLayout } from "../layouts/index.js";
 
+const OverviewBoard = lazy(() => import("../pages/OverviewBoard.jsx"));
+// const Favorites = lazy(() => import("./pages/Favorites"));
+// const Categories = lazy(() => import("./pages/Categories"));
+
 {
     /* 
         <Route path="/overview" element={<MainLayout />}>
@@ -23,7 +27,7 @@ export const toolDashboardRoutes = [
         children: [
             {
                 index: true,
-                element: <h1>First Testing</h1>,
+                element: <OverviewBoard />,
             },
             {
                 path: "second-tester",

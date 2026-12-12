@@ -1,6 +1,6 @@
 # R4 Hub Folder Structure
 
-Generated on: 2026-12-11
+Generated on: 2026-12-12
 
 ```bash
 ├── client/
@@ -89,11 +89,14 @@ Generated on: 2026-12-11
 │   │   │       └── tooltip.jsx
 │   │   ├── hooks/
 │   │   │   ├── use-mobile.js
+│   │   │   ├── useResources.js
 │   │   │   └── useSignOut.js
 │   │   ├── lib/
 │   │   │   ├── services/
 │   │   │   │   ├── analyticsService.js
-│   │   │   │   └── index.js
+│   │   │   │   ├── index.js
+│   │   │   │   └── resourceService.js
+│   │   │   ├── axios.js
 │   │   │   └── utils.js
 │   │   ├── modules/
 │   │   │   ├── administration/
@@ -229,6 +232,7 @@ Generated on: 2026-12-11
 │   │   │   │   │   ├── httpStatus.js
 │   │   │   │   │   ├── imageProvider.js
 │   │   │   │   │   ├── index.js
+│   │   │   │   │   ├── resourceStatus.js
 │   │   │   │   │   ├── roleStatus.js
 │   │   │   │   │   └── themeStatus.js
 │   │   │   │   ├── services/
@@ -253,7 +257,9 @@ Generated on: 2026-12-11
 │   │   │   │   │   ├── validation/
 │   │   │   │   │   │   ├── email.schema.js
 │   │   │   │   │   │   ├── index.js
+│   │   │   │   │   │   ├── objectId.schema.js
 │   │   │   │   │   │   ├── password.schema.js
+│   │   │   │   │   │   ├── url.schema.js
 │   │   │   │   │   │   └── validateRequest.js
 │   │   │   │   │   ├── apiResponse.js
 │   │   │   │   │   ├── asyncHandler.js
@@ -310,13 +316,31 @@ Generated on: 2026-12-11
 │   │   │   │   │   ├── updatePreferencesRequestSchema.js
 │   │   │   │   │   └── updateProfileRequestSchema.js
 │   │   │   │   └── index.js
-│   │   │   ├── resource/
+│   │   │   ├── resources/
 │   │   │   │   ├── controllers/
 │   │   │   │   │   ├── index.js
 │   │   │   │   │   └── resource.controller.js
+│   │   │   │   ├── models/
+│   │   │   │   │   ├── index.js
+│   │   │   │   │   └── Resource.js
+│   │   │   │   ├── presenters/
+│   │   │   │   │   ├── index.js
+│   │   │   │   │   └── resource.presenter.js
+│   │   │   │   ├── repositories/
+│   │   │   │   │   ├── index.js
+│   │   │   │   │   └── resource.repository.js
 │   │   │   │   ├── routes/
 │   │   │   │   │   ├── index.js
 │   │   │   │   │   └── resource.routes.js
+│   │   │   │   ├── services/
+│   │   │   │   │   ├── index.js
+│   │   │   │   │   └── resource.service.js
+│   │   │   │   ├── validators/
+│   │   │   │   │   ├── createResourceRequestSchema.js
+│   │   │   │   │   ├── getResourcesQuerySchema.js
+│   │   │   │   │   ├── index.js
+│   │   │   │   │   ├── resourceIdParamsSchema.js
+│   │   │   │   │   └── updateResourceRequestSchema.js
 │   │   │   │   └── index.js
 │   │   │   └── index.js
 │   │   └── index.js
@@ -325,6 +349,8 @@ Generated on: 2026-12-11
 │   │       ├── account/
 │   │       │   ├── preferense.rest
 │   │       │   └── user-avatar.rest
+│   │       ├── resources/
+│   │       │   └── resource.rest
 │   │       ├── test-assets/
 │   │       │   ├── avatar-2.png
 │   │       │   ├── avatar.jpg

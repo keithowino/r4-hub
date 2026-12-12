@@ -8,11 +8,11 @@ export function cn(...inputs) {
     return twMerge(clsx(inputs));
 }
 
-export function displayName(user) {
+export function displayName(user, fallback = "User") {
     const first = user?.firstName?.trim();
     const last = user?.lastName?.trim();
     if (first && last) return `${first} ${last}`;
-    return first || user?.email || "User";
+    return first || user?.email || fallback;
 }
 
 export function getInitials(user) {
@@ -81,9 +81,7 @@ export function getDestination(location) {
 export function isValidTheme(theme) {
     let validateThemeOutput;
 
-    const validateTheme = THEME_OPTIONS.find(
-        (item) => item.value === theme,
-    );
+    const validateTheme = THEME_OPTIONS.find((item) => item.value === theme);
 
     if (validateTheme) {
         validateThemeOutput = true;

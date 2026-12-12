@@ -3,7 +3,7 @@
 
 @baseUrl = http://localhost:5000/api/v1
 @accessToken = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2YjE1ZmVlY2RiZjhmMjNkZjM1NmExYTciLCJlbWFpbCI6ImRlc2lnbnNvbHV0aW9uczE2MjlAZ21haWwuY29tIiwic2lkIjoiNmIxYmVjMGE1ODJlYzczOGM3NmQxMTBhIiwiaWF0IjoxNzk2OTkyMDEwLCJleHAiOjE3OTcwNzg0MTAsImF1ZCI6InI0X2h1Yl9jbGllbnQiLCJpc3MiOiJyNF9odWIifQ.BrLlbYgFN6pMSFDjqI0leCiZt8xovUZIA7l2QEUKjwg
-@resourceId = 6b1c01ac30305129fdde4c8b
+@resourceId = 6b1d3cfb296e7ac372805da5
 
 ###############################################################################
 # 2. RESOURCE CREATION
@@ -14,17 +14,30 @@ POST {{baseUrl}}/resources
 Content-Type: application/json
 Authorization: Bearer {{accessToken}}
 
+# {
+#     "title": "OpenAI Platform",
+#     "url": "https://platform.openai.com/",
+#     "category": "LLM",
+#     "subcategory": "AI Development",
+#     "tags": [
+#         "AI",
+#         "LLM",
+#         "Development"
+#     ],
+#     "notes": "OpenAI developer platform and API documentation.",
+#     "icon": "🤖"
+# }
+
 {
-    "title": "OpenAI Platform",
-    "url": "https://platform.openai.com/",
-    "category": "LLM",
-    "subcategory": "AI Development",
+    "title": "Shadcn",
+    "url": "https://ui.shadcn.com/",
+    "category": "Frontend",
+    "subcategory": "UI",
     "tags": [
-        "AI",
-        "LLM",
-        "Development"
+        "UI", 
+        "Accessibility"
     ],
-    "notes": "OpenAI developer platform and API documentation.",
+    "notes": "Make it your own..",
     "icon": "🤖"
 }
 

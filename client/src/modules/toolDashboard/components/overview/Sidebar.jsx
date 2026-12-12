@@ -81,7 +81,7 @@ const NavGroup = ({ label, items }) => {
 const LeftSidebar = ({ resources, ...props }) => {
     const { getCatColor } = useCommon();
 
-    const uniqueCategories = [...new Set(resources.map((r) => r.category))];
+    const uniqueCategories = [...new Set(resources.map((resource) => resource.category))];
 
     return (
         <Sidebar className="border-r-0" {...props}>

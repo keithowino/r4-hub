@@ -39,7 +39,15 @@ const PanelBody = ({ stats, resources }) => {
                         label="Favorites"
                         valueClassName="text-amber-500"
                     />
-                    <StatCard value={stats.categories} label="Categories" />
+                    {/**
+                     * After the `~\client\src\hooks\useResources.js` update, the commented
+                     * out <StatCard /> element below is producing an error. GPT, when we
+                     * arrive at reviewing or updating the <RightPanel /> component, this
+                     * should be addressed. Previously the <StatCard /> element was expecting
+                     * a number from stats.categories now it returns an object like {"LLM": 2}. 
+                     * You will have to share your reasoning behind that update approach.
+                     */}
+                    {/* <StatCard value={stats.categories} label="Categories" /> */}
                     <StatCard value={stats.tags} label="Tags" />
                 </div>
             </SidebarGroup>
@@ -48,26 +56,26 @@ const PanelBody = ({ stats, resources }) => {
                 <SidebarGroup>
                     <SidebarGroupLabel>Most Visited</SidebarGroupLabel>
                     <div className="px-2">
-                        {mostVisited.map((r, i) => (
+                        {mostVisited.map((resource, i) => (
                             <div
-                                key={r._id ?? i}
+                                key={resource.id ?? i}
                                 className="flex items-center gap-3 border-b border-border py-3 last:border-none"
                             >
                                 <div
-                                    className={`flex size-8 shrink-0 items-center justify-center rounded-lg bg-linear-to-br text-xs font-bold text-white ${getCatColor(r.category)}`}
+                                    className={`flex size-8 shrink-0 items-center justify-center rounded-lg bg-linear-to-br text-xs font-bold text-white ${getCatColor(resource.category)}`}
                                 >
-                                    {r.title?.slice(0, 2).toUpperCase()}
+                                    {resource.title?.slice(0, 2).toUpperCase()}
                                 </div>
                                 <div className="min-w-0 flex-1">
                                     <p className="truncate text-sm">
-                                        {r.title}
+                                        {resource.title}
                                     </p>
                                     <p className="truncate text-xs text-muted-foreground">
-                                        {r.url}
+                                        {resource.url}
                                     </p>
                                 </div>
                                 <div className="text-xs text-muted-foreground">
-                                    {r.visitCount || 0}
+                                    {resource.visitCount || 0}
                                 </div>
                             </div>
                         ))}

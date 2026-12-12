@@ -7,7 +7,7 @@ import {
     ToolDashboardRightPanel,
     ToolDashboardRightPanelSheet,
 } from "../components/index.js";
-import { useResources } from "@/hooks/useResources.js";
+import useResources from "@/hooks/useResources.js";
 // import AddResourceModal from "./common/modals/AddResourceModal";
 // import { useCommon } from "../lib/context/CommonContext";
 

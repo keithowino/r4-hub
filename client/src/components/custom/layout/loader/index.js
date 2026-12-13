@@ -1,1 +1,1 @@
-export { PageLoader } from "./Loader.jsx";
+export { PageLoader, SkeletonResourceCard } from "./Loader.jsx";

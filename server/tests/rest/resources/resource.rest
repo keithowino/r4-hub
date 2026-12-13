@@ -2,7 +2,7 @@
 ### Resource API — VS Code REST Client
 
 @baseUrl = http://localhost:5000/api/v1
-@accessToken = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2YjE1ZmVlY2RiZjhmMjNkZjM1NmExYTciLCJlbWFpbCI6ImRlc2lnbnNvbHV0aW9uczE2MjlAZ21haWwuY29tIiwic2lkIjoiNmIxYmVjMGE1ODJlYzczOGM3NmQxMTBhIiwiaWF0IjoxNzk2OTkyMDEwLCJleHAiOjE3OTcwNzg0MTAsImF1ZCI6InI0X2h1Yl9jbGllbnQiLCJpc3MiOiJyNF9odWIifQ.BrLlbYgFN6pMSFDjqI0leCiZt8xovUZIA7l2QEUKjwg
+@accessToken = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2YjE1ZmVlY2RiZjhmMjNkZjM1NmExYTciLCJlbWFpbCI6ImRlc2lnbnNvbHV0aW9uczE2MjlAZ21haWwuY29tIiwic2lkIjoiNmIxZWQ4MTJjMDI1NDM4ODgxOWRlZGRjIiwiaWF0IjoxNzk3MTgzNTA2LCJleHAiOjE3OTcyNjk5MDYsImF1ZCI6InI0X2h1Yl9jbGllbnQiLCJpc3MiOiJyNF9odWIifQ.nkb8WuU6_RGGUjwEwDjeJR6XuRsqcSPDG6rl9rj5CBI
 @resourceId = 6b1d3cfb296e7ac372805da5
 
 ###############################################################################
@@ -29,17 +29,37 @@ Authorization: Bearer {{accessToken}}
 # }
 
 {
-    "title": "Shadcn",
-    "url": "https://ui.shadcn.com/",
-    "category": "Frontend",
-    "subcategory": "UI",
-    "tags": [
-        "UI", 
-        "Accessibility"
-    ],
-    "notes": "Make it your own..",
+    "title": "Resend",
+    "url": "https://resend.com/",
+    "category": "Code Tools",
+    "subcategory": "Messaging",
+    "notes": "Deliver transactional and marketing emails at scale.",
     "icon": "🤖"
 }
+
+# {
+#     "title": "MUI",
+#     "url": "https://mui.com/",
+#     "category": "Frontend",
+#     "subcategory": "Learning",
+#     "tags": [
+#         "Learning"
+#     ],
+#     "notes": "Move faster with intuitive React UI tools"
+# }
+
+# {
+#     "title": "Shadcn",
+#     "url": "https://ui.shadcn.com/",
+#     "category": "Frontend",
+#     "subcategory": "UI",
+#     "tags": [
+#         "UI", 
+#         "Accessibility"
+#     ],
+#     "notes": "Make it your own..",
+#     "icon": "🤖"
+# }
 
 
 ###############################################################################

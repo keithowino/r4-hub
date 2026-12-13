@@ -32,8 +32,52 @@ class ResourceService {
      * @returns {Promise<Array>}
      */
     async getResources(filters = {}) {
+        /**
+         * --------------------------------------------------
+         * Remove empty or undefined query parameters.
+         * --------------------------------------------------
+         *
+         * Object.entries() converts an object's enumerable
+         * properties into an array of key-value pairs.
+         *
+         * const filters = {search: "", category: "Backend", favorite: true};
+         * const entries = Object.entries(filters);
+         * console.log(entries);
+         *
+         * Result: [["search", ""], ["category", "Backend"], ["favorite", true]]
+         *
+         * --------------------------------------------------
+         *
+         * .filter() creates a new array containing only the
+         * elements that satisfy a condition
+         *
+         * ([, value]) => ...: This is called array destructuring.
+         *
+         * Remember that each entry is an array: ["category", "Backend"]
+         * We could access its elements using: (entry) => entry[1] !== ""
+         * But destructuring makes it more readable: ([key, value]) => ...
+         * Here, we use: ([, value]) => ...
+         * 
+         * The comma before value means: - Ignore the first element (key).
+         * 
+         * --------------------------------------------------
+         * 
+         * Object.fromEntries()
+         * 
+         * After filtering, we have an array of key-value pairs.
+         * However, Axios expects an object for its params configuration.
+         * This is where Object.fromEntries() comes in.
+         * It converts an array of key-value pairs back into an object.
+         */
+        const params = Object.fromEntries(
+            Object.entries(filters).filter(
+                ([, value]) =>
+                    value !== undefined && value !== null && value !== "",
+            ),
+        );
+
         const response = await request.get("/resources", {
-            params: filters,
+            params,
         });
 
         const resources = getResponseData(response, "retrieve resources");

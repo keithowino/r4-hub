@@ -62,7 +62,9 @@ const QuickAccess = ({ resources = [], onVisit }) => {
                             </div>
                             <Heading
                                 level={5}
-                                className="my-0! truncate text-foreground transition-colors group-hover:text-primary"
+                                wrapText={false}
+                                className="my-0! truncate transition-colors group-hover:text-primary"
+                                title={resource.title}
                             >
                                 {resource.title}
                             </Heading>

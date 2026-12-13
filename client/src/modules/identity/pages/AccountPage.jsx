@@ -32,9 +32,9 @@ import { MetaDataInsert, useIdentity } from "@/platform";
 import { displayName, getInitials, memberSince } from "@/lib/utils";
 import { useLocation, useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
-import { useResources } from "@/hooks/useResources";
 import { Text } from "@/components/ui/typography/Text";
 import Heading from "@/components/ui/typography/Heading";
+import useResources from "@/hooks/useResources";
 
 const profile = {
     firstName: "Linux",

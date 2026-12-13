@@ -7,7 +7,7 @@ import { MetaDataInsert, useIdentity } from "@/platform/index.js";
 import { displayName } from "@/lib/utils";
 import { trackSearch } from "@/lib/services/index.js";
 import SearchBar from "@/components/ui/custom/SearchBar";
-import { QuickAccess } from "../components/index.js";
+import { QuickAccess, ResourceFilters, ResourceGrid } from "../components/index.js";
 
 /** Wait after the last keystroke before searching */
 const SEARCH_DELAY = 300;
@@ -28,7 +28,7 @@ const OverviewBoard = () => {
     const { user } = useIdentity();
     const [searchTerm, setSearchTerm] = useState("");
     const [selectedFilter, setSelectedFilter] = useState("All");
-    // const [viewMode, setViewMode] = useState("grid");
+    const [viewMode, setViewMode] = useState("grid");
     const [sortBy, setSortBy] = useState("recent");
     // const [isModalOpen, setIsModalOpen] = useState(false);
     const [debouncedSearch, setDebouncedSearch] = useState("");
@@ -127,24 +127,32 @@ const OverviewBoard = () => {
                 />
 
                 {/* Filters */}
-                {/* <ResourceFilters
+                <ResourceFilters
                     selectedFilter={selectedFilter}
                     onFilterChange={setSelectedFilter}
                     viewMode={viewMode}
                     onViewModeChange={setViewMode}
                     sortBy={sortBy}
                     onSortChange={setSortBy}
-                /> */}
+                />
 
                 {/* Resource Grid */}
-                {/* <ResourceGrid
+                <ResourceGrid
                     resources={sortedResources}
                     onFavorite={toggleFavorite}
                     onDelete={deleteResource}
                     onVisit={incrementVisit}
                     viewMode={viewMode}
                     isLoading={isLoading}
-                /> */}
+                    isFiltered={
+                        Boolean(debouncedSearch) || selectedFilter !== "All"
+                    }
+                    onClearFilters={() => {
+                        setSearchTerm("");
+                        setDebouncedSearch("");
+                        setSelectedFilter("All");
+                    }}
+                />
             </div>
         </>
     );

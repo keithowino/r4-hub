@@ -8,6 +8,10 @@ Your current repository implementation filters for favorite=true. The favorite=f
 
 ---
 
+The backend logic for the archiving of resources was implemented + it's frontend api connection. I'll have to brainstorm about this - hat archiving actually means and what should happen after, should the user be given the ability to change the archive status and where should it happen. Should it happen in the resource component well this will be decided with what happen to a resource when a it has been archived. Further brainstorming is required on this process when we come to this, i paused it's brainstorming to handle other matters. 
+
+---
+
 We may proceed to REST tests, in each test give me the complete REST example.
 
 Tests ... all passed successfully and or returned the expected responses.

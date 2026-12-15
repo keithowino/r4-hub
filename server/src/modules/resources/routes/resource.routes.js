@@ -13,6 +13,17 @@ const router = Router();
 router.use(authenticate);
 
 /**
+ * Resource metadata
+ * 
+ * One additional security consideration: this implementation 
+ * protects against private-address access through DNS 
+ * validation and connection pinning. For production deployment, 
+ * also i should consider outbound network restrictions at the 
+ * hosting or infrastructure level as a second security boundary.
+ */
+router.post("/metadata", resourceController.getResourceMetadata);
+
+/**
  * Resource collection
  */
 router

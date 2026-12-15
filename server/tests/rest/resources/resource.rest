@@ -1,8 +1,5 @@
-
-### Resource API — VS Code REST Client
-
 @baseUrl = http://localhost:5000/api/v1
-@accessToken = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2YjE1ZmVlY2RiZjhmMjNkZjM1NmExYTciLCJlbWFpbCI6ImRlc2lnbnNvbHV0aW9uczE2MjlAZ21haWwuY29tIiwic2lkIjoiNmIxZWQ4MTJjMDI1NDM4ODgxOWRlZGRjIiwiaWF0IjoxNzk3MTgzNTA2LCJleHAiOjE3OTcyNjk5MDYsImF1ZCI6InI0X2h1Yl9jbGllbnQiLCJpc3MiOiJyNF9odWIifQ.nkb8WuU6_RGGUjwEwDjeJR6XuRsqcSPDG6rl9rj5CBI
+@accessToken = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2YjE1ZmVlY2RiZjhmMjNkZjM1NmExYTciLCJlbWFpbCI6ImRlc2lnbnNvbHV0aW9uczE2MjlAZ21haWwuY29tIiwic2lkIjoiNmIyMDc5NWQ5MmIwNzgwZjBhZjhiNzg2IiwiaWF0IjoxNzk3MjkwMzMzLCJleHAiOjE3OTczNzY3MzMsImF1ZCI6InI0X2h1Yl9jbGllbnQiLCJpc3MiOiJyNF9odWIifQ.3oOpc9hfXK1LohuXn107ce8isi6w7Rl8JX9MXif4Q5w
 @resourceId = 6b1d3cfb296e7ac372805da5
 
 ###############################################################################
@@ -315,3 +312,4 @@ Authorization: Bearer {{accessToken}}
 
 # @name unauthorizedResources
 GET {{baseUrl}}/resources
+

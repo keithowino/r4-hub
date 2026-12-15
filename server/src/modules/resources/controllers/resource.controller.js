@@ -10,9 +10,10 @@ import {
     updateResourceRequestSchema,
     resourceIdParamsSchema,
     getResourcesQuerySchema,
+    getResourceMetadataRequestSchema,
 } from "../validators/index.js";
 
-import { resourceService } from "../services/index.js";
+import { resourceMetadataService, resourceService } from "../services/index.js";
 
 class ResourceController {
     /**
@@ -59,6 +60,28 @@ class ResourceController {
         );
 
         return success(res, resource, "Resource retrieved successfully.");
+    });
+
+    /**
+     * POST /api/resources/metadata
+     * Retrieve metadata from a source URL without creating a resource.
+     */
+    getResourceMetadata = asyncHandler(async (req, res) => {
+        const { body } = validateRequest(
+            {
+                body: getResourceMetadataRequestSchema,
+            },
+            req,
+        );
+
+        const metadata = await resourceMetadataService.getMetadata(body.url);
+
+        return success(
+            res,
+            metadata,
+            "Resource metadata retrieved successfully.",
+            HTTP_STATUS.OK,
+        );
     });
 
     /**

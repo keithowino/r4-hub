@@ -88,25 +88,13 @@ const Navbar = ({ setIsSearchOpen, onOpenRightPanel }) => {
                     </TooltipContent>
                 </Tooltip>
 
-                <Tooltip>
-                    <TooltipTrigger
-                        render={
-                            <span>
-                                <Button
-                                    size="sm"
-                                    className="hidden md:inline-flex"
-                                    onClick={() => setIsAddResModalOpen(true)}
-                                    disabled
-                                >
-                                    + Add
-                                </Button>
-                            </span>
-                        }
-                    />
-                    <TooltipContent>
-                        <p>This feature is currently unavailable</p>
-                    </TooltipContent>
-                </Tooltip>
+                <Button
+                    size="sm"
+                    className="hidden md:inline-flex"
+                    onClick={() => setIsAddResModalOpen(true)}
+                >
+                    + Add
+                </Button>
 
                 {/* Right panel is a sticky sidebar on lg+, a sheet below that */}
                 <Button

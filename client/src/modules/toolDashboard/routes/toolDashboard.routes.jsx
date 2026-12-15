@@ -29,10 +29,6 @@ export const toolDashboardRoutes = [
                 index: true,
                 element: <OverviewBoard />,
             },
-            {
-                path: "second-tester",
-                element: <h1>Second Testing</h1>,
-            },
         ],
     },
 ];

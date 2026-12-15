@@ -1,0 +1,132 @@
+@baseUrl = http://localhost:5000/api/v1
+@accessToken = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2YjE1ZmVlY2RiZjhmMjNkZjM1NmExYTciLCJlbWFpbCI6ImRlc2lnbnNvbHV0aW9uczE2MjlAZ21haWwuY29tIiwic2lkIjoiNmIyMDc5NWQ5MmIwNzgwZjBhZjhiNzg2IiwiaWF0IjoxNzk3MjkwMzMzLCJleHAiOjE3OTczNzY3MzMsImF1ZCI6InI0X2h1Yl9jbGllbnQiLCJpc3MiOiJyNF9odWIifQ.3oOpc9hfXK1LohuXn107ce8isi6w7Rl8JX9MXif4Q5w
+
+### Retrieve metadata from a public website
+
+POST {{baseUrl}}/resources/metadata
+Content-Type: application/json
+Authorization: Bearer {{accessToken}}
+
+{
+    "url": "https://nextjs.org/"
+}
+
+### Reject an invalid URL
+
+POST {{baseUrl}}/resources/metadata
+Content-Type: application/json
+Authorization: Bearer {{accessToken}}
+
+{
+    "url": "this-is-not-a-valid-url"
+}
+
+### Reject FTP protocol
+
+POST {{baseUrl}}/resources/metadata
+Content-Type: application/json
+Authorization: Bearer {{accessToken}}
+
+{
+    "url": "ftp://example.com/resource"
+}
+
+### Reject URL containing credentials
+
+POST {{baseUrl}}/resources/metadata
+Content-Type: application/json
+Authorization: Bearer {{accessToken}}
+
+{
+    "url": "https://username:password@example.com/"
+}
+
+### Reject localhost
+
+POST {{baseUrl}}/resources/metadata
+Content-Type: application/json
+Authorization: Bearer {{accessToken}}
+
+{
+    "url": "http://localhost/"
+}
+
+### Reject loopback IPv4
+
+POST {{baseUrl}}/resources/metadata
+Content-Type: application/json
+Authorization: Bearer {{accessToken}}
+
+{
+    "url": "http://127.0.0.1/"
+}
+
+### Reject private IPv4 address
+
+POST {{baseUrl}}/resources/metadata
+Content-Type: application/json
+Authorization: Bearer {{accessToken}}
+
+{
+    "url": "http://192.168.1.1/"
+}
+
+### Reject private 10.x.x.x address
+
+POST {{baseUrl}}/resources/metadata
+Content-Type: application/json
+Authorization: Bearer {{accessToken}}
+
+{
+    "url": "http://10.0.0.1/"
+}
+
+### Reject internal hostname
+
+POST {{baseUrl}}/resources/metadata
+Content-Type: application/json
+Authorization: Bearer {{accessToken}}
+
+{
+    "url": "http://my-internal-server/"
+}
+
+### Handle unreachable upstream host
+
+POST {{baseUrl}}/resources/metadata
+Content-Type: application/json
+Authorization: Bearer {{accessToken}}
+
+{
+    "url": "https://this-domain-should-not-exist-987654321.example/"
+}
+
+### Reject non-HTML upstream response
+
+POST {{baseUrl}}/resources/metadata
+Content-Type: application/json
+Authorization: Bearer {{accessToken}}
+
+{
+    "url": "https://httpbin.org/json"
+}
+
+### Retrieve metadata through a redirect
+
+POST {{baseUrl}}/resources/metadata
+Content-Type: application/json
+Authorization: Bearer {{accessToken}}
+
+{
+    "url": "http://example.com/"
+}
+
+### Reject redirect to localhost
+
+POST {{baseUrl}}/resources/metadata
+Content-Type: application/json
+Authorization: Bearer {{accessToken}}
+
+{
+    "url": "https://httpbin.org/redirect-to?url=http%3A%2F%2F127.0.0.1%2F"
+}

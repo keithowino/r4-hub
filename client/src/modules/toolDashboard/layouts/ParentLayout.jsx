@@ -2,29 +2,19 @@ import { Outlet } from "react-router-dom";
 import { useState } from "react";
 import { SidebarInset, SidebarProvider } from "@/components/ui/sidebar";
 import {
+    AddResourceModal,
     ToolDashboardLeftPanel,
     ToolDashboardNavbar,
     ToolDashboardRightPanel,
     ToolDashboardRightPanelSheet,
 } from "../components/index.js";
 import useResources from "@/hooks/useResources.js";
-// import AddResourceModal from "./common/modals/AddResourceModal";
-// import { useCommon } from "../lib/context/CommonContext";
-
-// Cleanup. You can delete the demo files the CLI generated: sidebar-left, sidebar-right, nav-*, team-switcher, calendars, date-picker and nav-user. Keep ui/sidebar, ui/breadcrumb, ui/separator and ui/sheet, which we now use.
-// Dark mode. I used theme tokens (bg-muted/50, text-muted-foreground, border-border) in place of hardcoded #1e2330, text-gray-* and text-white. The light theme now works in these panels, and the sidebar picks up your --sidebar-* variables.
-// Dropped or fixed in passing:
-// The folder expand/collapse state is gone, since it never rendered anything.
-// The unused activeFilter and setSearch are removed.
-// getCatColor returns Tailwind gradient classes, not colors, so the old style={{ background: c }} never worked. It's now bg-linear-to-br ${c}.
-// The right panel's stat grid now renders all four stats; the original had a "…other stat cards" placeholder.
-// Mobile. Mobile navigation tabs are replaced by the sidebar sheet. The SidebarTrigger also handles desktop collapse and Ctrl/Cmd+B.
-// API check. I assumed the base-mira style uses the render prop, which matches your ProfileDropdown. If SidebarMenuButton complains, check the generated ui/sidebar.jsx for whether it expects render or asChild.
+import { useCommon } from "@/platform/index.js";
+import ModalRef from "../components/modals/ModalRef.jsx";
 
 const ParentLayout = () => {
-    // const { isAddResModalOpen, setIsAddResModalOpen } = useCommon();
-    // const { resources = [], createResource } = useResources();
-    const { resources = [], stats } = useResources();
+    const { isAddResModalOpen, setIsAddResModalOpen } = useCommon();
+    const { createResource, resources = [], stats } = useResources();
 
     /**
      * Only the right-panel sheet (< lg) needs local state; SidebarProvider
@@ -54,7 +44,12 @@ const ParentLayout = () => {
                 resources={resources}
             />
 
-            {/* <AddResourceModal
+            <AddResourceModal
+                isOpen={isAddResModalOpen}
+                onClose={() => setIsAddResModalOpen(false)}
+                onSave={createResource}
+            />
+            {/* <ModalRef
                 isOpen={isAddResModalOpen}
                 onClose={() => setIsAddResModalOpen(false)}
                 onSave={createResource}

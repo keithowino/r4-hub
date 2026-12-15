@@ -57,13 +57,13 @@ class ResourceService {
          * We could access its elements using: (entry) => entry[1] !== ""
          * But destructuring makes it more readable: ([key, value]) => ...
          * Here, we use: ([, value]) => ...
-         * 
+         *
          * The comma before value means: - Ignore the first element (key).
-         * 
+         *
          * --------------------------------------------------
-         * 
+         *
          * Object.fromEntries()
-         * 
+         *
          * After filtering, we have an array of key-value pairs.
          * However, Axios expects an object for its params configuration.
          * This is where Object.fromEntries() comes in.
@@ -89,6 +89,23 @@ class ResourceService {
         }
 
         return resources;
+    }
+
+    /**
+     * Retrieve metadata from a source URL.
+     *
+     * This endpoint retrieves website metadata without creating
+     * a Resource in the user's collection.
+     *
+     * @param {string} url - Source URL.
+     * @returns {Promise<Object>}
+     */
+    async getResourceMetadata(url) {
+        const response = await request.post("/resources/metadata", {
+            url,
+        });
+
+        return getResponseData(response, "retrieve resource metadata");
     }
 
     /**

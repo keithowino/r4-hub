@@ -9,8 +9,8 @@ const PageTracker = () => {
     const location = useLocation();
 
     useEffect(() => {
-        // Track page view on route change
-        trackPageView(location.pathname, document.title);
+      /** Track page view on route change */
+      trackPageView(location.pathname, document.title);
     }, [location]);
 
     return null;

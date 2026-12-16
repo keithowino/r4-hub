@@ -34,14 +34,50 @@ import { sandboxRoutes as labRoutes } from "@/modules/administration/index.js";
  * losing their context.
  */
 
-//  // The routes that were loaded lazily in the previous build
-// const Home = lazy(() => import("./pages/Home"));
-// const Dashboard = lazy(() => import("./pages/Dashboard"));
+/**
+|--------------------------------------------------
+| #### Why are the import written this way?
+|
+| The familiar page import that i usually implement 
+| uses a named export:
+|
+| import { LandingPage } from "../pages/index.js";
+|
+| However, React.lazy() expects the dynamically 
+| imported module to provide a default export.
+|
+| This adaptation:
+|
+| ```jsx
+| .then((module) => ({default: module.LandingPage}))
+| ```
+|--------------------------------------------------
+|
+| If i am to using a page barrel such as:
+|
+| ```js
+| export { LandingPage } from "./LandingPage.jsx";
+| ```
+|
+| I was recommended to use this syntax:
+|
+| ```jsx
+| const LandingPage = lazy(() =>
+|     import("../pages/index.js").then((module) => ({
+|         default: module.LandingPage,
+|     })),
+| );
+| ```
+|
+| But if the actual page file contains the intended 
+| default export, the it can be imported directly as 
+| we have done.
+|--------------------------------------------------
+*/
+
+// The remaining routes that have not yet been, that were loaded lazily in the previous build
 // const Favorites = lazy(() => import("./pages/Favorites"));
 // const Categories = lazy(() => import("./pages/Categories"));
-// const Login = lazy(() => import("./pages/auth/Login"));
-// const Register = lazy(() => import("./pages/auth/Register"));
-// const Profile = lazy(() => import("./pages/Profile"));
 
 function ApplicationRoutes() {
     return useRoutes([

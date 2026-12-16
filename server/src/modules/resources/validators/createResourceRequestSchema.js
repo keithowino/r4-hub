@@ -1,6 +1,7 @@
 import { z } from "zod";
 
 import {
+    isSingleEmoji,
     RESOURCE_CATEGORY_STATUS,
     RESOURCE_CATEGORY_STATUS_VALUES,
     urlSchema,
@@ -8,13 +9,18 @@ import {
 
 const createResourceRequestSchema = z
     .object({
+        url: urlSchema,
+
         title: z
             .string()
             .trim()
             .min(1, "Title is required.")
             .max(100, "Title cannot exceed 100 characters."),
 
-        url: urlSchema,
+        icon: z
+            .string()
+            .refine(isSingleEmoji, "Icon must be a single emoji.")
+            .default("🔗"),
 
         category: z
             .enum([...RESOURCE_CATEGORY_STATUS_VALUES])
@@ -31,8 +37,6 @@ const createResourceRequestSchema = z
             .trim()
             .max(500, "Notes cannot exceed 500 characters.")
             .default(""),
-
-        icon: z.string().max(2, "Icon must be a single emoji.").default("🔗"),
     })
     .strict();
 

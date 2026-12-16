@@ -1,5 +1,6 @@
 import mongoose from "mongoose";
 import {
+    isSingleEmoji,
     RESOURCE_CATEGORY_STATUS,
     RESOURCE_CATEGORY_STATUS_VALUES,
     RESOURCE_STATUS,
@@ -10,6 +11,12 @@ const { Schema, model, models } = mongoose;
 
 const resourceSchema = new Schema(
     {
+        url: {
+            type: String,
+            required: [true, "URL is required"],
+            trim: true,
+        },
+
         title: {
             type: String,
             required: [true, "Title is required"],
@@ -17,10 +24,19 @@ const resourceSchema = new Schema(
             maxlength: [100, "Title cannot exceed 100 characters"],
         },
 
-        url: {
+        /**
+         * A resource icon must contain exactly one emoji grapheme.
+         *
+         * Grapheme validation supports compound emoji sequences
+         * that may contain multiple UTF-16 code units.
+         */
+        icon: {
             type: String,
-            required: [true, "URL is required"],
-            trim: true,
+            default: "🔗",
+            validate: {
+                validator: isSingleEmoji,
+                message: "Icon must be a single emoji.",
+            },
         },
 
         category: {
@@ -46,19 +62,6 @@ const resourceSchema = new Schema(
             trim: true,
             default: "",
             maxlength: [500, "Notes cannot exceed 500 characters"],
-        },
-
-        /**
-         * field has a maximum length of two JavaScript string
-         * code units. We have preserved that behavior for
-         * compatibility. Some multi-code-point emoji can exceed
-         * that limit, so we can revisit the validation rule
-         * separately if you want broader emoji support.
-         */
-        icon: {
-            type: String,
-            default: "🔗",
-            maxlength: [2, "Icon must be a single emoji"],
         },
 
         favicon: {

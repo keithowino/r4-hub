@@ -1,9 +1,12 @@
 import { cn } from "@/lib/utils";
+import { forwardRef } from "react";
 
-export function Container({ children, className = "" }) {
+const Container = forwardRef(function Container({ children, className = "" }, ref) {
     return (
-        <div className={cn("container mx-auto", "px-6", ":px-10", className)}>
-            {children}
-        </div>
+      <div ref={ref} className={cn("container mx-auto space-y-5", "px-6", "lg:px-10", className)}>
+        {children}
+      </div>
     );
-}
+});
+
+export default Container;

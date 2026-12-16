@@ -2,60 +2,78 @@ import { Outlet } from "react-router-dom";
 import { useState } from "react";
 import { SidebarInset, SidebarProvider } from "@/components/ui/sidebar";
 import {
-    AddResourceModal,
-    ToolDashboardLeftPanel,
-    ToolDashboardNavbar,
-    ToolDashboardRightPanel,
-    ToolDashboardRightPanelSheet,
+  AddResourceModal,
+  ToolDashboardLeftPanel,
+  ToolDashboardNavbar,
+  ToolDashboardRightPanel,
+  ToolDashboardRightPanelSheet,
 } from "../components/index.js";
 import useResources from "@/hooks/useResources.js";
 import { useCommon } from "@/platform/index.js";
-import ModalRef from "../components/modals/ModalRef.jsx";
 
 const ParentLayout = () => {
-    const { isAddResModalOpen, setIsAddResModalOpen } = useCommon();
-    const { createResource, resources = [], stats } = useResources();
+  const { isAddResModalOpen, setIsAddResModalOpen } = useCommon();
+  const { createResource, resources = [], stats, updateResource } = useResources();
 
-    /**
-     * Only the right-panel sheet (< lg) needs local state; SidebarProvider
-     * owns the left one
-     */
-    const [isRightPanelOpen, setIsRightPanelOpen] = useState(false);
+  const [editingResource, setEditingResource] = useState(null);
 
-    return (
-        <SidebarProvider>
-            <ToolDashboardLeftPanel resources={resources} />
+  const handleEditResource = (resource) => {
+    setIsAddResModalOpen(false);
+    setEditingResource(resource);
+  };
 
-            <SidebarInset>
-                <ToolDashboardNavbar
-                    setIsSearchOpen={() => {}}
-                    onOpenRightPanel={() => setIsRightPanelOpen(true)}
-                />
-                <div className="flex flex-1 flex-col p-4 lg:p-6 xl:p-8">
-                    <Outlet />
-                </div>
-            </SidebarInset>
+  const handleCloseResourceModal = () => {
+    setEditingResource(null);
+    setIsAddResModalOpen(false);
+  };
 
-            <ToolDashboardRightPanel stats={stats} resources={resources} />
-            <ToolDashboardRightPanelSheet
-                open={isRightPanelOpen}
-                onOpenChange={setIsRightPanelOpen}
-                stats={stats}
-                resources={resources}
-            />
+  const handleSaveResource = async (resourceData) => {
+    if (editingResource) {
+      await updateResource({
+        resourceId: editingResource.id,
+        resourceData,
+      });
+    } else {
+      await createResource(resourceData);
+    }
+  };
 
-            <AddResourceModal
-                isOpen={isAddResModalOpen}
-                onClose={() => setIsAddResModalOpen(false)}
-                onSave={createResource}
-            />
-            {/* <ModalRef
-                isOpen={isAddResModalOpen}
-                onClose={() => setIsAddResModalOpen(false)}
-                onSave={createResource}
-            /> */}
-        </SidebarProvider>
-    );
+  /**
+   * Only the right-panel sheet (< lg) needs local state; SidebarProvider
+   * owns the left one
+   */
+  const [isRightPanelOpen, setIsRightPanelOpen] = useState(false);
+
+  return (
+    <SidebarProvider>
+      <ToolDashboardLeftPanel resources={resources} />
+
+      <SidebarInset>
+        <ToolDashboardNavbar
+          setIsSearchOpen={() => {}}
+          onOpenRightPanel={() => setIsRightPanelOpen(true)}
+        />
+        <div className="flex flex-1 flex-col p-4 lg:p-6 xl:p-8">
+          <Outlet context={{ onEditResource: handleEditResource }} />
+        </div>
+      </SidebarInset>
+
+      <ToolDashboardRightPanel stats={stats} resources={resources} />
+      <ToolDashboardRightPanelSheet
+        open={isRightPanelOpen}
+        onOpenChange={setIsRightPanelOpen}
+        stats={stats}
+        resources={resources}
+      />
+
+      <AddResourceModal
+        isOpen={isAddResModalOpen || Boolean(editingResource)}
+        onClose={handleCloseResourceModal}
+        onSave={handleSaveResource}
+        editingResource={editingResource}
+      />
+    </SidebarProvider>
+  );
 };
 
 export default ParentLayout;

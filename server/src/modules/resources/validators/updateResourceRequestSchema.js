@@ -1,9 +1,11 @@
 import { z } from "zod";
 
-import { RESOURCE_CATEGORY_STATUS_VALUES, urlSchema } from "../../../app/index.js";
+import { isSingleEmoji, RESOURCE_CATEGORY_STATUS_VALUES, urlSchema } from "../../../app/index.js";
 
 const updateResourceRequestSchema = z
     .object({
+        url: urlSchema.optional(),
+
         title: z
             .string()
             .trim()
@@ -11,7 +13,10 @@ const updateResourceRequestSchema = z
             .max(100, "Title cannot exceed 100 characters.")
             .optional(),
 
-        url: urlSchema.optional(),
+        icon: z
+            .string()
+            .refine(isSingleEmoji, "Icon must be a single emoji.")
+            .optional(),
 
         category: z.enum([...RESOURCE_CATEGORY_STATUS_VALUES]).optional(),
 
@@ -26,8 +31,6 @@ const updateResourceRequestSchema = z
             .trim()
             .max(500, "Notes cannot exceed 500 characters.")
             .optional(),
-
-        icon: z.string().max(2, "Icon must be a single emoji.").optional(),
     })
     .strict()
     .refine((data) => Object.keys(data).length > 0, {

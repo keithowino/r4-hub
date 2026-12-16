@@ -24,3 +24,7 @@ Step Implementation Verification
 6 Frontend integration Automatic title population
 
 ---
+
+When it comes to it, i'll have to question myself, what are categories in terms of the resources.
+
+---

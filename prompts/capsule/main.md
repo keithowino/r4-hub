@@ -12,6 +12,16 @@ The backend logic for the archiving of resources was implemented + it's frontend
 
 ---
 
+## Revamp strategy
+
+✅ Import from browser bookmarks
+Export bookmarks as HTML, then import into your app.
+
+✅ One-click copy to clipboard
+For API keys or commands you use often.
+
+---
+
 We may proceed to REST tests, in each test give me the complete REST example.
 
 Tests ... all passed successfully and or returned the expected responses.

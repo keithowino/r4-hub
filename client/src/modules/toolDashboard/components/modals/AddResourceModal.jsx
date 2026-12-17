@@ -30,6 +30,33 @@ import { useCommon } from "@/platform";
 import { createResourceRequestSchema } from "../../validators/index.js";
 import ResourceEmojiPickerField from "./ResourceEmojiPickerField.jsx";
 import ResourceTextField from "./ResourceTextField.jsx";
+import { Separator } from "@/components/ui/separator.jsx";
+import { FeatureGrid } from "@/components/ui/custom/layouts/index.js";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip.jsx";
+
+/**
+ * ----------------------------------------------------------
+ * * Important consideration: concurrent requests
+ * ----------------------------------------------------------
+ *
+ * There is one subtle issue worth addressing before we consider.
+ *  - Your URL field uses:
+ *
+ * ```js
+ * onChangeDebounceMs: 700,
+ * ```
+ *
+ * Suppose the user enters URL A, then quickly changes it to URL B.
+ * Both metadata requests could run concurrently. Your existing
+ * URL comparison prevents the response for A from overwriting B's title.
+ * However, there is a separate loading-state issue: request A might
+ * finish while request B is still running, causing the loader to
+ * disappear prematurely.
+ *
+ * We can address this with a request identifier in a subsequent
+ * refinement if necessary. I would avoid adding unnecessary
+ * complexity before verifying the basic integration.
+ */
 
 const TITLE_MAX = 100;
 
@@ -50,7 +77,15 @@ const titleFromHostname = (url) =>
     .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
     .join(" ");
 
-/** Asks our backend for the page title, falling back to the hostname. */
+/**
+ * -----------------------------------------------------------
+ * Auto-fetch title from URL
+ * -----------------------------------------------------------
+ *
+ * Retrieves page metadata through our authenticated backend,
+ * falling back to the hostname instead of relying on an external
+ * browser-side CORS proxy.
+ */
 const fetchPageTitle = async (url) => {
   try {
     const metadata = await resourceService.getResourceMetadata(url);
@@ -65,8 +100,9 @@ export default function AddResourceModal({ isOpen, onClose, onSave, editingResou
   const isMobile = useIsMobile();
 
   /**
-   * Remember which resource the drawer was opened for, so the content
-   * does not flip to "Add" while the close animation is running.
+   * Remember which resource the drawer was opened for, so
+   * the content does not flip to "Add" while the close
+   * animation is running.
    */
   const [resource, setResource] = useState(editingResource);
   if (isOpen && resource !== editingResource) setResource(editingResource);
@@ -79,19 +115,21 @@ export default function AddResourceModal({ isOpen, onClose, onSave, editingResou
       showSwipeHandle={isMobile}
     >
       <DrawerContent className="data-[swipe-axis=x]:w-full data-[swipe-axis=x]:sm:max-w-md data-[swipe-axis=y]:max-h-[92dvh]">
-        <DrawerHeader className="flex-row items-start justify-between gap-4 border-b text-left">
+        <DrawerHeader className="flex-row items-start justify-between gap-4 text-left py-2">
           <div className="space-y-1 text-left">
-            <DrawerTitle className="font-heading text-lg">
+            <DrawerTitle className="text-lg">
               {resource ? "Edit resource" : "Add resource"}
             </DrawerTitle>
             <DrawerDescription>
               {resource ? "Update the saved details." : "Paste a link and we’ll suggest a title."}
             </DrawerDescription>
           </div>
-          <DrawerClose render={<Button variant="ghost" size="icon" aria-label="Close" />}>
+          <DrawerClose render={<Button size="icon" aria-label="Close" />}>
             <X />
           </DrawerClose>
         </DrawerHeader>
+
+        <Separator />
 
         {/* Mounted per resource, so no reset effect is needed. */}
         <ResourceForm
@@ -171,6 +209,7 @@ function ResourceForm({ resource, autoFocus, onClose, onSave }) {
 
   return (
     <form
+      id="create-resource-form"
       noValidate
       className="flex min-h-0 flex-1 flex-col"
       onSubmit={(event) => {
@@ -197,7 +236,7 @@ function ResourceForm({ resource, autoFocus, onClose, onSave }) {
             }}
           />
 
-          <div className="grid grid-cols-[auto_1fr] items-start gap-3">
+          <FeatureGrid columns={"autoStart"}>
             <ResourceEmojiPickerField form={form} />
             <ResourceTextField
               fieldName="title"
@@ -208,7 +247,7 @@ function ResourceForm({ resource, autoFocus, onClose, onSave }) {
               required
               maxLength={TITLE_MAX}
             />
-          </div>
+          </FeatureGrid>
 
           <form.Field name="category">
             {(field) => {
@@ -216,7 +255,34 @@ function ResourceForm({ resource, autoFocus, onClose, onSave }) {
 
               return (
                 <Field data-invalid={isInvalid}>
-                  <FieldLabel htmlFor="resource-category">Category</FieldLabel>
+                  <FieldLabel htmlFor="resource-category">
+                    Category{" "}
+                    <Tooltip>
+                      <TooltipTrigger
+                        render={
+                          <span aria-hidden="true" className="text-destructive">
+                            *
+                          </span>
+                        }
+                      />
+                      <TooltipContent>
+                        <p>Required input</p>
+                      </TooltipContent>
+                    </Tooltip>
+                  </FieldLabel>
+
+                  {/**
+                   * `onValueChange` is deliberately used here rather
+                   * than `onChange`.
+                   *
+                   * It is not using a regular input component.
+                   * `onChange` handler from an iInput component receive
+                   * DOM events, which is why the `eventOrValue` conversion is
+                   * necessary there.
+                   *
+                   * A shadcn Select is different. Its `onValueChange` callback
+                   * provides the selected value directly.
+                   */}
                   <Select
                     value={field.state.value}
                     onValueChange={field.handleChange}
@@ -266,7 +332,9 @@ function ResourceForm({ resource, autoFocus, onClose, onSave }) {
         </FieldGroup>
       </div>
 
-      <DrawerFooter className="border-t">
+      <Separator />
+
+      <DrawerFooter  className="py-2">
         {submitError && <FormError clearError={setSubmitError}>{submitError}</FormError>}
         <div className="flex justify-end gap-2">
           <Button type="button" variant="outline" onClick={onClose}>

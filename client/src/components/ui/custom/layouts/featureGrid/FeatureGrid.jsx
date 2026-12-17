@@ -12,6 +12,8 @@ export default function FeatureGrid({ children, columns = 3, view = "grid", clas
     autoFill: "grid-cols-[repeat(auto-fill,minmax(min(100%,13rem),1fr))]",
 
     autoFit: "grid-cols-[repeat(auto-fit,minmax(200px,1fr))]",
+
+    autoStart: "grid-cols-[auto_1fr] items-start",
   };
 
   const gridCols = columnLayouts[columns] ?? columnLayouts[3];

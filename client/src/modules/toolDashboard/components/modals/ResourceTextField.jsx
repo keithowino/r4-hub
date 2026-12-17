@@ -5,6 +5,7 @@ import {
   InputGroupInput,
   InputGroupTextarea,
 } from "@/components/ui/input-group";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { Loader2 } from "lucide-react";
 
 export default function ResourceTextField({
@@ -37,11 +38,20 @@ export default function ResourceTextField({
         return (
           <Field data-invalid={isInvalid} className={className}>
             <FieldLabel htmlFor={id}>
-              {label}
+              {label}{" "}
               {required && (
-                <span aria-hidden="true" className="text-destructive">
-                  *
-                </span>
+                <Tooltip>
+                  <TooltipTrigger
+                    render={
+                      <span aria-hidden="true" className="text-destructive">
+                        *
+                      </span>
+                    }
+                  />
+                  <TooltipContent>
+                    <p>Required input</p>
+                  </TooltipContent>
+                </Tooltip>
               )}
             </FieldLabel>
 

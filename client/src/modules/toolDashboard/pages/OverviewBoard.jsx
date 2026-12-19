@@ -22,7 +22,8 @@ const OverviewBoard = () => {
   const { onEditResource } = useOutletContext();
   const { user } = useIdentity();
   const [searchTerm, setSearchTerm] = useState("");
-  const [selectedFilter, setSelectedFilter] = useState("All");
+  const [category, setCategory] = useState(null);
+
   const [viewMode, setViewMode] = useState("grid");
   const [sortBy, setSortBy] = useState("recent");
   const [debouncedSearch, setDebouncedSearch] = useState("");
@@ -36,7 +37,6 @@ const OverviewBoard = () => {
     toggleFavorite,
     deleteResource,
     incrementVisit,
-    refetch,
   } = useResources({ search: debouncedSearch });
 
   /** Debounce the API search */
@@ -75,13 +75,10 @@ const OverviewBoard = () => {
   /** Ensure resources is always an array before filtering */
   const safeResources = Array.isArray(resources) ? resources : [];
 
-  /** Filter resources */
   const filteredResources = safeResources.filter((resource) => {
-    if (selectedFilter === "All") return true;
-    return resource.category === selectedFilter;
+    return !category || resource.category === category;
   });
 
-  /** Sort resources */
   const sortedResources = [...filteredResources].sort((a, b) => {
     if (sortBy === "recent") {
       return new Date(b.createdAt || 0) - new Date(a.createdAt || 0);
@@ -98,7 +95,6 @@ const OverviewBoard = () => {
       />
 
       <div className="max-w-full">
-        {/* Search */}
         <div className="mb-8">
           <SearchBar
             value={searchTerm}
@@ -107,20 +103,17 @@ const OverviewBoard = () => {
           />
         </div>
 
-        {/* Quick Access */}
         <QuickAccess resources={sortedResources} onVisit={incrementVisit} />
 
-        {/* Filters */}
         <ResourceFilters
-          selectedFilter={selectedFilter}
-          onFilterChange={setSelectedFilter}
+          category={category}
+          onCategoryChange={setCategory}
           viewMode={viewMode}
           onViewModeChange={setViewMode}
           sortBy={sortBy}
           onSortChange={setSortBy}
         />
 
-        {/* Resource Grid */}
         <ResourceGrid
           resources={sortedResources}
           onFavorite={toggleFavorite}
@@ -129,11 +122,11 @@ const OverviewBoard = () => {
           onVisit={incrementVisit}
           viewMode={viewMode}
           isLoading={isLoading}
-          isFiltered={Boolean(debouncedSearch) || selectedFilter !== "All"}
+          isFiltered={Boolean(debouncedSearch) || category !== null}
           onClearFilters={() => {
             setSearchTerm("");
             setDebouncedSearch("");
-            setSelectedFilter("All");
+            setCategory(null);
           }}
         />
       </div>

@@ -1,9 +1,11 @@
 /**
- * Later this will possibly compose providers such as:
  * - Authentication
- * - API
  * - Query client
  * - Theme
+ * 
+ * Later i may as well introduce providers such as:
+ * 
+ * - API
  * - Notifications
  * - Localization
  */
@@ -94,16 +96,16 @@ const queryClient = new QueryClient({
 */
 export function AppProviders({ children }) {
 	return (
-        <ThemeProvider>
-            <IdentityProvider>
-                <QueryClientProvider client={queryClient}>
-                    <HelmetProvider>
-                        <CommonProvider>
-                            <TooltipProvider>{children}</TooltipProvider>
-                        </CommonProvider>
-                    </HelmetProvider>
-                </QueryClientProvider>
-            </IdentityProvider>
-        </ThemeProvider>
-    );
+    <ThemeProvider>
+      <IdentityProvider>
+        <QueryClientProvider client={queryClient}>
+          <HelmetProvider>
+            <CommonProvider>
+              <TooltipProvider>{children}</TooltipProvider>
+            </CommonProvider>
+          </HelmetProvider>
+        </QueryClientProvider>
+      </IdentityProvider>
+    </ThemeProvider>
+  );
 }

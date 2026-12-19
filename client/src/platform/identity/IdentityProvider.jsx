@@ -396,7 +396,7 @@ export function IdentityProvider({ children }) {
             const savedTheme = result?.appearance?.theme;
 
             if (isValidTheme(savedTheme)) {
-                setTheme(savedTheme);
+              setTheme(savedTheme);
             }
 
             return result;

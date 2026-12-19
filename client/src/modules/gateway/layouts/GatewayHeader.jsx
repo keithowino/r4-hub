@@ -11,145 +11,145 @@ import ThemeToggler from "@/components/custom/ThemeToggler";
 
 // Shared link styles (replace styles.btnGhost / styles.btnPrimary)
 const ghostLink =
-    "rounded-lg border border-border px-4 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-accent hover:text-accent-foreground";
+  "rounded-lg border border-border px-4 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-accent hover:text-accent-foreground";
 const primaryLink =
-    "rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90";
+  "rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90";
 
 const GatewayHeader = () => {
-    const { isAuthenticated } = useIdentity();
-    const signOut = useSignOut();
-    const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-    const { metadata } = platformData;
+  const { isAuthenticated } = useIdentity();
+  const signOut = useSignOut();
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const { metadata } = platformData;
 
-    const closeMobileMenu = () => setIsMobileMenuOpen(false);
+  const closeMobileMenu = () => setIsMobileMenuOpen(false);
 
-    // Close on Escape + lock page scroll while the drawer is open
-    useEffect(() => {
-        if (!isMobileMenuOpen) return;
-        const onKey = (e) => e.key === "Escape" && setIsMobileMenuOpen(false);
-        document.addEventListener("keydown", onKey);
-        const prev = document.body.style.overflow;
-        document.body.style.overflow = "hidden";
-        return () => {
-            document.removeEventListener("keydown", onKey);
-            document.body.style.overflow = prev;
-        };
-    }, [isMobileMenuOpen]);
+  // Close on Escape + lock page scroll while the drawer is open
+  useEffect(() => {
+    if (!isMobileMenuOpen) return;
+    const onKey = (e) => e.key === "Escape" && setIsMobileMenuOpen(false);
+    document.addEventListener("keydown", onKey);
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.body.style.overflow = prev;
+    };
+  }, [isMobileMenuOpen]);
 
-    return (
+  return (
+    <>
+      <nav className="relative z-10 flex w-full items-center justify-between border-b border-border px-4 py-4 sm:px-6 md:px-10 md:py-5">
+        <Logo />
+
+        {/* Desktop navigation */}
+        <div className="hidden items-center gap-3 md:flex">
+          {isAuthenticated ? (
+            <div className="flex gap-4 items-center justify-center">
+              <DashboardRedirect />
+              <ThemeToggler />
+              <ProfileDropdown />
+            </div>
+          ) : (
+            <>
+              <ThemeToggler />
+              <Link to="/login" className={ghostLink}>
+                Sign in
+              </Link>
+              <Link to="/register" className={primaryLink}>
+                Get started
+              </Link>
+            </>
+          )}
+        </div>
+
+        {/* Mobile: theme toggle + hamburger (toggle was unreachable on mobile before) */}
+        <div className="flex items-center gap-2 md:hidden">
+          <ThemeToggler />
+          <Button
+            size="icon"
+            onClick={() => setIsMobileMenuOpen((o) => !o)}
+            className="size-8 shrink-0"
+            aria-label="Toggle menu"
+            aria-expanded={isMobileMenuOpen}
+          >
+            {isMobileMenuOpen ? <X /> : <Menu />}
+          </Button>
+        </div>
+      </nav>
+
+      {/* Mobile menu: slide in from right */}
+      {isMobileMenuOpen && (
         <>
-            <nav className="relative z-10 flex w-full items-center justify-between border-b border-border px-4 py-4 sm:px-6 md:px-10 md:py-5">
-                <Logo />
+          <div
+            className="fixed inset-0 z-40 bg-black/60 backdrop-blur-sm md:hidden"
+            onClick={closeMobileMenu}
+            aria-hidden="true"
+          />
 
-                {/* Desktop navigation */}
-                <div className="hidden items-center gap-3 md:flex">
-                    {isAuthenticated ? (
-                        <div className="flex gap-4 items-center justify-center">
-                            <DashboardRedirect />
-                            <ThemeToggler />
-                            <ProfileDropdown />
-                        </div>
-                    ) : (
-                        <>
-                            <ThemeToggler />
-                            <Link to="/login" className={ghostLink}>
-                                Sign in
-                            </Link>
-                            <Link to="/register" className={primaryLink}>
-                                Get started
-                            </Link>
-                        </>
-                    )}
-                </div>
+          <aside className="fixed right-0 top-0 z-50 h-full w-72 max-w-[85vw] animate-slide-in border-l border-border bg-background p-6 md:hidden">
+            <div className="mb-8 flex items-center justify-between">
+              <Logo size="md" />
+              <Button
+                size="icon"
+                onClick={closeMobileMenu}
+                className="size-8 shrink-0"
+                aria-label="Close menu"
+              >
+                <X />
+              </Button>
+            </div>
 
-                {/* Mobile: theme toggle + hamburger (toggle was unreachable on mobile before) */}
-                <div className="flex items-center gap-2 md:hidden">
-                    <ThemeToggler />
-                    <Button
-                        size="icon"
-                        onClick={() => setIsMobileMenuOpen((o) => !o)}
-                        className="size-8 shrink-0"
-                        aria-label="Toggle menu"
-                        aria-expanded={isMobileMenuOpen}
-                    >
-                        {isMobileMenuOpen ? <X /> : <Menu />}
-                    </Button>
-                </div>
-            </nav>
-
-            {/* Mobile menu: slide in from right */}
-            {isMobileMenuOpen && (
+            <div className="flex flex-col gap-3">
+              {isAuthenticated ? (
                 <>
-                    <div
-                        className="fixed inset-0 z-40 bg-black/60 backdrop-blur-sm md:hidden"
-                        onClick={closeMobileMenu}
-                        aria-hidden="true"
-                    />
-
-                    <aside className="fixed right-0 top-0 z-50 h-full w-72 max-w-[85vw] animate-slide-in border-l border-border bg-background p-6 md:hidden">
-                        <div className="mb-8 flex items-center justify-between">
-                            <Logo size="md" />
-                            <Button
-                                size="icon"
-                                onClick={closeMobileMenu}
-                                className="size-8 shrink-0"
-                                aria-label="Close menu"
-                            >
-                                <X />
-                            </Button>
-                        </div>
-
-                        <div className="flex flex-col gap-3">
-                            {isAuthenticated ? (
-                                <>
-                                    <Link
-                                        to="/overview"
-                                        onClick={closeMobileMenu}
-                                        className="w-full rounded-lg bg-primary px-4 py-3 text-center font-medium text-primary-foreground transition-colors hover:bg-primary/90"
-                                    >
-                                        Dashboard →
-                                    </Link>
-                                    <button
-                                        type="button"
-                                        onClick={() => {
-                                            signOut();
-                                            closeMobileMenu();
-                                        }}
-                                        className="w-full rounded-lg border border-border px-4 py-3 text-center text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
-                                    >
-                                        Sign Out
-                                    </button>
-                                </>
-                            ) : (
-                                <>
-                                    <Link
-                                        to="/login"
-                                        onClick={closeMobileMenu}
-                                        className="w-full rounded-lg border border-border px-4 py-3 text-center text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
-                                    >
-                                        Sign In
-                                    </Link>
-                                    <Link
-                                        to="/register"
-                                        onClick={closeMobileMenu}
-                                        className="w-full rounded-lg bg-primary px-4 py-3 text-center font-medium text-primary-foreground transition-colors hover:bg-primary/90"
-                                    >
-                                        Get Started
-                                    </Link>
-                                </>
-                            )}
-                        </div>
-
-                        <div className="absolute inset-x-6 bottom-6 border-t border-border pt-4">
-                            <p className="text-center text-xs text-muted-foreground">
-                                © {new Date().getFullYear()} {metadata.name}
-                            </p>
-                        </div>
-                    </aside>
+                  <Link
+                    to="/overview"
+                    onClick={closeMobileMenu}
+                    className="w-full rounded-lg bg-primary px-4 py-3 text-center font-medium text-primary-foreground transition-colors hover:bg-primary/90"
+                  >
+                    Dashboard →
+                  </Link>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      signOut();
+                      closeMobileMenu();
+                    }}
+                    className="w-full rounded-lg border border-border px-4 py-3 text-center text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
+                  >
+                    Sign Out
+                  </button>
                 </>
-            )}
+              ) : (
+                <>
+                  <Link
+                    to="/login"
+                    onClick={closeMobileMenu}
+                    className="w-full rounded-lg border border-border px-4 py-3 text-center text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
+                  >
+                    Sign In
+                  </Link>
+                  <Link
+                    to="/register"
+                    onClick={closeMobileMenu}
+                    className="w-full rounded-lg bg-primary px-4 py-3 text-center font-medium text-primary-foreground transition-colors hover:bg-primary/90"
+                  >
+                    Get Started
+                  </Link>
+                </>
+              )}
+            </div>
+
+            <div className="absolute inset-x-6 bottom-6 border-t border-border pt-4">
+              <p className="text-center text-xs text-muted-foreground">
+                © {new Date().getFullYear()} {metadata.name}
+              </p>
+            </div>
+          </aside>
         </>
-    );
+      )}
+    </>
+  );
 };
 
 export default GatewayHeader;

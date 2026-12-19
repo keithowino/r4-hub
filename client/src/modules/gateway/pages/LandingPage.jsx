@@ -175,7 +175,9 @@ const LandingPage = () => {
               <Heading className="relative text-[clamp(1.375rem,4vw,2rem)]">
                 Ready to organize your stack?
               </Heading>
-              <Text className="mb-7">Create a free account and start adding resources in under a minute.</Text>
+              <Text className="mb-7">
+                Create a free account and start adding resources in under a minute.
+              </Text>
               <div className="relative">
                 {isAuthenticated ? (
                   <DashboardRedirect />

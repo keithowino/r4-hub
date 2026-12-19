@@ -5,9 +5,10 @@ import { FeatureGrid } from "@/components/ui/custom/layouts";
 import { Button } from "@/components/ui/button";
 import { useCommon } from "@/platform";
 import { EmptyState } from "@/components/custom/layout/empty/EmptyState";
-import { Bookmark, Plus, SearchX } from "lucide-react";
+import { Bookmark, Heart, Plus, SearchX, Tags } from "lucide-react";
 
 const ResourceGrid = ({
+  caller,
   resources = [],
   onFavorite,
   onEdit, // This was just added
@@ -19,6 +20,34 @@ const ResourceGrid = ({
   onClearFilters,
 }) => {
   const { setIsAddResModalOpen } = useCommon();
+
+  let emptyStateContents;
+
+  switch (caller) {
+    case "MY_FAVORITES":
+      emptyStateContents = {
+        icon: Heart,
+        title: "No favorites yet",
+        description: "Star resources to add them to your favorites.",
+      };
+      break;
+
+    case "AVAILABLE_CATEGORIES":
+      emptyStateContents = {
+        icon: Tags,
+        title: "No resources in this category",
+        description: "Add resources to this category to see them here.",
+      };
+      break;
+
+    default:
+      emptyStateContents = {
+        icon: Bookmark,
+        title: "Your library is empty",
+        description: "Save your first tool, doc or link to see it here.",
+      };
+      break;
+  }
 
   if (isLoading) {
     return (
@@ -53,11 +82,12 @@ const ResourceGrid = ({
       </EmptyState>
     ) : (
       <EmptyState
-        icon={Bookmark}
-        title="Your library is empty"
-        description="Save your first tool, doc or link to see it here."
+        icon={emptyStateContents.icon}
+        title={emptyStateContents.title}
+        description={emptyStateContents.description}
       >
-        {addButton}
+        {/* For now */}
+        {!caller && addButton}
       </EmptyState>
     );
   }

@@ -64,20 +64,6 @@ const NavGroup = ({ label, items }) => {
     );
 };
 
-/**
- * #### Previous state
- *
- * const Sidebar = ({
- *  setSearch,
- *  resources,
- *  favorites,
- *  uniqueCategories,
- *  allTags,
- *  isOpen,
- *  onClose,
- * }) => {}
- *
- */
 const LeftSidebar = ({ resources, ...props }) => {
     const { getCatColor } = useCommon();
 

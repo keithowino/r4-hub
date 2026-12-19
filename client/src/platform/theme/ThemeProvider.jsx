@@ -2,117 +2,97 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import ThemeContext from "./ThemeContext.jsx";
 import { isValidTheme } from "@/lib/utils.js";
 
-/**
- * Local theme state, persisted to localStorage and reflected as the
- * `dark` class on <html>.
- *
- * TODO: Handle "system" properly — react to `prefers-color-scheme`
- * changes while the page is open, not only at mount.
- */
-
 function readStoredTheme(storageKey, defaultTheme) {
-    if (typeof window === "undefined") {
-        return isValidTheme(defaultTheme) ? defaultTheme : "system";
-    }
-
-    try {
-        const stored = window.localStorage.getItem(storageKey);
-
-        if (isValidTheme(stored)) {
-            return stored;
-        }
-    } catch {
-        // Local storage may be unavailable in restricted browser contexts.
-    }
-
+  if (typeof window === "undefined") {
     return isValidTheme(defaultTheme) ? defaultTheme : "system";
+  }
+
+  try {
+    const stored = window.localStorage.getItem(storageKey);
+
+    if (isValidTheme(stored)) {
+      return stored;
+    }
+  } catch {
+    /** Local storage may be unavailable in restricted browser contexts. */
+  }
+
+  return isValidTheme(defaultTheme) ? defaultTheme : "system";
 }
 
 export function ThemeProvider({
-    children,
-    defaultTheme = "dark",
-    storageKey = "r4-hub-ui-theme",
-    ...props
+  children,
+  defaultTheme = "dark",
+  storageKey = "r4-hub-ui-theme",
+  ...props
 }) {
-    // const [theme, setTheme] = useState(
-    //     readStoredTheme(storageKey, defaultTheme),
-    // );
-	const [theme, setThemeState] = useState(() =>
-        readStoredTheme(storageKey, defaultTheme),
-    );
+  const [theme, setThemeState] = useState(() => readStoredTheme(storageKey, defaultTheme));
 
-    /**
-     * Applies the selected theme to local state and local storage.
-     *
-     * The selected value may be "system"; the resolved light/dark
-     * value is applied separately by the theme effect.
-     */
-    const setTheme = useCallback(
-        (nextTheme) => {
-            if (!isValidTheme(nextTheme)) {
-                throw new Error(
-                    'Invalid theme. Expected "light", "dark", or "system".',
-                );
-            }
+  /**
+   * Applies the selected theme to local state and local storage.
+   *
+   * The selected value may be "system"; the resolved light/dark
+   * value is applied separately by the theme effect.
+   */
+  const setTheme = useCallback(
+    (nextTheme) => {
+      if (!isValidTheme(nextTheme)) {
+        throw new Error('Invalid theme. Expected "light", "dark", or "system".');
+      }
 
-            try {
-                window.localStorage.setItem(storageKey, nextTheme);
-            } catch {
-                /** Theme selection should still work if storage is unavailable. */
-            }
+      try {
+        window.localStorage.setItem(storageKey, nextTheme);
+      } catch {
+        /** Theme selection should still work if storage is unavailable. */
+      }
 
-            setThemeState(nextTheme);
-        },
-        [storageKey],
-    );
+      setThemeState(nextTheme);
+    },
+    [storageKey],
+  );
 
-    /**
-     * Applies the selected theme to the document.
-     *
-     * When "system" is selected, subscribe to operating-system
-     * color-scheme changes so the interface updates immediately.
-     */
-    useEffect(() => {
-        const root = window.document.documentElement;
-        const mediaQuery = window.matchMedia("(prefers-color-scheme: dark)");
+  /**
+   * Applies the selected theme to the document.
+   *
+   * When "system" is selected, subscribe to operating-system
+   * color-scheme changes so the interface updates immediately.
+   */
+  useEffect(() => {
+    const root = window.document.documentElement;
+    const mediaQuery = window.matchMedia("(prefers-color-scheme: dark)");
 
-        const applyTheme = () => {
-            root.classList.remove("light", "dark");
+    const applyTheme = () => {
+      root.classList.remove("light", "dark");
 
-            const resolvedTheme =
-                theme === "system"
-                    ? mediaQuery.matches
-                        ? "dark"
-                        : "light"
-                    : theme;
+      const resolvedTheme = theme === "system" ? (mediaQuery.matches ? "dark" : "light") : theme;
 
-            root.classList.add(resolvedTheme);
-        };
+      root.classList.add(resolvedTheme);
+    };
 
-        applyTheme();
+    applyTheme();
 
-        if (theme !== "system") {
-            return undefined;
-        }
+    if (theme !== "system") {
+      return undefined;
+    }
 
-        mediaQuery.addEventListener("change", applyTheme);
+    mediaQuery.addEventListener("change", applyTheme);
 
-        return () => {
-            mediaQuery.removeEventListener("change", applyTheme);
-        };
-    }, [theme]);
+    return () => {
+      mediaQuery.removeEventListener("change", applyTheme);
+    };
+  }, [theme]);
 
-    const value = useMemo(
-        () => ({
-            theme,
-            setTheme,
-        }),
-        [theme, setTheme],
-    );
+  const value = useMemo(
+    () => ({
+      theme,
+      setTheme,
+    }),
+    [theme, setTheme],
+  );
 
-    return (
-        <ThemeContext.Provider {...props} value={value}>
-            {children}
-        </ThemeContext.Provider>
-    );
+  return (
+    <ThemeContext.Provider {...props} value={value}>
+      {children}
+    </ThemeContext.Provider>
+  );
 }

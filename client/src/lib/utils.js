@@ -78,16 +78,8 @@ export function getDestination(location) {
     return `${from.pathname}${from.search ?? ""}${from.hash ?? ""}`;
 }
 
+
+
 export function isValidTheme(theme) {
-    let validateThemeOutput;
-
-    const validateTheme = THEME_OPTIONS.find((item) => item.value === theme);
-
-    if (validateTheme) {
-        validateThemeOutput = true;
-    } else {
-        validateThemeOutput = false;
-    }
-
-    return validateThemeOutput;
+  return THEME_OPTIONS.some((item) => item.value === theme);
 }

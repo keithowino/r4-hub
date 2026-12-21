@@ -6,12 +6,12 @@ import { ScrollToTop } from "@/components/custom/layout/index.js";
 import { ToastContainer } from "react-toastify";
 
 const PageTracker = () => {
-    const location = useLocation();
+    const { pathname } = useLocation();
 
     useEffect(() => {
       /** Track page view on route change */
-      trackPageView(location.pathname, document.title);
-    }, [location]);
+      trackPageView(pathname, document.title);
+    }, [pathname]);
 
     return null;
 };

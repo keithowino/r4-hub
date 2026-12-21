@@ -1,9 +1,8 @@
-import { useCommon } from "@/platform";
+import { getCategory } from "@/platform/index.js";
 import { Avatar, AvatarFallback, AvatarImage } from "../ui/avatar";
 import { cn } from "@/lib/utils";
 
 export const RIcon = ({ resource }) => {
-    const { getCatColor } = useCommon();
 
     return (
         <Avatar className="after:border-none">
@@ -19,7 +18,7 @@ export const RIcon = ({ resource }) => {
                     <span
                         className={cn(
                             "text-base font-bold",
-                            `bg-linear-to-r ${getCatColor(resource.category)} bg-clip-text text-transparent`,
+                            `bg-linear-to-r ${getCategory(resource.category).gradient} bg-clip-text text-transparent`,
                         )}
                     >
                         {resource.title?.slice(0, 2).toUpperCase() || "??"}

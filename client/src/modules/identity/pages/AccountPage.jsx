@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import {
     Camera,
     Mail,
@@ -34,7 +34,7 @@ import { useLocation, useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
 import { Text } from "@/components/ui/typography/Text";
 import Heading from "@/components/ui/typography/Heading";
-import useResources from "@/hooks/useResources";
+import { selectStats, useResourceList } from "@/hooks/resources/index.js";
 
 const profile = {
     firstName: "Linux",
@@ -54,7 +54,9 @@ export default function AccountPage() {
         uploadAvatar,
         user,
     } = useIdentity();
-    const { resources = [], stats } = useResources();
+    const { resources } = useResourceList();
+    const stats = useMemo(() => selectStats(resources), [resources]);
+
 
     // Personal form
     const [form, setForm] = useState({

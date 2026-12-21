@@ -6,6 +6,7 @@
  * adopted it:
  *
  *  - `\client\src\modules\toolDashboard\components\overview\CategoryFilter.jsx`
+ *  - Probably there could be more critical spots, check.
  */
 
 /**

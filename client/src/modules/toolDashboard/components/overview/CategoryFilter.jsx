@@ -6,7 +6,7 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { CATEGORIES, OVERFLOW, PINNED, getCategory } from "@/platform/index.js";
+import { CATEGORIES, OVERFLOW, PINNED } from "@/platform/index.js";
 import { cn } from "@/lib/utils";
 
 /**

@@ -1,15 +1,19 @@
-import useResources from "@/hooks/useResources";
 import { MetaDataInsert } from "@/platform";
 import { Tags } from "lucide-react";
-import { useState } from "react";
 import { CategoryFilter, PageHeader, ResourceGrid } from "../components";
 import { useOutletContext } from "react-router-dom";
+import { useResourceActions, useResourceBrowser } from "@/hooks/resources/index.js";
+
+/** Category is the only filter this page supports */
+const FILTER_KEYS = ["category"];
 
 const Categories = () => {
   const { onEditResource } = useOutletContext();
-  const [selectedCategory, setSelectedCategory] = useState(null);
-  const { resources, isLoading, toggleFavorite, deleteResource, incrementVisit } = useResources({
-    category: selectedCategory,
+
+  const { toggleFavorite, deleteResource, incrementVisit } = useResourceActions();
+
+  const { resources, isLoading, loadFailed, refetch, category, setCategory } = useResourceBrowser({
+    keys: FILTER_KEYS,
   });
 
   return (
@@ -28,13 +32,8 @@ const Categories = () => {
           description="Browse resources by category"
         />
 
-        <CategoryFilter
-          className="mb-6 gap-2"
-          value={selectedCategory}
-          onChange={setSelectedCategory}
-        />
+        <CategoryFilter className="mb-6 gap-2" value={category} onChange={setCategory} />
 
-        {/* Resources */}
         <ResourceGrid
           caller="AVAILABLE_CATEGORIES"
           resources={resources}
@@ -43,6 +42,8 @@ const Categories = () => {
           onDelete={deleteResource}
           onVisit={incrementVisit}
           isLoading={isLoading}
+          isError={loadFailed}
+          onRetry={refetch}
         />
       </div>
     </>

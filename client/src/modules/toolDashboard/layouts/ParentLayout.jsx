@@ -1,5 +1,5 @@
 import { Outlet } from "react-router-dom";
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { SidebarInset, SidebarProvider } from "@/components/ui/sidebar";
 import {
   AddResourceModal,
@@ -8,12 +8,14 @@ import {
   ToolDashboardRightPanel,
   ToolDashboardRightPanelSheet,
 } from "../components/index.js";
-import useResources from "@/hooks/useResources.js";
 import { useCommon } from "@/platform/index.js";
+import { selectStats, useResourceActions, useResourceList } from "@/hooks/resources/index.js";
 
 const ParentLayout = () => {
   const { isAddResModalOpen, setIsAddResModalOpen } = useCommon();
-  const { createResource, resources = [], stats, updateResource } = useResources();
+  const { resources } = useResourceList();
+  const stats = useMemo(() => selectStats(resources), [resources]);
+  const { createResource, updateResource } = useResourceActions();
 
   const [editingResource, setEditingResource] = useState(null);
 

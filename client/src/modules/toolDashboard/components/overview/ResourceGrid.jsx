@@ -5,17 +5,19 @@ import { FeatureGrid } from "@/components/ui/custom/layouts";
 import { Button } from "@/components/ui/button";
 import { useCommon } from "@/platform";
 import { EmptyState } from "@/components/custom/layout/empty/EmptyState";
-import { Bookmark, Heart, Plus, SearchX, Tags } from "lucide-react";
+import { Bookmark, Heart, Plus, SearchX, Tags, TriangleAlert } from "lucide-react";
 
 const ResourceGrid = ({
   caller,
   resources = [],
   onFavorite,
-  onEdit, // This was just added
+  onEdit,
   onDelete,
   onVisit,
   viewMode = "grid",
   isLoading = false,
+  isError = false,
+  onRetry,
   isFiltered = false,
   onClearFilters,
 }) => {
@@ -59,6 +61,22 @@ const ResourceGrid = ({
     );
   }
 
+  if (isError) {
+    return (
+      <EmptyState
+        icon={TriangleAlert}
+        title="Couldn't load your resources"
+        description="Check your connection and try again."
+      >
+        {onRetry && (
+          <Button type="button" variant="outline" onClick={() => onRetry()}>
+            Try again
+          </Button>
+        )}
+      </EmptyState>
+    );
+  }
+
   if (resources.length === 0) {
     const addButton = (
       <Button type="button" onClick={() => setIsAddResModalOpen(true)}>
@@ -99,7 +117,7 @@ const ResourceGrid = ({
           key={resource.id}
           resource={resource}
           onFavorite={onFavorite}
-          onEdit={onEdit} // This was just added
+          onEdit={onEdit}
           onDelete={onDelete}
           onVisit={onVisit}
           viewMode={viewMode}

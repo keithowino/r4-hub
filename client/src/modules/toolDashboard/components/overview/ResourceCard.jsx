@@ -92,7 +92,6 @@ const copyUrl = async (url) => {
   }
 };
 
-// const useResourceHandlers = ({ resource, onFavorite, onEdit, onDelete, onVisit }) => ({
 const useResourceHandlers = ({ resource, onFavorite, onDelete, onVisit }) => ({
   visit: () => {
     trackResourceVisit(resource.title, resource.category);
@@ -103,13 +102,6 @@ const useResourceHandlers = ({ resource, onFavorite, onDelete, onVisit }) => ({
     trackFavoriteToggle(resource.category, !resource.favorite);
     onFavorite?.(resource.id);
   },
-  //   // Just added
-  //   edit: () => {
-  //     /**
-  //      * GPT: Track this event as well and configure what else should
-  //      * be happen in this function.
-  //      */
-  //   },
   remove: () => {
     trackResourceDeleted(resource.category);
     onDelete?.(resource.id);
@@ -123,8 +115,8 @@ const IconAction = ({ label, onClick, children, className }) => (
         <Button
           type="button"
           variant="ghost"
-          size="icon-sm"
-          //   size="icon"
+          // size="icon-sm"
+          size="icon"
           aria-label={label}
           onClick={onClick}
           className={cn("text-muted-foreground", className)}
@@ -196,7 +188,6 @@ const DeleteButton = ({ onConfirm }) => {
 const revealOnHover =
   "transition-opacity pointer-fine:opacity-0 pointer-fine:group-hover:opacity-100 pointer-fine:group-focus-within:opacity-100";
 
-// const Actions = ({ resource, handlers, onArchive, className }) => (
 const Actions = ({ resource, handlers, onEdit, onArchive, className }) => (
   <div className={cn("flex shrink-0 items-center justify-end gap-0.5", revealOnHover, className)}>
     <IconAction label="Open" onClick={handlers.visit}>
@@ -205,17 +196,11 @@ const Actions = ({ resource, handlers, onEdit, onArchive, className }) => (
     <IconAction label="Copy URL" onClick={() => copyUrl(resource.url)}>
       <Copy size={14} aria-hidden="true" />
     </IconAction>
-    {/* <IconAction
-      label="Edit"
-      onClick={}
-    >
-      <Edit2 size={14} aria-hidden="true" />
-    </IconAction>
     {onArchive && (
       <IconAction label="Archive" onClick={() => onArchive(resource.id)}>
         <Archive size={14} aria-hidden="true" />
       </IconAction>
-    )} */}
+    )}
     {onEdit && (
       <IconAction label="Edit" onClick={() => onEdit(resource)}>
         <Edit2 size={14} aria-hidden="true" />
@@ -274,7 +259,6 @@ const VisitCount = ({ count = 0, className }) => (
 const cardBase =
   "group w-full min-w-0 border border-border bg-card text-card-foreground shadow-sm transition-[border-color,box-shadow] hover:shadow-lg";
 
-//   const GridCard = ({ resource, handlers, onArchive, motionProps }) => {
 const GridCard = ({ resource, handlers, onEdit, onArchive, motionProps }) => {
   const { chip, edge } = getAccent(resource.category);
 
@@ -303,14 +287,12 @@ const GridCard = ({ resource, handlers, onEdit, onArchive, motionProps }) => {
 
       <div className="mt-auto flex items-center justify-between gap-2 border-t border-border pt-2">
         <VisitCount count={resource.visitCount} />
-        {/* <Actions resource={resource} handlers={handlers} onArchive={onArchive} /> */}
         <Actions resource={resource} handlers={handlers} onEdit={onEdit} onArchive={onArchive} />
       </div>
     </motion.article>
   );
 };
 
-// const ListCard = ({ resource, handlers, onArchive, motionProps }) => {
 const ListCard = ({ resource, handlers, onEdit, onArchive, motionProps }) => {
   const { chip, edge } = getAccent(resource.category);
 
@@ -341,7 +323,6 @@ const ListCard = ({ resource, handlers, onEdit, onArchive, motionProps }) => {
       {/* Wraps onto its own row on narrow screens */}
       <div className="flex w-full items-center justify-end gap-0.5 sm:w-auto">
         <FavoriteButton active={resource.favorite} onClick={handlers.favorite} />
-        {/* <Actions resource={resource} handlers={handlers} onArchive={onArchive} /> */}
         <Actions resource={resource} handlers={handlers} onEdit={onEdit} onArchive={onArchive} />
       </div>
     </motion.article>

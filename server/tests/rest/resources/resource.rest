@@ -1,6 +1,6 @@
 @baseUrl = http://localhost:5000/api/v1
-@accessToken = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2YjE1ZmVlY2RiZjhmMjNkZjM1NmExYTciLCJlbWFpbCI6ImRlc2lnbnNvbHV0aW9uczE2MjlAZ21haWwuY29tIiwic2lkIjoiNmIyMDc5NWQ5MmIwNzgwZjBhZjhiNzg2IiwiaWF0IjoxNzk3MjkwMzMzLCJleHAiOjE3OTczNzY3MzMsImF1ZCI6InI0X2h1Yl9jbGllbnQiLCJpc3MiOiJyNF9odWIifQ.3oOpc9hfXK1LohuXn107ce8isi6w7Rl8JX9MXif4Q5w
-@resourceId = 6b1d3cfb296e7ac372805da5
+@accessToken = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2YjE1ZmVlY2RiZjhmMjNkZjM1NmExYTciLCJlbWFpbCI6ImRlc2lnbnNvbHV0aW9uczE2MjlAZ21haWwuY29tIiwic2lkIjoiNmIyODEwYjgxY2U0YzAzMWUyNmE5NjZkIiwiaWF0IjoxNzk3Nzg3ODMyLCJleHAiOjE3OTc4NzQyMzIsImF1ZCI6InI0X2h1Yl9jbGllbnQiLCJpc3MiOiJyNF9odWIifQ.wkhlIHGwZH6opplRGUAcGT4J__CznMQe2I1B-wtY1ik
+@resourceId = 6b224e7cd53d88b83f2a5ace
 
 ###############################################################################
 # 2. RESOURCE CREATION

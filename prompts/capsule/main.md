@@ -1,4 +1,4 @@
-## mplementation details worth checking
+## implementation details worth checking
 
 Before testing, keep these in mind:
 
@@ -8,7 +8,20 @@ Your current repository implementation filters for favorite=true. The favorite=f
 
 ---
 
-The backend logic for the archiving of resources was implemented + it's frontend api connection. I'll have to brainstorm about this - hat archiving actually means and what should happen after, should the user be given the ability to change the archive status and where should it happen. Should it happen in the resource component well this will be decided with what happen to a resource when a it has been archived. Further brainstorming is required on this process when we come to this, i paused it's brainstorming to handle other matters. 
+The backend logic for the archiving of resources was implemented + it's frontend api connection. I'll have to brainstorm about this - what archiving actually means and what should happen after, should the user be given the ability to change the archive status and where should it happen. Should it happen in the resource component well this will be decided with what happen to a resource when a it has been archived. Further brainstorming is required on this process when we come to this, i paused it's brainstorming to handle other matters. 
+
+## Cloud added note on the aspect of the archiving of resources (for a later review)
+
+Archiving was not ported. useResourceActions has no archive action, and ResourceGrid still doesn't pass onArchive to the card. Things to settle when you get to it:
+
+- Does GET /resources hide archived items by default? findAllByUser wasn't in the files. The query schema accepts a status param, and the client currently sends none. The decision is whether to always send status=active explicitly.
+- Archived items appearing in derived data. If archived items can appear in the list, they would count toward stats, the sidebar, Quick Access and favorites. The archive action would then remove the item from the cache on success. The response is the updated resource with status: "archived".
+- There is no unarchive route. Only PATCH /:id/archive exists. Without a restore path, archiving is delete with extra steps, and the UI needs an "Archived" view and a restore action.
+- Archive vs. delete. The card already shows both, and delete is permanent. That affects confirmation copy and whether archived items need their own query (resourceKeys.list("archived") would slot into the factory).
+
+---
+
+When it comes to it, i'll have to question myself, what are categories in terms of the resources.
 
 ---
 

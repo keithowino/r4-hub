@@ -26,7 +26,7 @@ import { useIsMobile } from "@/hooks/use-mobile";
 import { trackResourceCreated } from "@/lib/services";
 import { getErrorMessage } from "@/lib/utils.js";
 import { resourceService } from "@/modules/resources/index.js";
-import { useCommon } from "@/platform";
+import { CATEGORY_NAMES } from "@/platform/index.js";
 import { createResourceRequestSchema } from "../../validators/index.js";
 import ResourceEmojiPickerField from "./ResourceEmojiPickerField.jsx";
 import ResourceTextField from "./ResourceTextField.jsx";
@@ -145,7 +145,6 @@ export default function AddResourceModal({ isOpen, onClose, onSave, editingResou
 }
 
 function ResourceForm({ resource, autoFocus, onClose, onSave }) {
-  const { categories } = useCommon();
   const [isFetchingTitle, setIsFetchingTitle] = useState(false);
   const [submitError, setSubmitError] = useState(null);
   const latestRequest = useRef(0);
@@ -297,7 +296,7 @@ function ResourceForm({ resource, autoFocus, onClose, onSave }) {
                     </SelectTrigger>
                     <SelectContent>
                       <SelectGroup>
-                        {categories.map((item) => (
+                        {CATEGORY_NAMES.map((item) => (
                           <SelectItem key={item} value={item}>
                             {item}
                           </SelectItem>

@@ -1,68 +1,28 @@
 import { MetaDataInsert } from "@/platform/index.js";
 import { Star } from "lucide-react";
-import { PageHeader, ResourceGrid } from "../components";
+import { PageHeader, ResourceGrid } from "../components/index.js";
 import SearchBar from "@/components/ui/custom/SearchBar";
-import { useEffect, useRef, useState } from "react";
-import useResources from "@/hooks/useResources";
 import { useOutletContext } from "react-router-dom";
-import { trackSearch } from "@/lib/services";
+import { useResourceActions, useResourceBrowser } from "@/hooks/resources/index.js";
 
-/** Wait after the last keystroke before searching */
-const SEARCH_DELAY = 300;
-/** Extra wait for results to stay unchanged before tracking */
-const TRACK_DELAY = 700;
-const MIN_TRACKED_LENGTH = 3;
-
-const matchesSearch = (resource, term) =>
-  [resource.title, resource.url, resource.notes, resource.category, ...(resource.tags ?? [])].some(
-    (value) => value?.toLowerCase().includes(term),
-  );
+/** Search is the only filter this page supports */
+const FILTER_KEYS = ["q"];
 
 const Favorites = () => {
   const { onEditResource } = useOutletContext();
-  const [searchTerm, setSearchTerm] = useState("");
-  const [debouncedSearch, setDebouncedSearch] = useState("");
 
-  /** Remembers the last term sent to analytics */
-  const lastTrackedTerm = useRef("");
+  const { toggleFavorite, deleteResource, incrementVisit } = useResourceActions();
 
-  const { resources, isLoading, toggleFavorite, deleteResource, incrementVisit } = useResources({
-    favorite: true,
-    search: debouncedSearch,
-  });
-
-  /** Debounce the API search */
-  useEffect(() => {
-    const timer = setTimeout(() => setDebouncedSearch(searchTerm), SEARCH_DELAY);
-    return () => clearTimeout(timer);
-  }, [searchTerm]);
-
-  /** Track each settled search once, after its results have loaded */
-  useEffect(() => {
-    const term = debouncedSearch.trim().toLowerCase();
-
-    if (term.length < MIN_TRACKED_LENGTH) {
-      /** Lets the same term count again after the box is cleared */
-      lastTrackedTerm.current = "";
-      return;
-    }
-
-    /** Still typing, still loading, or already tracked */
-    if (searchTerm !== debouncedSearch || isLoading || term === lastTrackedTerm.current) {
-      return;
-    }
-
-    const timer = setTimeout(() => {
-      const resultsCount = (Array.isArray(resources) ? resources : []).filter((resource) =>
-        matchesSearch(resource, term),
-      ).length;
-
-      trackSearch(debouncedSearch.trim(), resultsCount);
-      lastTrackedTerm.current = term;
-    }, TRACK_DELAY);
-
-    return () => clearTimeout(timer);
-  }, [searchTerm, debouncedSearch, isLoading, resources]);
+  const {
+    resources,
+    isLoading,
+    loadFailed,
+    refetch,
+    searchTerm,
+    setSearchTerm,
+    isFiltered,
+    clear,
+  } = useResourceBrowser({ keys: FILTER_KEYS, favoritesOnly: true });
 
   return (
     <>
@@ -96,6 +56,10 @@ const Favorites = () => {
           onDelete={deleteResource}
           onVisit={incrementVisit}
           isLoading={isLoading}
+          isError={loadFailed}
+          onRetry={refetch}
+          isFiltered={isFiltered}
+          onClearFilters={clear}
         />
       </div>
     </>

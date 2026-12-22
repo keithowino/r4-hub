@@ -1,3 +1,0 @@
-11. Next: Stage 4
-
-Stage 4 is the page shell and the editor state: the {mode, resource} provider, ResourcePage, nested Suspense, and onEdit everywhere. The pages above show exactly what that shell has to absorb: MetaDataInsert, the max-w-full wrapper, the search bar, and the actions wiring. I'll also want modules/toolDashboard/index.js and components/index.js, so the new exports match your barrel style.

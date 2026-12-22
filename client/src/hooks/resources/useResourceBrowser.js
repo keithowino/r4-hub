@@ -66,6 +66,8 @@ const useResourceBrowser = ({ keys = ALL_FILTER_KEYS, favoritesOnly = false } = 
     return () => clearTimeout(timer);
   }, [search, searchTerm, canTrack, resultsCount]);
 
+  const loadFailed = list.isError && list.resources.length === 0;
+
   return {
     ...filters,
     /** Filtered and sorted, ready for the grid */
@@ -74,8 +76,17 @@ const useResourceBrowser = ({ keys = ALL_FILTER_KEYS, favoritesOnly = false } = 
     allResources: list.resources,
     isLoading: list.isLoading,
     /** True only when nothing could be loaded, so the grid can offer a retry */
-    loadFailed: list.isError && list.resources.length === 0,
+    loadFailed,
     refetch: list.refetch,
+    /** Spread into the grid: `<ResourceGrid {...gridProps} />` */
+    gridProps: {
+      resources,
+      isLoading: list.isLoading,
+      isError: loadFailed,
+      onRetry: list.refetch,
+      isFiltered: filters.isFiltered,
+      onClearFilters: filters.clear,
+    },
   };
 };
 

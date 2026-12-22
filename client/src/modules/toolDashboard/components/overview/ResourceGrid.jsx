@@ -3,53 +3,39 @@ import ResourceCard from "./ResourceCard";
 import { SkeletonResourceCard } from "@/components/custom/layout";
 import { FeatureGrid } from "@/components/ui/custom/layouts";
 import { Button } from "@/components/ui/button";
-import { useCommon } from "@/platform";
 import { EmptyState } from "@/components/custom/layout/empty/EmptyState";
-import { Bookmark, Heart, Plus, SearchX, Tags, TriangleAlert } from "lucide-react";
+import { Bookmark, Plus, SearchX, Tags, TriangleAlert } from "lucide-react";
+import { useResourceEditor } from "../../editor/index.js";
+import { useResourceActions } from "@/hooks/resources/index.js";
+
+/**
+ * @typedef {object} EmptyStateConfig
+ * @property {React.ElementType} icon
+ * @property {string} title
+ * @property {string} description
+ * @property {boolean} [offerAdd]  Show an "Add resource" button
+ */
+
+/** @type {EmptyStateConfig} */
+const LIBRARY_EMPTY = {
+  icon: Bookmark,
+  title: "Your library is empty",
+  description: "Save your first tool, doc or link to see it here.",
+  offerAdd: true,
+};
 
 const ResourceGrid = ({
-  caller,
   resources = [],
-  onFavorite,
-  onEdit,
-  onDelete,
-  onVisit,
   viewMode = "grid",
   isLoading = false,
   isError = false,
   onRetry,
   isFiltered = false,
   onClearFilters,
+  emptyState = LIBRARY_EMPTY,
 }) => {
-  const { setIsAddResModalOpen } = useCommon();
-
-  let emptyStateContents;
-
-  switch (caller) {
-    case "MY_FAVORITES":
-      emptyStateContents = {
-        icon: Heart,
-        title: "No favorites yet",
-        description: "Star resources to add them to your favorites.",
-      };
-      break;
-
-    case "AVAILABLE_CATEGORIES":
-      emptyStateContents = {
-        icon: Tags,
-        title: "No resources in this category",
-        description: "Add resources to this category to see them here.",
-      };
-      break;
-
-    default:
-      emptyStateContents = {
-        icon: Bookmark,
-        title: "Your library is empty",
-        description: "Save your first tool, doc or link to see it here.",
-      };
-      break;
-  }
+  const { toggleFavorite, deleteResource, incrementVisit } = useResourceActions();
+  const { openCreate, openEdit } = useResourceEditor();
 
   if (isLoading) {
     return (
@@ -78,34 +64,37 @@ const ResourceGrid = ({
   }
 
   if (resources.length === 0) {
-    const addButton = (
-      <Button type="button" onClick={() => setIsAddResModalOpen(true)}>
+    const addButton = emptyState.offerAdd && (
+      <Button type="button" onClick={() => openCreate()}>
         <Plus aria-hidden="true" />
         Add resource
       </Button>
     );
 
-    return isFiltered ? (
+    if (isFiltered) {
+      return (
+        <EmptyState
+          icon={SearchX}
+          title="No matching resources"
+          description="Try a different search term or category."
+        >
+          {onClearFilters && (
+            <Button type="button" variant="outline" onClick={onClearFilters}>
+              Clear filters
+            </Button>
+          )}
+          {addButton}
+        </EmptyState>
+      );
+    }
+
+    return (
       <EmptyState
-        icon={SearchX}
-        title="No matching resources"
-        description="Try a different search term or category."
+        icon={emptyState.icon}
+        title={emptyState.title}
+        description={emptyState.description}
       >
-        {onClearFilters && (
-          <Button type="button" variant="outline" onClick={onClearFilters}>
-            Clear filters
-          </Button>
-        )}
         {addButton}
-      </EmptyState>
-    ) : (
-      <EmptyState
-        icon={emptyStateContents.icon}
-        title={emptyStateContents.title}
-        description={emptyStateContents.description}
-      >
-        {/* For now */}
-        {!caller && addButton}
       </EmptyState>
     );
   }
@@ -116,10 +105,10 @@ const ResourceGrid = ({
         <ResourceCard
           key={resource.id}
           resource={resource}
-          onFavorite={onFavorite}
-          onEdit={onEdit}
-          onDelete={onDelete}
-          onVisit={onVisit}
+          onFavorite={toggleFavorite}
+          onEdit={openEdit}
+          onDelete={deleteResource}
+          onVisit={incrementVisit}
           viewMode={viewMode}
         />
       ))}

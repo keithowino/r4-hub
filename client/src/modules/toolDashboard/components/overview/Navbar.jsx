@@ -18,6 +18,7 @@ import {
     TooltipTrigger,
 } from "@/components/ui/tooltip.jsx";
 import { useResourceEditor } from "../../editor/index.js";
+import ComingSoon from "@/components/custom/ComingSoon.jsx";
 
 const Navbar = ({ setIsSearchOpen, onOpenRightPanel }) => {
     const { openCreate } = useResourceEditor();
@@ -38,46 +39,24 @@ const Navbar = ({ setIsSearchOpen, onOpenRightPanel }) => {
         </div>
 
         <div className="flex items-center gap-2 px-3">
-          <Tooltip>
-            <TooltipTrigger
-              render={
-                <span className="hidden sm:inline-block">
-                  <Button
-                    variant="outline"
-                    size="sm"
-                    onClick={() => setIsSearchOpen((prev) => !prev)}
-                  >
-                    <SearchIcon />
-                    <span className="hidden sm:inline">Search</span>
-                  </Button>
-                </span>
-              }
-            />
-            <TooltipContent>
-              <p>This feature is currently unavailable</p>
-            </TooltipContent>
-          </Tooltip>
+          <ComingSoon side="bottom" className="hidden sm:inline-block">
+            <Button variant="outline" size="sm" onClick={() => setIsSearchOpen((prev) => !prev)}>
+              <SearchIcon />
+              <span className="hidden sm:inline">Search</span>
+            </Button>
+          </ComingSoon>
 
-          <Tooltip>
-            <TooltipTrigger
-              render={
-                <span className="hidden sm:inline-block">
-                  <Button
-                    variant="ghost"
-                    size="icon"
-                    className="relative size-8"
-                    aria-label="Notifications"
-                  >
-                    <BellIcon />
-                    <span className="absolute right-1.5 top-1.5 size-1.5 rounded-full bg-red-500" />
-                  </Button>
-                </span>
-              }
-            />
-            <TooltipContent>
-              <p>This feature is currently unavailable</p>
-            </TooltipContent>
-          </Tooltip>
+          <ComingSoon side="bottom" className="hidden sm:inline-block">
+            <Button
+              variant="ghost"
+              size="icon"
+              className="relative size-8"
+              aria-label="Notifications"
+            >
+              <BellIcon />
+              <span className="absolute right-1.5 top-1.5 size-1.5 rounded-full bg-red-500" />
+            </Button>
+          </ComingSoon>
 
           <Button
             size="sm"

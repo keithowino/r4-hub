@@ -2,7 +2,7 @@ import { Outlet } from "react-router-dom";
 import { Suspense, useMemo, useState } from "react";
 import { SidebarInset, SidebarProvider } from "@/components/ui/sidebar";
 import {
-  ToolDashboardLeftPanel,
+  LeftSidebar as ToolDashboardLeftPanel,
   ToolDashboardNavbar,
   ToolDashboardRightPanel,
   ToolDashboardRightPanelSheet,
@@ -24,7 +24,8 @@ const ParentLayout = () => {
   return (
     <ResourceEditorProvider>
       <SidebarProvider>
-        <ToolDashboardLeftPanel resources={resources} />
+        {/* <ToolDashboardLeftPanel resources={resources} /> */}
+        <ToolDashboardLeftPanel categoryCounts={stats.byCategory} />
 
         <SidebarInset>
           <ToolDashboardNavbar

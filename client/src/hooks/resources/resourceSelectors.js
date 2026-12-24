@@ -1,3 +1,18 @@
+import { getCategory } from "@/platform/config/categories.js";
+
+export const countBy = (items, getKey) => {
+  const counts = new Map();
+  for (const item of items) {
+    const key = getKey(item);
+    counts.set(key, (counts.get(key) ?? 0) + 1);
+  }
+  return counts;
+};
+
+/** `{ LLM: 2, Other: 1 }`. Missing or unknown categories count as "Other". */
+export const countByCategory = (resources) =>
+  Object.fromEntries(countBy(resources, (resource) => getCategory(resource.category).name));
+
 /**
  * Pure functions over the cached list. They never mutate their input, and
  * they return the same array when nothing needs filtering, so `useMemo`
@@ -36,14 +51,15 @@ export const selectQuickAccess = (resources, limit = 5) =>
   sortResources(selectFavorites(resources), "popular").slice(0, limit);
 
 export const selectStats = (resources) => {
-  const byCategory = {};
+  // const byCategory = {};
+  const byCategory = countByCategory(resources);
   const tags = new Set();
   let favorites = 0;
   let totalVisits = 0;
 
   for (const resource of resources) {
-    const category = resource.category || "Other";
-    byCategory[category] = (byCategory[category] ?? 0) + 1;
+    // const category = resource.category || "Other";
+    // byCategory[category] = (byCategory[category] ?? 0) + 1;
     resource.tags?.forEach((tag) => tags.add(tag));
     if (resource.favorite) favorites += 1;
     totalVisits += resource.visitCount || 0;

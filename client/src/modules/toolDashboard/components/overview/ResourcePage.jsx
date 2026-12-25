@@ -9,7 +9,7 @@ import PageHeader from "./PageHeader.jsx";
  */
 const ResourcePage = ({ title, description, header, children, ...props }) => (
   <>
-    <MetaDataInsert title={title} description={description} noIndex {...props}  />
+    <MetaDataInsert title={title} description={description} {...props}  />
     <div className="max-w-full">
       {header && <PageHeader {...header} />}
       {children}

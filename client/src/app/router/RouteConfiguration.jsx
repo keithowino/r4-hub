@@ -75,10 +75,6 @@ import { sandboxRoutes as labRoutes } from "@/modules/administration/index.js";
 |--------------------------------------------------
 */
 
-// The remaining routes that have not yet been, that were loaded lazily in the previous build
-// const Favorites = lazy(() => import("./pages/Favorites"));
-// const Categories = lazy(() => import("./pages/Categories"));
-
 function ApplicationRoutes() {
     return useRoutes([
         {
@@ -95,7 +91,7 @@ function ApplicationRoutes() {
                 ...toolDashboardRoutes,
                 ...authenticatedIdentityRoutes,
 
-                /** Just a sandbox for testing implementations */
+                /** Don't mind this, it is just a sandbox for testing implementations */
                 ...labRoutes,
             ],
         },

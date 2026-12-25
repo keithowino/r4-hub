@@ -1,6 +1,7 @@
 import { Navigate, Outlet, useLocation } from "react-router-dom";
 import { useIdentity } from "../identity/index.js";
 import { PageLoader } from "@/components/custom/layout/index.js";
+import NoIndexContext from "../NoIndexContext.js";
 
 const loadMsg = "Loading your workspace...";
 
@@ -15,23 +16,28 @@ const AuthenticatedRoute = () => {
 		return <Navigate to="/login" state={{ from: location }} replace />;
 	}
 
-	return <Outlet />;
+	return (
+    <NoIndexContext.Provider value>
+      <Outlet />
+    </NoIndexContext.Provider>
+  );
 };
 
 export const PublicOnlyRoute = () => {
 	const { isAuthenticated, isLoading } = useIdentity();
 
+	const location = useLocation();
+
 	if (isLoading) return <PageLoader msg={loadMsg} />;
 
 	if (isAuthenticated) {
-        const state = location.state;
+				const from = location.state?.from;
 
-        const destination =
-            typeof state?.from?.pathname === "string"
-                ? state.from.pathname
-                : "/overview";
+				const isInternal = typeof from?.pathname === "string" && /^\/(?!\/)/.test(from.pathname);
 
-        return <Navigate to={destination} replace />;
+				const destination = isInternal ? `${from.pathname}${from.search ?? ""}` : "/overview";
+
+				return <Navigate to={destination} replace />;
     }
 
 	return <Outlet />;

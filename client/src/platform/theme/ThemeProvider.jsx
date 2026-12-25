@@ -1,22 +1,27 @@
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import ThemeContext from "./ThemeContext.jsx";
 import { isValidTheme } from "@/lib/utils.js";
+
+const DARK_QUERY = "(prefers-color-scheme: dark)";
+
+const subscribeToSystemTheme = (onChange) => {
+  const mediaQuery = window.matchMedia(DARK_QUERY);
+  mediaQuery.addEventListener("change", onChange);
+  return () => mediaQuery.removeEventListener("change", onChange);
+};
+const getSystemPrefersDark = () => window.matchMedia(DARK_QUERY).matches;
+const getServerSnapshot = () => true;
 
 function readStoredTheme(storageKey, defaultTheme) {
   if (typeof window === "undefined") {
     return isValidTheme(defaultTheme) ? defaultTheme : "system";
   }
-
   try {
     const stored = window.localStorage.getItem(storageKey);
-
-    if (isValidTheme(stored)) {
-      return stored;
-    }
+    if (isValidTheme(stored)) return stored;
   } catch {
     /** Local storage may be unavailable in restricted browser contexts. */
   }
-
   return isValidTheme(defaultTheme) ? defaultTheme : "system";
 }
 
@@ -27,6 +32,14 @@ export function ThemeProvider({
   ...props
 }) {
   const [theme, setThemeState] = useState(() => readStoredTheme(storageKey, defaultTheme));
+  const systemPrefersDark = useSyncExternalStore(
+    subscribeToSystemTheme,
+    getSystemPrefersDark,
+    getServerSnapshot,
+  );
+
+  /** What is actually on screen: "light" or "dark", never "system" */
+  const resolvedTheme = theme === "system" ? (systemPrefersDark ? "dark" : "light") : theme;
 
   /**
    * Applies the selected theme to local state and local storage.
@@ -39,55 +52,25 @@ export function ThemeProvider({
       if (!isValidTheme(nextTheme)) {
         throw new Error('Invalid theme. Expected "light", "dark", or "system".');
       }
-
       try {
         window.localStorage.setItem(storageKey, nextTheme);
       } catch {
         /** Theme selection should still work if storage is unavailable. */
       }
-
       setThemeState(nextTheme);
     },
     [storageKey],
   );
 
-  /**
-   * Applies the selected theme to the document.
-   *
-   * When "system" is selected, subscribe to operating-system
-   * color-scheme changes so the interface updates immediately.
-   */
   useEffect(() => {
     const root = window.document.documentElement;
-    const mediaQuery = window.matchMedia("(prefers-color-scheme: dark)");
-
-    const applyTheme = () => {
-      root.classList.remove("light", "dark");
-
-      const resolvedTheme = theme === "system" ? (mediaQuery.matches ? "dark" : "light") : theme;
-
-      root.classList.add(resolvedTheme);
-    };
-
-    applyTheme();
-
-    if (theme !== "system") {
-      return undefined;
-    }
-
-    mediaQuery.addEventListener("change", applyTheme);
-
-    return () => {
-      mediaQuery.removeEventListener("change", applyTheme);
-    };
-  }, [theme]);
+    root.classList.remove("light", "dark");
+    root.classList.add(resolvedTheme);
+  }, [resolvedTheme]);
 
   const value = useMemo(
-    () => ({
-      theme,
-      setTheme,
-    }),
-    [theme, setTheme],
+    () => ({ theme, resolvedTheme, setTheme }),
+    [theme, resolvedTheme, setTheme],
   );
 
   return (

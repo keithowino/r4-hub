@@ -43,7 +43,6 @@ const envSchema = z.object({
 		.string()
 		.min(32, "JWT_REFRESH_SECRET must be at least 32 characters."),
 
-	// // JWT_ACCESS_EXPIRES: z.string().default("15m"),
 	JWT_ACCESS_EXPIRES: z.string().default("1d"),
 
 	JWT_REFRESH_EXPIRES: z.string().default("7d"),

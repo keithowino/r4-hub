@@ -1,4 +1,3 @@
-import { ActivityIcon, CheckCircleIcon } from "lucide-react";
 import {
     Sheet,
     SheetContent,
@@ -13,7 +12,7 @@ import {
     SidebarGroupLabel,
     SidebarHeader,
 } from "@/components/ui/sidebar";
-import { getCategory, useCommon } from "@/platform/index.js";
+import { getCategory } from "@/platform/index.js";
 
 const StatCard = ({ value, label, valueClassName = "" }) => (
     <div className="rounded-xl border border-border bg-muted/50 p-4 text-center">
@@ -23,7 +22,6 @@ const StatCard = ({ value, label, valueClassName = "" }) => (
 );
 
 const PanelBody = ({ stats, resources }) => {
-    const { systemStatus } = useCommon();
     const mostVisited = [...resources]
         .sort((a, b) => (b.visitCount || 0) - (a.visitCount || 0))
         .slice(0, 5);
@@ -64,27 +62,6 @@ const PanelBody = ({ stats, resources }) => {
             </div>
           </SidebarGroup>
         )}
-
-        <SidebarGroup>
-          <SidebarGroupLabel className="gap-2">
-            <ActivityIcon className="text-green-500" />
-            System Status
-          </SidebarGroupLabel>
-          <div className="space-y-2 px-2">
-            {systemStatus.map((item) => (
-              <div
-                key={item.name}
-                className="flex items-center justify-between rounded-xl bg-muted/50 px-4 py-3"
-              >
-                <span className="text-sm">{item.name}</span>
-                <div className="flex items-center gap-1.5 text-sm text-green-500">
-                  {item.status}
-                  <CheckCircleIcon size={16} />
-                </div>
-              </div>
-            ))}
-          </div>
-        </SidebarGroup>
       </>
     );
 };

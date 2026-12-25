@@ -11,14 +11,14 @@ import { isValidTheme } from "@/lib/utils.js";
 
 import { useTheme } from "../theme/index.js";
 
-// /**
-//  * #### Why we are not implementing refresh yet
-//  * You have a refresh endpoint on the backend, but I recommend not implementing automatic token refresh in the IdentityProvider.
-//  *
-//  * Instead, it belongs to the HTTP infrastructure because every service (navigation, dashboard, configuration, future modules) relies on apiClient. A response interceptor can detect a 401, call /auth/refresh, update the SessionManager, and retry the original request transparently.
-//  *
-//  * Keeping refresh logic in the API client means the Identity layer remains focused on authentication workflows, while the networking layer handles token renewal. This separation matches the responsibilities you've established in the backend.
-//  */
+/**
+ * #### Why we are not implementing refresh yet
+ * You have a refresh endpoint on the backend, but I recommend not implementing automatic token refresh in the IdentityProvider.
+ *
+ * Instead, it belongs to the HTTP infrastructure because every service (navigation, dashboard, configuration, future modules) relies on apiClient. A response interceptor can detect a 401, call /auth/refresh, update the SessionManager, and retry the original request transparently.
+ *
+ * Keeping refresh logic in the API client means the Identity layer remains focused on authentication workflows, while the networking layer handles token renewal. This separation matches the responsibilities you've established in the backend.
+ */
 export function IdentityProvider({ children }) {
     const [user, setUser] = useState(null);
     const [isLoading, setIsLoading] = useState(true);

@@ -1,31 +1,17 @@
 import { useCallback, useEffect, useState } from "react";
 import { useSearchParams } from "react-router-dom";
-import { CATEGORY_NAMES } from "@/platform/index.js";
 import useDebouncedValue from "../useDebouncedValue.js";
 
+import { ALL_FILTER_KEYS, DEFAULTS, applyPatch, readParam } from "./filterParams.js";
+
 /**
- * This hook owns every URL write. React Router's setSearchParams 
- * doesn't queue functional updates the way setState does, so two 
+ * This hook owns every URL write. React Router's setSearchParams
+ * doesn't queue functional updates the way setState does, so two
  * hooks writing in the same tick would clobber each other.
  */
 
 /** Wait after the last keystroke before the term settles into the URL */
 export const SEARCH_DELAY = 300;
-
-/** Pass a module-level constant to `useResourceFilters`, never an inline array */
-export const ALL_FILTER_KEYS = ["q", "category", "sort", "view"];
-
-const SORTS = ["recent", "popular"];
-const VIEWS = ["grid", "list"];
-const DEFAULTS = { q: "", category: "", sort: "recent", view: "grid" };
-
-/** Anything invalid in a hand-edited URL falls back to its default */
-const parse = {
-  q: (value) => value.trim(),
-  category: (value) => (CATEGORY_NAMES.includes(value) ? value : ""),
-  sort: (value) => (SORTS.includes(value) ? value : DEFAULTS.sort),
-  view: (value) => (VIEWS.includes(value) ? value : DEFAULTS.view),
-};
 
 /**
  * Filter state kept in the URL: ?q=&category=&sort=&view=
@@ -40,7 +26,7 @@ const parse = {
 const useResourceFilters = (keys = ALL_FILTER_KEYS) => {
   const [params, setParams] = useSearchParams();
 
-  const read = (key) => (keys.includes(key) ? parse[key](params.get(key) ?? "") : DEFAULTS[key]);
+  const read = (key) => (keys.includes(key) ? readParam(key, params.get(key)) : DEFAULTS[key]);
 
   const urlSearch = read("q");
   const category = read("category") || null;
@@ -66,18 +52,7 @@ const useResourceFilters = (keys = ALL_FILTER_KEYS) => {
   /** One write for any combination of keys, always `replace` so Back isn't polluted */
   const write = useCallback(
     (patch) => {
-      setParams(
-        (previous) => {
-          const next = new URLSearchParams(previous);
-          for (const [key, value] of Object.entries(patch)) {
-            if (!keys.includes(key)) continue;
-            if (!value || value === DEFAULTS[key]) next.delete(key);
-            else next.set(key, value);
-          }
-          return next;
-        },
-        { replace: true },
-      );
+      setParams((previous) => applyPatch(previous, patch, keys), { replace: true });
     },
     [keys, setParams],
   );

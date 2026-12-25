@@ -24,14 +24,10 @@ const ParentLayout = () => {
   return (
     <ResourceEditorProvider>
       <SidebarProvider>
-        {/* <ToolDashboardLeftPanel resources={resources} /> */}
         <ToolDashboardLeftPanel categoryCounts={stats.byCategory} />
 
         <SidebarInset>
-          <ToolDashboardNavbar
-            setIsSearchOpen={() => {}}
-            onOpenRightPanel={() => setIsRightPanelOpen(true)}
-          />
+          <ToolDashboardNavbar onOpenRightPanel={() => setIsRightPanelOpen(true)} />
           <div className="flex flex-1 flex-col p-4 lg:p-6 xl:p-8">
             {/* The sidebar and navbar stay mounted while a page chunk loads */}
             <Suspense fallback={<RouteFallback />}>

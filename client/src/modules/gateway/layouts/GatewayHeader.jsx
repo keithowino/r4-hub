@@ -9,7 +9,7 @@ import ProfileDropdown from "@/components/custom/identity/ProfileDropdown";
 import { Button } from "@/components/ui/button";
 import ThemeToggler from "@/components/custom/ThemeToggler";
 
-// Shared link styles (replace styles.btnGhost / styles.btnPrimary)
+/** Shared link styles (replace styles.btnGhost / styles.btnPrimary) */
 const ghostLink =
   "rounded-lg border border-border px-4 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-accent hover:text-accent-foreground";
 const primaryLink =
@@ -23,7 +23,7 @@ const GatewayHeader = () => {
 
   const closeMobileMenu = () => setIsMobileMenuOpen(false);
 
-  // Close on Escape + lock page scroll while the drawer is open
+  /** Close on Escape + lock page scroll while the drawer is open */
   useEffect(() => {
     if (!isMobileMenuOpen) return;
     const onKey = (e) => e.key === "Escape" && setIsMobileMenuOpen(false);

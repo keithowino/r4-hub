@@ -100,13 +100,13 @@ export async function login(payload) {
     return validateSessionResponse(data, "login");
 }
 
-// // export const refresh = async (refreshToken) => {
-// // 	const { data } = await request.post("/auth/refresh", {
-// // 		refreshToken,
-// // 	});
+// export const refresh = async (refreshToken) => {
+// 	const { data } = await request.post("/auth/refresh", {
+// 		refreshToken,
+// 	});
 
-// // 	return data.data;
-// // };
+// 	return data.data;
+// };
 
 /**
  * Logs out the current session on the server.

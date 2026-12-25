@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useMemo } from "react";
 import { useIdentity } from "@/platform/index.js";
 import { displayName } from "@/lib/utils";
 import SearchBar from "@/components/ui/custom/SearchBar";

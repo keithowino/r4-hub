@@ -18,11 +18,14 @@ import {
 } from "lucide-react";
 import { toast } from "react-toastify";
 import { motion } from "framer-motion";
-// import { useAuth } from "@/lib/context/AuthContext.jsx";
 import { MetaDataInsert, useIdentity } from "@/platform";
 import { useResourceBrowser } from "@/hooks/resources/index.js";
 
-// ─── Stat card ────────────────────────────────────────────────────────────────
+/**
+|--------------------------------------------------
+| Stat card
+|--------------------------------------------------
+*/
 
 const StatCard = ({ icon: Icon, label, value, color }) => (
   <div
@@ -45,7 +48,11 @@ const StatCard = ({ icon: Icon, label, value, color }) => (
   </div>
 );
 
-// ─── Section wrapper ──────────────────────────────────────────────────────────
+/**
+|--------------------------------------------------
+| Section wrapper
+|--------------------------------------------------
+*/
 
 const Section = ({ title, subtitle, children }) => (
   <motion.div
@@ -69,7 +76,11 @@ const Section = ({ title, subtitle, children }) => (
   </motion.div>
 );
 
-// ─── Input ────────────────────────────────────────────────────────────────────
+/**
+|--------------------------------------------------
+| Input
+|--------------------------------------------------
+*/
 
 const Field = ({ label, icon: Icon, children }) => (
   <div className="flex flex-col gap-1.5">
@@ -110,11 +121,15 @@ const Input = ({ icon, ...props }) => (
   />
 );
 
-// ─── Profile page ─────────────────────────────────────────────────────────────
+/**
+|--------------------------------------------------
+| Profile page
+|--------------------------------------------------
+*/
 
 const Profile = () => {
   // const { user, updateMe, changePassword } = useAuth(); // former auth provider
-  const { user } = useIdentity(); // current auth provider
+  const { user } = useIdentity();
   const { resources } = useResourceBrowser();
   const navigate = useNavigate();
   const location = useLocation();
@@ -140,7 +155,7 @@ const Profile = () => {
   const [savingPassword, setSavingPassword] = useState(false);
   const [passwordError, setPasswordError] = useState("");
 
-  // Derived stats from real resource data
+  /** Derived stats from real resource data */
   const stats = {
     total: resources.length,
     favorites: resources.filter((r) => r.favorite).length,

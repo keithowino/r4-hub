@@ -3,7 +3,7 @@
  * Tracks user behavior, page views, and custom events
  */
 
-// Check if GA is loaded
+/** Check if GA is loaded */
 const isGALoaded = () => {
 	return typeof window !== "undefined" && typeof window.gtag === "function";
 };

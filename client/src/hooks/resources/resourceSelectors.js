@@ -41,7 +41,9 @@ export const searchResources = (resources, term = "") => {
 export const selectFavorites = (resources) => resources.filter((resource) => resource.favorite);
 
 export const selectByCategory = (resources, category) =>
-  category ? resources.filter((resource) => resource.category === category) : resources;
+  category
+    ? resources.filter((resource) => getCategory(resource.category).name === category)
+    : resources;
 
 export const sortResources = (resources, sortBy = "recent") =>
   [...resources].sort(sortBy === "popular" ? byPopular : byRecent);
@@ -51,15 +53,12 @@ export const selectQuickAccess = (resources, limit = 5) =>
   sortResources(selectFavorites(resources), "popular").slice(0, limit);
 
 export const selectStats = (resources) => {
-  // const byCategory = {};
   const byCategory = countByCategory(resources);
   const tags = new Set();
   let favorites = 0;
   let totalVisits = 0;
 
   for (const resource of resources) {
-    // const category = resource.category || "Other";
-    // byCategory[category] = (byCategory[category] ?? 0) + 1;
     resource.tags?.forEach((tag) => tags.add(tag));
     if (resource.favorite) favorites += 1;
     totalVisits += resource.visitCount || 0;

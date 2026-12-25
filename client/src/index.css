@@ -203,7 +203,6 @@
   @apply bg-linear-to-r from-primary to-chart-1 bg-clip-text text-transparent;
 }
 
-/* Replaces styles.grid from CommonProvider */
 @utility bg-grid {
   background-image:
     linear-gradient(color-mix(in oklab, var(--primary) 8%, transparent) 1px, transparent 1px),
@@ -211,7 +210,6 @@
   background-size: 40px 40px;
 }
 
-/* Replaces styles.glow / styles.ctaGlow from CommonProvider */
 @utility bg-glow {
   background-image: radial-gradient(
     circle,

@@ -115,8 +115,7 @@ const IconAction = ({ label, onClick, children, className }) => (
         <Button
           type="button"
           variant="ghost"
-          // size="icon-sm"
-          size="icon"
+          size="icon-sm"
           aria-label={label}
           onClick={onClick}
           className={cn("text-muted-foreground", className)}

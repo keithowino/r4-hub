@@ -8,7 +8,7 @@ Your current repository implementation filters for favorite=true. The favorite=f
 
 ---
 
-The backend logic for the archiving of resources was implemented + it's frontend api connection. I'll have to brainstorm about this - what archiving actually means and what should happen after, should the user be given the ability to change the archive status and where should it happen. Should it happen in the resource component well this will be decided with what happen to a resource when a it has been archived. Further brainstorming is required on this process when we come to this, i paused it's brainstorming to handle other matters. 
+The backend logic for the archiving of resources was implemented + it's frontend api connection. I'll have to brainstorm about this - what archiving actually means and what should happen after, should the user be given the ability to change the archive status and where should it happen. Should it happen in the resource component well this will be decided with what happen to a resource when a it has been archived. Further brainstorming is required on this process when we come to this, i paused it's brainstorming to handle other matters.
 
 ## Cloud added note on the aspect of the archiving of resources (for a later review)
 
@@ -32,6 +32,10 @@ Export bookmarks as HTML, then import into your app.
 
 ✅ One-click copy to clipboard
 For API keys or commands you use often.
+
+---
+
+Route-level noindex: now that I've seen AuthenticatedRoute, it's done, but not with a plain <MetaDataInsert noIndex /> as I suggested earlier. react-helmet-async lets the deepest tag win, so any child page that renders SEO without noIndex would flip the route-level tag back to index, follow. Section 4 uses a context so the default is inherited.
 
 ---
 

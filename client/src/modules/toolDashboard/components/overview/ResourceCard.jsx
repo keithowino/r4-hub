@@ -1,5 +1,5 @@
 import { RIcon } from "@/components/custom/Icons";
-import { Button } from "@/components/ui/button";
+import { Button, buttonVariants } from "@/components/ui/button";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import Heading from "@/components/ui/typography/Heading";
 import { Text } from "@/components/ui/typography/Text";
@@ -96,7 +96,6 @@ const useResourceHandlers = ({ resource, onFavorite, onDelete, onVisit }) => ({
   visit: () => {
     trackResourceVisit(resource.title, resource.category);
     onVisit?.(resource.id);
-    window.open(resource.url, "_blank", "noopener,noreferrer");
   },
   favorite: () => {
     trackFavoriteToggle(resource.category, !resource.favorite);
@@ -108,27 +107,57 @@ const useResourceHandlers = ({ resource, onFavorite, onDelete, onVisit }) => ({
   },
 });
 
-const IconAction = ({ label, onClick, children, className }) => (
-  <Tooltip>
-    <TooltipTrigger
-      render={
-        <Button
-          type="button"
-          variant="ghost"
-          size="icon-sm"
-          aria-label={label}
-          onClick={onClick}
-          className={cn("text-muted-foreground", className)}
-        >
-          {children}
-        </Button>
-      }
-    />
-    <TooltipContent>
-      <p>{label}</p>
-    </TooltipContent>
-  </Tooltip>
-);
+/** Only real web links get an Open action (never javascript: or relative URLs) */
+const isWebUrl = (url) => /^https?:\/\//i.test(url ?? "");
+
+/**
+ * Icon button. With `href` it renders a real link, so browsers never treat
+ * it as a popup. Without, it renders a button.
+ */
+const IconAction = ({ label, onClick, href, children, className }) => {
+  const classes = cn(
+    buttonVariants({ variant: "ghost", size: "icon-sm" }),
+    "text-muted-foreground",
+    className,
+  );
+
+  return (
+    <Tooltip>
+      <TooltipTrigger
+        render={
+          href ? (
+            <a
+              href={href}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={label}
+              onClick={onClick}
+              /** Middle-click doesn't fire `click`, so count it too */
+              onAuxClick={(event) => event.button === 1 && onClick?.(event)}
+              className={classes}
+            >
+              {children}
+            </a>
+          ) : (
+            <Button
+              type="button"
+              variant="ghost"
+              size="icon-sm"
+              aria-label={label}
+              onClick={onClick}
+              className={cn("text-muted-foreground", className)}
+            >
+              {children}
+            </Button>
+          )
+        }
+      />
+      <TooltipContent>
+        <p>{label}</p>
+      </TooltipContent>
+    </Tooltip>
+  );
+};
 
 const FavoriteButton = ({ active, onClick }) => (
   <IconAction label={active ? "Remove from favorites" : "Add to favorites"} onClick={onClick}>
@@ -189,9 +218,11 @@ const revealOnHover =
 
 const Actions = ({ resource, handlers, onEdit, onArchive, className }) => (
   <div className={cn("flex shrink-0 items-center justify-end gap-0.5", revealOnHover, className)}>
-    <IconAction label="Open" onClick={handlers.visit}>
-      <ExternalLink size={14} aria-hidden="true" />
-    </IconAction>
+    {isWebUrl(resource.url) && (
+      <IconAction label="Open" href={resource.url} onClick={handlers.visit}>
+        <ExternalLink size={14} aria-hidden="true" />
+      </IconAction>
+    )}
     <IconAction label="Copy URL" onClick={() => copyUrl(resource.url)}>
       <Copy size={14} aria-hidden="true" />
     </IconAction>
